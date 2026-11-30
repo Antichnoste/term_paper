@@ -1,39 +1,95 @@
 package ru.itmo.pathologic.config;
 
+import com.nimbusds.jose.jwk.source.ImmutableSecret;
+import java.security.SecureRandom;
+import java.time.Duration;
+import javax.crypto.SecretKey;
+import javax.crypto.spec.SecretKeySpec;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.ProviderManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
+import org.springframework.security.oauth2.jwt.JwtEncoder;
+import org.springframework.security.oauth2.jwt.JwtTimestampValidator;
+import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
+import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository;
+import ru.itmo.pathologic.entity.ApplicationUser;
 import ru.itmo.pathologic.repository.ApplicationUserRepository;
 
 @Configuration
 public class SecurityConfig {
-    @Bean PasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(12); }
-    @Bean UserDetailsService userDetailsService(ApplicationUserRepository users) {
-        return login -> users.findByLogin(login)
-            .map(u->new UserPrincipal(u.getUserId(),u.getLogin(),u.getRole(),u.getPasswordHash()))
-            .orElseThrow(()->new UsernameNotFoundException("Неверные учетные данные"));
+    @Bean
+    PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder(12);
     }
-    @Bean SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.csrf(c->c.csrfTokenRepository(new HttpSessionCsrfTokenRepository()))
-            .authorizeHttpRequests(a->a.requestMatchers("/api/public/**","/api/auth/csrf","/api/auth/register","/api/auth/login","/error").permitAll().anyRequest().authenticated())
-            .requestCache(c->c.disable())
-            .formLogin(f->f.loginProcessingUrl("/api/auth/login").usernameParameter("login")
-                .successHandler((req,res,auth)->{res.setContentType("application/json;charset=UTF-8");res.getWriter().write("{\"authenticated\":true}");})
-                .failureHandler((req,res,e)->jsonError(res,401,"Неверный логин или пароль")))
-            .logout(l->l.logoutUrl("/api/auth/logout").invalidateHttpSession(true).clearAuthentication(true).deleteCookies("JSESSIONID")
-                .logoutSuccessHandler((req,res,auth)->res.setStatus(204)))
-            .exceptionHandling(e->e.authenticationEntryPoint((req,res,ex)->jsonError(res,401,"Нужен вход в систему"))
-                .accessDeniedHandler((req,res,ex)->jsonError(res,403,"Недостаточно прав или неверный CSRF-токен")));
+
+    @Bean
+    AuthenticationManager authenticationManager(ApplicationUserRepository users, PasswordEncoder passwords) {
+        UserDetailsService loadUser = login -> {
+            ApplicationUser user = users.findByLogin(login)
+                    .orElseThrow(() -> new UsernameNotFoundException("Неверный логин или пароль"));
+            return new UserPrincipal(user.getUserId(), user.getLogin(), user.getRole(), user.getPasswordHash());
+        };
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(loadUser);
+        provider.setPasswordEncoder(passwords);
+        return new ProviderManager(provider);
+    }
+
+    @Bean
+    SecretKey jwtKey() {
+        // Один случайный ключ на запуск. После перезапуска нужно войти заново.
+        byte[] key = new byte[32];
+        new SecureRandom().nextBytes(key);
+        return new SecretKeySpec(key, "HmacSHA256");
+    }
+
+    @Bean
+    JwtEncoder jwtEncoder(SecretKey jwtKey) {
+        return new NimbusJwtEncoder(new ImmutableSecret<>(jwtKey));
+    }
+
+    @Bean
+    JwtDecoder jwtDecoder(SecretKey jwtKey) {
+        NimbusJwtDecoder decoder = NimbusJwtDecoder.withSecretKey(jwtKey).build();
+        // Убираем допуск по времени: по истечении пяти минут токен отклоняется.
+        decoder.setJwtValidator(new JwtTimestampValidator(Duration.ZERO));
+        return decoder;
+    }
+
+    @Bean
+    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        // Клиент передает JWT в заголовке Authorization. Сессий и входа через cookie нет.
+        http.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
+        http.csrf(AbstractHttpConfigurer::disable);
+        http.logout(AbstractHttpConfigurer::disable);
+        http.authorizeHttpRequests(auth -> auth
+                .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/register").permitAll()
+                .requestMatchers("/api/public/**", "/swagger-ui.html", "/swagger-ui/**",
+                        "/v3/api-docs", "/v3/api-docs/**", "/v3/api-docs.yaml", "/error").permitAll()
+                .anyRequest().authenticated());
+        http.oauth2ResourceServer(oauth -> oauth
+                .jwt(jwt -> jwt.jwtAuthenticationConverter(this::authenticatedUser)));
         return http.build();
     }
-    private static void jsonError(jakarta.servlet.http.HttpServletResponse response,int status,String message) throws java.io.IOException {
-        response.setStatus(status);response.setContentType("application/json;charset=UTF-8");
-        response.getWriter().write("{\"message\":\""+message+"\"}");
+
+    private UsernamePasswordAuthenticationToken authenticatedUser(Jwt jwt) {
+        int userId = Integer.parseInt(jwt.getSubject());
+        String login = jwt.getClaimAsString("login");
+        String role = jwt.getClaimAsString("role");
+        UserPrincipal principal = new UserPrincipal(userId, login, role, null);
+        return UsernamePasswordAuthenticationToken.authenticated(principal, null, principal.getAuthorities());
     }
 }

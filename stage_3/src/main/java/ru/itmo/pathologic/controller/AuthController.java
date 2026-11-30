@@ -1,20 +1,49 @@
 package ru.itmo.pathologic.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
-import org.springframework.security.web.csrf.CsrfToken;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+import ru.itmo.pathologic.dto.Commands;
+import ru.itmo.pathologic.dto.Views;
 import ru.itmo.pathologic.service.AccountService;
-import ru.itmo.pathologic.dto.*;
+import ru.itmo.pathologic.service.LoginService;
 
 @RestController
+@RequiredArgsConstructor
+@Tag(name = "Вход и профиль")
 public class AuthController {
     private final AccountService accounts;
-    public AuthController(AccountService accounts) { this.accounts=accounts; }
-    public record Token(String token,String headerName,String parameterName) {}
-    @GetMapping("/api/auth/csrf") public Token csrf(CsrfToken token) { return new Token(token.getToken(),token.getHeaderName(),token.getParameterName()); }
-    @PostMapping("/api/auth/register") @ResponseStatus(HttpStatus.CREATED)
-    public Views.ApplicationUserView register(@Valid @RequestBody Commands.Register command) { return accounts.register(command); }
-    @GetMapping("/api/me") public Views.ApplicationUserView profile() { return accounts.profile(); }
-    // Login and logout are handled by the Spring Security filter chain.
+    private final LoginService loginService;
+
+    @PostMapping("/api/auth/login")
+    @Operation(summary = "Войти и получить JWT на пять минут")
+    @SecurityRequirements
+    public ResponseEntity<LoginService.Token> login(@Valid @RequestBody Commands.Login command) {
+        LoginService.Token token = loginService.login(command);
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(token);
+    }
+
+    @PostMapping("/api/auth/register")
+    @ResponseStatus(HttpStatus.CREATED)
+    @Operation(summary = "Зарегистрировать жителя")
+    @SecurityRequirements
+    public Views.ApplicationUserView register(@Valid @RequestBody Commands.Register command) {
+        return accounts.register(command);
+    }
+
+    @GetMapping("/api/me")
+    @Operation(summary = "Посмотреть свой профиль и роль")
+    public Views.ApplicationUserView profile() {
+        return accounts.profile();
+    }
 }

@@ -1,14 +1,20 @@
 package ru.itmo.pathologic.service;
 
+import ru.itmo.pathologic.entity.*;
+import java.util.ArrayList;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.PageRequest;
 import ru.itmo.pathologic.repository.*;
 import ru.itmo.pathologic.dto.Views;
 import java.util.List;
 
+/** Чтение справочников, публичной карты, складских остатков и аудита с учетом роли пользователя. */
 @Service
-@Transactional(readOnly=true)
+@Transactional(readOnly = true)
+@RequiredArgsConstructor
 public class CatalogService {
     private final DistrictRepository districts;
     private final ResourceTypeRepository resources;
@@ -17,23 +23,63 @@ public class CatalogService {
     private final AuditLogRepository logs;
     private final ViewRepository views;
     private final AccessPolicy access;
-    public CatalogService(DistrictRepository districts,ResourceTypeRepository resources,WarehouseRepository warehouses,ApplicationUserRepository users,AuditLogRepository logs,ViewRepository views,AccessPolicy access) {
-        this.districts=districts;this.resources=resources;this.warehouses=warehouses;this.users=users;this.logs=logs;this.views=views;this.access=access;
+
+    public List<Views.DistrictView> districts() {
+        List<Views.DistrictView> result = new ArrayList<>();
+        for (District value : districts.findAll(Sort.by("districtId"))) {
+            result.add(Views.view(value));
+        }
+        return result;
     }
-    public List<Views.DistrictView> districts() { return districts.findAll(Sort.by("districtId")).stream().map(Views::view).toList(); }
-    public List<Views.MapView> publicMap() { return views.publicMap(); }
+
+    public List<Views.MapView> publicMap() {
+        return views.publicMap();
+    }
+
     public List<Views.ResourceTypeView> resources() {
-        access.require("coordinator","doctor","storekeeper","courier");return resources.findAll(Sort.by("resourceTypeId")).stream().map(Views::view).toList();
+        access.require("coordinator", "doctor", "storekeeper", "courier");
+        List<Views.ResourceTypeView> result = new ArrayList<>();
+        for (ResourceType value : resources.findAll(Sort.by("resourceTypeId"))) {
+            result.add(Views.view(value));
+        }
+        return result;
     }
+
     public List<Views.WarehouseView> warehouses() {
-        access.require("coordinator","doctor","storekeeper","courier");return warehouses.findAll(Sort.by("warehouseId")).stream().map(Views::view).toList();
+        access.require("coordinator", "doctor", "storekeeper", "courier");
+        List<Views.WarehouseView> result = new ArrayList<>();
+        for (Warehouse value : warehouses.findAll(Sort.by("warehouseId"))) {
+            result.add(Views.view(value));
+        }
+        return result;
     }
-    public List<Views.StockView> stock() { access.require("coordinator","doctor","storekeeper");return views.stock(); }
-    public record UserChoice(Integer userId,String name,String role,Integer districtId) {}
+
+    public List<Views.StockView> stock() {
+        access.require("coordinator", "doctor", "storekeeper");
+        return views.stock();
+    }
+
+    public record UserChoice(Integer userId, String name, String role, Integer districtId) {}
+
     public List<UserChoice> users() {
-        access.require("coordinator","doctor");return users.findAll(Sort.by("userId")).stream().map(u->new UserChoice(u.getUserId(),u.getName(),u.getRole(),u.getDistrictId())).toList();
+        access.require("coordinator", "doctor");
+        List<UserChoice> result = new ArrayList<>();
+        for (ApplicationUser user : users.findAll(Sort.by("userId"))) {
+            result.add(new UserChoice(
+                    user.getUserId(), user.getName(), user.getRole(), user.getDistrictId()));
+        }
+        return result;
     }
+
     public List<Views.AuditLogView> audit() {
-        access.require("coordinator");return logs.findAll(org.springframework.data.domain.PageRequest.of(0,100,Sort.by("logId").descending())).stream().map(Views::view).toList();
+        access.require("coordinator");
+        List<Views.AuditLogView> result = new ArrayList<>();
+        for (AuditLog value : logs
+                .findAll(
+                        PageRequest.of(
+                                0, 100, Sort.by("logId").descending()))) {
+            result.add(Views.view(value));
+        }
+        return result;
     }
 }

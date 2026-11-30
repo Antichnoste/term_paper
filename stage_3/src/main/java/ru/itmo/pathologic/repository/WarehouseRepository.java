@@ -6,9 +6,9 @@ import org.springframework.data.jpa.repository.Lock;
 import jakarta.persistence.LockModeType;
 import ru.itmo.pathologic.entity.*;
 
-public interface WarehouseRepository extends JpaRepository<Warehouse,Integer> {
+/** JPA-доступ к сущности Warehouse. Метод lockById блокирует строку до конца транзакции. */
+public interface WarehouseRepository extends JpaRepository<Warehouse, Integer> {
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select e from Warehouse e where e.warehouseId = :id")
     java.util.Optional<Warehouse> lockById(Integer id);
 }
-

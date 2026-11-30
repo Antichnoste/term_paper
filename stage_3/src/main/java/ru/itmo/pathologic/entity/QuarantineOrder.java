@@ -1,35 +1,32 @@
 package ru.itmo.pathologic.entity;
 
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.Getter;
 import jakarta.persistence.*;
 import java.time.OffsetDateTime;
-import java.math.BigDecimal;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 
+/** Карантинный приказ района. Текущие ограничения находятся в последней версии приказа. */
 @Entity
-@Table(name="quarantine_order")
+@Table(name = "quarantine_order")
+@Getter
+@Setter
+@NoArgsConstructor
 public class QuarantineOrder {
+    // Идентификатор выдает последовательность serial в PostgreSQL.
     @Id
-    @GeneratedValue(strategy=GenerationType.IDENTITY)
-    @Column(name="order_id", nullable=false)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "order_id", nullable = false)
     private Integer orderId;
-    @Column(name="district_id", nullable=false)
-    private Integer districtId;
-    @Column(name="status", nullable=false)
-    private String status;
-    @Column(name="updated_at", nullable=false, insertable=false, updatable=false)
-    private OffsetDateTime updatedAt;
-    @JsonIgnore
-    @ManyToOne(fetch=FetchType.LAZY, optional=false)
-    @JoinColumn(name="district_id", insertable=false, updatable=false)
-    private District districtIdReference;
-    public QuarantineOrder() {}
-    public Integer getOrderId() { return orderId; }
-    public void setOrderId(Integer value) { orderId=value; }
-    public Integer getDistrictId() { return districtId; }
-    public void setDistrictId(Integer value) { districtId=value; }
-    public String getStatus() { return status; }
-    public void setStatus(String value) { status=value; }
-    public OffsetDateTime getUpdatedAt() { return updatedAt; }
-    public void setUpdatedAt(OffsetDateTime value) { updatedAt=value; }
-}
 
+    @Column(name = "district_id", nullable = false)
+    private Integer districtId;
+
+    @Column(name = "status", nullable = false)
+    private String status;
+
+    // Поле обновляет триггер БД, поэтому JPA не включает его в INSERT и UPDATE.
+    @Column(name = "updated_at", nullable = false, insertable = false, updatable = false)
+    private OffsetDateTime updatedAt;
+
+}

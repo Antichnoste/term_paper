@@ -1,12 +1,6 @@
 server:
   address: ${PATHOLOGIC_ADDRESS:127.0.0.1}
   port: ${PATHOLOGIC_PORT:46113}
-  servlet:
-    session:
-      timeout: 30m
-      cookie:
-        http-only: true
-        same-site: lax
 spring:
   datasource:
     url: ${PATHOLOGIC_DB_URL:jdbc:postgresql://pg:5432/studs?currentSchema=s466113}
@@ -34,3 +28,11 @@ app:
 logging:
   level:
     org.hibernate.SQL: WARN
+
+# Страница демонстрации REST API.
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+    disable-swagger-default-url: true

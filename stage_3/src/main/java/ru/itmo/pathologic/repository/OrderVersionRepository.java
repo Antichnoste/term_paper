@@ -6,10 +6,11 @@ import org.springframework.data.jpa.repository.Lock;
 import jakarta.persistence.LockModeType;
 import ru.itmo.pathologic.entity.*;
 
-public interface OrderVersionRepository extends JpaRepository<OrderVersion,Integer> {
+/** JPA-доступ к сущности OrderVersion. Метод lockById блокирует строку до конца транзакции. */
+public interface OrderVersionRepository extends JpaRepository<OrderVersion, Integer> {
     java.util.List<OrderVersion> findByOrderIdOrderByNumberDesc(Integer orderId);
+
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select e from OrderVersion e where e.versionId = :id")
     java.util.Optional<OrderVersion> lockById(Integer id);
 }
-

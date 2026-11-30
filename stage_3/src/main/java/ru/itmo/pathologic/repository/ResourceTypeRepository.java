@@ -6,9 +6,9 @@ import org.springframework.data.jpa.repository.Lock;
 import jakarta.persistence.LockModeType;
 import ru.itmo.pathologic.entity.*;
 
-public interface ResourceTypeRepository extends JpaRepository<ResourceType,Integer> {
+/** JPA-доступ к сущности ResourceType. Метод lockById блокирует строку до конца транзакции. */
+public interface ResourceTypeRepository extends JpaRepository<ResourceType, Integer> {
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select e from ResourceType e where e.resourceTypeId = :id")
     java.util.Optional<ResourceType> lockById(Integer id);
 }
-

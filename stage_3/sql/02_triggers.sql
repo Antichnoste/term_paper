@@ -1,154 +1,441 @@
-CREATE FUNCTION immutable() RETURNS trigger LANGUAGE plpgsql AS $$
+-- Сохраненная история и завершенные результаты доступны только для чтения.
+CREATE FUNCTION immutable ()
+    RETURNS trigger
+    LANGUAGE plpgsql
+    AS $$
 BEGIN
- RAISE EXCEPTION 'Запись истории не изменяется и не удаляется';
-END $$;
+    RAISE EXCEPTION 'Запись истории не изменяется и не удаляется';
+END
+$$;
 
-CREATE TRIGGER keep_history BEFORE UPDATE OR DELETE ON assessment FOR EACH ROW EXECUTE FUNCTION immutable();
-CREATE TRIGGER keep_history BEFORE UPDATE OR DELETE ON order_version FOR EACH ROW EXECUTE FUNCTION immutable();
-CREATE TRIGGER keep_history BEFORE UPDATE OR DELETE ON stock_movement FOR EACH ROW EXECUTE FUNCTION immutable();
-CREATE TRIGGER keep_history BEFORE UPDATE OR DELETE ON sample FOR EACH ROW EXECUTE FUNCTION immutable();
-CREATE TRIGGER keep_history BEFORE UPDATE OR DELETE ON audit_log FOR EACH ROW EXECUTE FUNCTION immutable();
-CREATE TRIGGER keep_result BEFORE UPDATE OR DELETE ON medical_visit FOR EACH ROW WHEN (OLD.status='completed') EXECUTE FUNCTION immutable();
-CREATE TRIGGER keep_result BEFORE UPDATE OR DELETE ON experiment FOR EACH ROW WHEN (OLD.result IS NOT NULL) EXECUTE FUNCTION immutable();
-CREATE TRIGGER keep_result BEFORE UPDATE OR DELETE ON meat_batch FOR EACH ROW WHEN (OLD.inspection_status IS NOT NULL) EXECUTE FUNCTION immutable();
+CREATE TRIGGER keep_history
+    BEFORE UPDATE OR DELETE ON assessment
+    FOR EACH ROW
+    EXECUTE FUNCTION immutable ();
 
-CREATE FUNCTION touch_updated_at() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE TRIGGER keep_history
+    BEFORE UPDATE OR DELETE ON order_version
+    FOR EACH ROW
+    EXECUTE FUNCTION immutable ();
+
+CREATE TRIGGER keep_history
+    BEFORE UPDATE OR DELETE ON stock_movement
+    FOR EACH ROW
+    EXECUTE FUNCTION immutable ();
+
+CREATE TRIGGER keep_history
+    BEFORE UPDATE OR DELETE ON sample
+    FOR EACH ROW
+    EXECUTE FUNCTION immutable ();
+
+CREATE TRIGGER keep_history
+    BEFORE UPDATE OR DELETE ON audit_log
+    FOR EACH ROW
+    EXECUTE FUNCTION immutable ();
+
+CREATE TRIGGER keep_result
+    BEFORE UPDATE OR DELETE ON medical_visit
+    FOR EACH ROW
+    WHEN (OLD.status = 'completed')
+    EXECUTE FUNCTION immutable ();
+
+CREATE TRIGGER keep_result
+    BEFORE UPDATE OR DELETE ON experiment
+    FOR EACH ROW
+    WHEN (OLD.result IS NOT NULL)
+    EXECUTE FUNCTION immutable ();
+
+CREATE TRIGGER keep_result
+    BEFORE UPDATE OR DELETE ON meat_batch
+    FOR EACH ROW
+    WHEN (OLD.inspection_status IS NOT NULL)
+    EXECUTE FUNCTION immutable ();
+
+CREATE FUNCTION touch_updated_at ()
+    RETURNS trigger
+    LANGUAGE plpgsql
+    AS $$
 BEGIN
- NEW.updated_at := clock_timestamp();
- RETURN NEW;
-END $$;
+    NEW.updated_at := clock_timestamp();
+    RETURN NEW;
+END
+$$;
 
-CREATE TRIGGER touch_updated BEFORE UPDATE ON app_user FOR EACH ROW EXECUTE FUNCTION touch_updated_at();
-CREATE TRIGGER touch_updated BEFORE UPDATE ON quarantine_order FOR EACH ROW EXECUTE FUNCTION touch_updated_at();
-CREATE TRIGGER touch_updated BEFORE UPDATE ON resource_request FOR EACH ROW EXECUTE FUNCTION touch_updated_at();
-CREATE TRIGGER touch_updated BEFORE UPDATE ON courier_trip FOR EACH ROW EXECUTE FUNCTION touch_updated_at();
-CREATE TRIGGER touch_updated BEFORE UPDATE ON trip_item FOR EACH ROW EXECUTE FUNCTION touch_updated_at();
-CREATE TRIGGER touch_updated BEFORE UPDATE ON meat_batch FOR EACH ROW EXECUTE FUNCTION touch_updated_at();
-CREATE TRIGGER touch_updated BEFORE UPDATE ON medical_visit FOR EACH ROW EXECUTE FUNCTION touch_updated_at();
-CREATE TRIGGER touch_updated BEFORE UPDATE ON expedition FOR EACH ROW EXECUTE FUNCTION touch_updated_at();
-CREATE TRIGGER touch_updated BEFORE UPDATE ON experiment FOR EACH ROW EXECUTE FUNCTION touch_updated_at();
-CREATE TRIGGER touch_updated BEFORE UPDATE ON relocation FOR EACH ROW EXECUTE FUNCTION touch_updated_at();
+CREATE TRIGGER touch_updated
+    BEFORE UPDATE ON app_user
+    FOR EACH ROW
+    EXECUTE FUNCTION touch_updated_at ();
 
-CREATE FUNCTION reset_exit_permission() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE TRIGGER touch_updated
+    BEFORE UPDATE ON quarantine_order
+    FOR EACH ROW
+    EXECUTE FUNCTION touch_updated_at ();
+
+CREATE TRIGGER touch_updated
+    BEFORE UPDATE ON resource_request
+    FOR EACH ROW
+    EXECUTE FUNCTION touch_updated_at ();
+
+CREATE TRIGGER touch_updated
+    BEFORE UPDATE ON courier_trip
+    FOR EACH ROW
+    EXECUTE FUNCTION touch_updated_at ();
+
+CREATE TRIGGER touch_updated
+    BEFORE UPDATE ON trip_item
+    FOR EACH ROW
+    EXECUTE FUNCTION touch_updated_at ();
+
+CREATE TRIGGER touch_updated
+    BEFORE UPDATE ON meat_batch
+    FOR EACH ROW
+    EXECUTE FUNCTION touch_updated_at ();
+
+CREATE TRIGGER touch_updated
+    BEFORE UPDATE ON medical_visit
+    FOR EACH ROW
+    EXECUTE FUNCTION touch_updated_at ();
+
+CREATE TRIGGER touch_updated
+    BEFORE UPDATE ON expedition
+    FOR EACH ROW
+    EXECUTE FUNCTION touch_updated_at ();
+
+CREATE TRIGGER touch_updated
+    BEFORE UPDATE ON experiment
+    FOR EACH ROW
+    EXECUTE FUNCTION touch_updated_at ();
+
+CREATE TRIGGER touch_updated
+    BEFORE UPDATE ON relocation
+    FOR EACH ROW
+    EXECUTE FUNCTION touch_updated_at ();
+
+-- Разрешение действует для исходного района и сбрасывается при любом изменении района жителя.
+CREATE FUNCTION reset_exit_permission ()
+    RETURNS trigger
+    LANGUAGE plpgsql
+    AS $$
 BEGIN
- IF NEW.district_id IS DISTINCT FROM OLD.district_id THEN
-  NEW.exit_allowed := false;
-  NEW.permission_reason := NULL;
- END IF;
- RETURN NEW;
-END $$;
-CREATE TRIGGER reset_permission BEFORE UPDATE OF district_id ON app_user FOR EACH ROW EXECUTE FUNCTION reset_exit_permission();
+    IF NEW.district_id IS DISTINCT FROM OLD.district_id THEN
+        NEW.exit_allowed := false;
+        NEW.permission_reason := NULL;
+    END IF;
+    RETURN NEW;
+END
+$$;
 
-CREATE FUNCTION trip_route_guard() RETURNS trigger LANGUAGE plpgsql AS $$
-DECLARE target warehouse; request_district int;
-BEGIN
- IF NEW.kind='district' AND NEW.request_id IS NOT NULL AND NEW.to_warehouse_id IS NOT NULL THEN
-  SELECT * INTO STRICT target FROM warehouse WHERE warehouse_id=NEW.to_warehouse_id FOR SHARE;
-  SELECT district_id INTO STRICT request_district FROM resource_request WHERE request_id=NEW.request_id;
-  IF target.is_central OR target.district_id<>request_district THEN
-   RAISE EXCEPTION 'Нужен нецентральный склад района заявки';
-  END IF;
- END IF;
- IF TG_OP='UPDATE' AND NEW.kind IS DISTINCT FROM OLD.kind AND EXISTS (
-  SELECT 1 FROM trip_item i JOIN resource_type r USING(resource_type_id)
-  WHERE i.trip_id=OLD.trip_id AND NEW.kind<>'district' AND (NEW.kind='abattoir')<>r.is_meat
- ) THEN RAISE EXCEPTION 'Вид рейса не соответствует грузу'; END IF;
- RETURN NEW;
-END $$;
-CREATE TRIGGER check_trip_route BEFORE INSERT OR UPDATE ON courier_trip FOR EACH ROW EXECUTE FUNCTION trip_route_guard();
+CREATE TRIGGER reset_permission
+    BEFORE UPDATE OF district_id ON app_user
+    FOR EACH ROW
+    EXECUTE FUNCTION reset_exit_permission ();
 
-CREATE FUNCTION warehouse_route_guard() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE FUNCTION trip_route_guard ()
+    RETURNS trigger
+    LANGUAGE plpgsql
+    AS $$
+DECLARE
+    target warehouse;
+    request_district int;
 BEGIN
- IF EXISTS (
-  SELECT 1 FROM courier_trip t JOIN resource_request r USING(request_id)
-  WHERE t.to_warehouse_id=OLD.warehouse_id AND (NEW.is_central OR NEW.district_id<>r.district_id)
- ) THEN RAISE EXCEPTION 'Изменение склада нарушает маршрут рейса'; END IF;
- RETURN NEW;
-END $$;
-CREATE TRIGGER check_warehouse_route BEFORE UPDATE OF district_id,is_central ON warehouse FOR EACH ROW EXECUTE FUNCTION warehouse_route_guard();
+    IF NEW.kind = 'district' AND NEW.request_id IS NOT NULL AND NEW.to_warehouse_id IS NOT NULL THEN
+        SELECT
+            * INTO STRICT target
+        FROM
+            warehouse
+        WHERE
+            warehouse_id = NEW.to_warehouse_id FOR SHARE;
+        SELECT
+            district_id INTO STRICT request_district
+        FROM
+            resource_request
+        WHERE
+            request_id = NEW.request_id;
+        IF target.is_central OR target.district_id <> request_district THEN
+            RAISE EXCEPTION 'Нужен нецентральный склад района заявки';
+        END IF;
+    END IF;
+    IF TG_OP = 'UPDATE' AND NEW.kind IS DISTINCT FROM OLD.kind AND EXISTS (
+        SELECT
+            1
+        FROM
+            trip_item i
+            JOIN resource_type r USING (resource_type_id)
+        WHERE
+            i.trip_id = OLD.trip_id AND NEW.kind <> 'district' AND (NEW.kind = 'abattoir') <> r.is_meat) THEN
+        RAISE EXCEPTION 'Вид рейса не соответствует грузу';
+    END IF;
+    RETURN NEW;
+END
+$$;
 
-CREATE FUNCTION trip_item_guard() RETURNS trigger LANGUAGE plpgsql AS $$
-DECLARE trip_key int; t courier_trip; meat boolean;
-BEGIN
- IF TG_OP<>'INSERT' AND EXISTS (
-  SELECT 1 FROM stock_movement WHERE trip_id=OLD.trip_id AND resource_type_id=OLD.resource_type_id
- ) THEN RAISE EXCEPTION 'Проведенный груз не изменяется и не удаляется'; END IF;
- IF TG_OP='DELETE' THEN RETURN OLD; END IF;
- trip_key := NEW.trip_id;
- SELECT * INTO STRICT t FROM courier_trip WHERE trip_id=trip_key FOR UPDATE;
- SELECT is_meat INTO STRICT meat FROM resource_type WHERE resource_type_id=NEW.resource_type_id;
- IF t.kind<>'district' AND (t.kind='abattoir')<>meat THEN
-  RAISE EXCEPTION 'Вид рейса не соответствует грузу';
- END IF;
- IF EXISTS (SELECT 1 FROM stock_movement WHERE trip_id=trip_key AND resource_type_id=NEW.resource_type_id)
- THEN RAISE EXCEPTION 'Проведенный груз не изменяется и не удаляется'; END IF;
- RETURN NEW;
-END $$;
-CREATE TRIGGER check_trip_item BEFORE INSERT OR UPDATE OR DELETE ON trip_item FOR EACH ROW EXECUTE FUNCTION trip_item_guard();
+CREATE TRIGGER check_trip_route
+    BEFORE INSERT OR UPDATE ON courier_trip
+    FOR EACH ROW
+    EXECUTE FUNCTION trip_route_guard ();
 
-CREATE FUNCTION batch_guard() RETURNS trigger LANGUAGE plpgsql AS $$
-DECLARE t courier_trip; received numeric;
+CREATE FUNCTION warehouse_route_guard ()
+    RETURNS trigger
+    LANGUAGE plpgsql
+    AS $$
 BEGIN
- SELECT * INTO STRICT t FROM courier_trip WHERE trip_id=NEW.trip_id FOR UPDATE;
- SELECT actual_quantity INTO STRICT received FROM trip_item
- WHERE trip_id=NEW.trip_id AND resource_type_id=NEW.resource_type_id;
- IF t.kind<>'abattoir' OR t.status<>'returned' OR received IS NULL
-  OR NOT (SELECT is_meat FROM resource_type WHERE resource_type_id=NEW.resource_type_id)
-  OR EXISTS (SELECT 1 FROM stock_movement WHERE trip_id=NEW.trip_id AND resource_type_id=NEW.resource_type_id)
- THEN RAISE EXCEPTION 'Партии регистрируются до приемки возвращенного рейса'; END IF;
- IF NEW.quantity+(SELECT coalesce(sum(quantity),0) FROM meat_batch
-  WHERE trip_id=NEW.trip_id AND resource_type_id=NEW.resource_type_id AND batch_id<>NEW.batch_id)>received
- THEN RAISE EXCEPTION 'Количество партий превышает полученный груз'; END IF;
- RETURN NEW;
-END $$;
-CREATE TRIGGER check_batch BEFORE INSERT OR UPDATE ON meat_batch FOR EACH ROW EXECUTE FUNCTION batch_guard();
+    IF EXISTS (
+        SELECT
+            1
+        FROM
+            courier_trip t
+            JOIN resource_request r USING (request_id)
+        WHERE
+            t.to_warehouse_id = OLD.warehouse_id
+            AND (NEW.is_central
+                OR NEW.district_id <> r.district_id)) THEN
+    RAISE EXCEPTION 'Изменение склада нарушает маршрут рейса';
+END IF;
+    RETURN NEW;
+END
+$$;
 
-CREATE FUNCTION stock_guard() RETURNS trigger LANGUAGE plpgsql AS $$
-DECLARE t courier_trip; i trip_item; w warehouse; allowed numeric;
-BEGIN
- SELECT * INTO STRICT t FROM courier_trip WHERE trip_id=NEW.trip_id FOR UPDATE;
- SELECT * INTO STRICT i FROM trip_item WHERE trip_id=NEW.trip_id AND resource_type_id=NEW.resource_type_id;
- SELECT * INTO STRICT w FROM warehouse WHERE warehouse_id=NEW.warehouse_id FOR UPDATE;
- IF NEW.operation='receipt' THEN
-  IF t.kind='district' OR t.status<>'returned' OR NOT w.is_central
-  THEN RAISE EXCEPTION 'Приемка возможна на центральный склад после возвращения'; END IF;
-  allowed := i.actual_quantity;
-  IF t.kind='abattoir' THEN
-   SELECT sum(quantity) FILTER (WHERE inspection_status='approved') INTO allowed
-   FROM meat_batch WHERE trip_id=NEW.trip_id AND resource_type_id=NEW.resource_type_id
-   HAVING sum(quantity)=i.actual_quantity AND count(*)=count(inspection_status);
-   IF NOT FOUND THEN RAISE EXCEPTION 'Все партии должны быть учтены и проверены'; END IF;
-  END IF;
- ELSIF NEW.operation='dispatch' THEN
-  IF t.kind<>'district' OR t.status NOT IN ('accepted','in_transit') OR NOT w.is_central
-  THEN RAISE EXCEPTION 'Выдача возможна с центрального склада для доставки'; END IF;
-  allowed := -i.planned_quantity;
- ELSIF NEW.operation='delivery' THEN
-  IF t.kind<>'district' OR t.status<>'in_transit' OR w.warehouse_id IS DISTINCT FROM t.to_warehouse_id
-  THEN RAISE EXCEPTION 'Неверный склад или состояние доставки'; END IF;
-  SELECT -quantity INTO allowed FROM stock_movement
-  WHERE trip_id=NEW.trip_id AND resource_type_id=NEW.resource_type_id AND operation='dispatch';
- END IF;
- IF allowed IS NULL OR NEW.quantity IS DISTINCT FROM allowed
- THEN RAISE EXCEPTION 'Движение не соответствует грузу'; END IF;
- IF NEW.quantity+coalesce((SELECT quantity FROM stock
-  WHERE warehouse_id=NEW.warehouse_id AND resource_type_id=NEW.resource_type_id),0)<0
- THEN RAISE EXCEPTION 'Недостаточно ресурса'; END IF;
- RETURN NEW;
-END $$;
-CREATE TRIGGER check_stock BEFORE INSERT ON stock_movement FOR EACH ROW EXECUTE FUNCTION stock_guard();
+CREATE TRIGGER check_warehouse_route
+    BEFORE UPDATE OF district_id,
+    is_central ON warehouse
+    FOR EACH ROW
+    EXECUTE FUNCTION warehouse_route_guard ();
 
-CREATE FUNCTION notify_visit() RETURNS trigger LANGUAGE plpgsql AS $$
+-- Проведенный груз нельзя менять, иначе сохраненные движения перестанут соответствовать рейсу.
+CREATE FUNCTION trip_item_guard ()
+    RETURNS trigger
+    LANGUAGE plpgsql
+    AS $$
+DECLARE
+    trip_key int;
+    t courier_trip;
+    meat boolean;
 BEGIN
- INSERT INTO notification(user_id,visit_id,message)
- VALUES (NEW.patient_id,NEW.visit_id,CASE
-  WHEN NEW.status='completed' THEN 'Опубликован результат осмотра'
-  WHEN NEW.status='cancelled' THEN 'Прием отменен'
-  WHEN TG_OP='INSERT' THEN 'Назначен прием'
-  ELSE 'Запись на прием изменена' END);
- INSERT INTO audit_log(user_id,table_name,operation,record_key)
- VALUES (NEW.doctor_id,'medical_visit',TG_OP,NEW.visit_id::text);
- RETURN NEW;
-END $$;
-CREATE TRIGGER visit_notification AFTER INSERT OR UPDATE OF patient_id,doctor_id,scheduled_at,status,symptoms,health_state,prescription,examined_at
- ON medical_visit FOR EACH ROW EXECUTE FUNCTION notify_visit();
+    IF TG_OP <> 'INSERT' AND EXISTS (
+        SELECT
+            1
+        FROM
+            stock_movement
+        WHERE
+            trip_id = OLD.trip_id AND resource_type_id = OLD.resource_type_id) THEN
+        RAISE EXCEPTION 'Проведенный груз не изменяется и не удаляется';
+    END IF;
+    IF TG_OP = 'DELETE' THEN
+        RETURN OLD;
+    END IF;
+    trip_key := NEW.trip_id;
+    SELECT
+        * INTO STRICT t
+    FROM
+        courier_trip
+    WHERE
+        trip_id = trip_key
+    FOR UPDATE;
+    SELECT
+        is_meat INTO STRICT meat
+    FROM
+        resource_type
+    WHERE
+        resource_type_id = NEW.resource_type_id;
+    IF t.kind <> 'district' AND (t.kind = 'abattoir') <> meat THEN
+        RAISE EXCEPTION 'Вид рейса не соответствует грузу';
+    END IF;
+    IF EXISTS (
+        SELECT
+            1
+        FROM
+            stock_movement
+        WHERE
+            trip_id = trip_key
+            AND resource_type_id = NEW.resource_type_id) THEN
+    RAISE EXCEPTION 'Проведенный груз не изменяется и не удаляется';
+END IF;
+    RETURN NEW;
+END
+$$;
+
+CREATE TRIGGER check_trip_item
+    BEFORE INSERT OR UPDATE OR DELETE ON trip_item
+    FOR EACH ROW
+    EXECUTE FUNCTION trip_item_guard ();
+
+-- Сумма партий ограничена фактическим грузом, а проведенная приемка защищает партии от изменения.
+CREATE FUNCTION batch_guard ()
+    RETURNS trigger
+    LANGUAGE plpgsql
+    AS $$
+DECLARE
+    t courier_trip;
+    received numeric;
+BEGIN
+    SELECT
+        * INTO STRICT t
+    FROM
+        courier_trip
+    WHERE
+        trip_id = NEW.trip_id
+    FOR UPDATE;
+    SELECT
+        actual_quantity INTO STRICT received
+    FROM
+        trip_item
+    WHERE
+        trip_id = NEW.trip_id
+        AND resource_type_id = NEW.resource_type_id;
+    IF t.kind <> 'abattoir' OR t.status <> 'returned' OR received IS NULL OR NOT (
+        SELECT
+            is_meat
+        FROM
+            resource_type
+        WHERE
+            resource_type_id = NEW.resource_type_id) OR EXISTS (
+    SELECT
+        1
+    FROM
+        stock_movement
+    WHERE
+        trip_id = NEW.trip_id AND resource_type_id = NEW.resource_type_id) THEN
+        RAISE EXCEPTION 'Партии регистрируются до приемки возвращенного рейса';
+    END IF;
+    IF NEW.quantity + (
+        SELECT
+            coalesce(sum(quantity), 0)
+        FROM
+            meat_batch
+        WHERE
+            trip_id = NEW.trip_id AND resource_type_id = NEW.resource_type_id AND batch_id <> NEW.batch_id) > received THEN
+        RAISE EXCEPTION 'Количество партий превышает полученный груз';
+    END IF;
+    RETURN NEW;
+END
+$$;
+
+CREATE TRIGGER check_batch
+    BEFORE INSERT OR UPDATE ON meat_batch
+    FOR EACH ROW
+    EXECUTE FUNCTION batch_guard ();
+
+-- Строка склада блокируется до расчета остатка, поэтому параллельные выдачи не расходуют один запас дважды.
+CREATE FUNCTION stock_guard ()
+    RETURNS trigger
+    LANGUAGE plpgsql
+    AS $$
+DECLARE
+    t courier_trip;
+    i trip_item;
+    w warehouse;
+    allowed numeric;
+BEGIN
+    SELECT
+        * INTO STRICT t
+    FROM
+        courier_trip
+    WHERE
+        trip_id = NEW.trip_id
+    FOR UPDATE;
+    SELECT
+        * INTO STRICT i
+    FROM
+        trip_item
+    WHERE
+        trip_id = NEW.trip_id
+        AND resource_type_id = NEW.resource_type_id;
+    SELECT
+        * INTO STRICT w
+    FROM
+        warehouse
+    WHERE
+        warehouse_id = NEW.warehouse_id
+    FOR UPDATE;
+    IF NEW.operation = 'receipt' THEN
+        IF t.kind = 'district' OR t.status <> 'returned' OR NOT w.is_central THEN
+            RAISE EXCEPTION 'Приемка возможна на центральный склад после возвращения';
+        END IF;
+        allowed := i.actual_quantity;
+        IF t.kind = 'abattoir' THEN
+            SELECT
+                sum(quantity) FILTER (WHERE inspection_status = 'approved') INTO allowed
+            FROM
+                meat_batch
+            WHERE
+                trip_id = NEW.trip_id
+                AND resource_type_id = NEW.resource_type_id
+            HAVING
+                sum(quantity) = i.actual_quantity
+                AND count(*) = count(inspection_status);
+            IF NOT FOUND THEN
+                RAISE EXCEPTION 'Все партии должны быть учтены и проверены';
+            END IF;
+        END IF;
+    ELSIF NEW.operation = 'dispatch' THEN
+        IF t.kind <> 'district' OR t.status NOT IN ('accepted', 'in_transit') OR NOT w.is_central THEN
+            RAISE EXCEPTION 'Выдача возможна с центрального склада для доставки';
+        END IF;
+        allowed := - i.planned_quantity;
+    ELSIF NEW.operation = 'delivery' THEN
+        IF t.kind <> 'district' OR t.status <> 'in_transit' OR w.warehouse_id IS DISTINCT FROM t.to_warehouse_id THEN
+            RAISE EXCEPTION 'Неверный склад или состояние доставки';
+        END IF;
+        SELECT
+            - quantity INTO allowed
+        FROM
+            stock_movement
+        WHERE
+            trip_id = NEW.trip_id
+            AND resource_type_id = NEW.resource_type_id
+            AND operation = 'dispatch';
+    END IF;
+    IF allowed IS NULL OR NEW.quantity IS DISTINCT FROM allowed THEN
+        RAISE EXCEPTION 'Движение не соответствует грузу';
+    END IF;
+    IF NEW.quantity + coalesce((
+        SELECT
+            quantity
+        FROM stock
+        WHERE
+            warehouse_id = NEW.warehouse_id AND resource_type_id = NEW.resource_type_id), 0) < 0 THEN
+        RAISE EXCEPTION 'Недостаточно ресурса';
+    END IF;
+    RETURN NEW;
+END
+$$;
+
+CREATE TRIGGER check_stock
+    BEFORE INSERT ON stock_movement
+    FOR EACH ROW
+    EXECUTE FUNCTION stock_guard ();
+
+-- Уведомление пациенту и аудит создаются в транзакции самого изменения приема.
+CREATE FUNCTION notify_visit ()
+    RETURNS trigger
+    LANGUAGE plpgsql
+    AS $$
+BEGIN
+    INSERT INTO notification (user_id, visit_id, message)
+        VALUES (NEW.patient_id, NEW.visit_id, CASE WHEN NEW.status = 'completed' THEN
+                'Опубликован результат осмотра'
+            WHEN NEW.status = 'cancelled' THEN
+                'Прием отменен'
+            WHEN TG_OP = 'INSERT' THEN
+                'Назначен прием'
+            ELSE
+                'Запись на прием изменена'
+            END);
+    INSERT INTO audit_log (user_id, table_name, operation, record_key)
+        VALUES (NEW.doctor_id, 'medical_visit', TG_OP, NEW.visit_id::text);
+    RETURN NEW;
+END
+$$;
+
+CREATE TRIGGER visit_notification
+    AFTER INSERT OR UPDATE OF patient_id,
+    doctor_id,
+    scheduled_at,
+    status,
+    symptoms,
+    health_state,
+    prescription,
+    examined_at ON medical_visit
+    FOR EACH ROW
+    EXECUTE FUNCTION notify_visit ();
+

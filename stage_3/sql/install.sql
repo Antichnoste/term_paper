@@ -6,3 +6,4 @@ BEGIN;
 \ir 04_indexes.sql
 \ir 05_seed.sql
 COMMIT;
+

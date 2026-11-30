@@ -1,31 +1,31 @@
 package ru.itmo.pathologic.entity;
 
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.Getter;
 import jakarta.persistence.*;
 import java.time.OffsetDateTime;
-import java.math.BigDecimal;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 
+/** Вид ресурса и единица измерения; признак мяса включает дополнительную проверку партий. */
 @Entity
-@Table(name="resource_type")
+@Table(name = "resource_type")
+@Getter
+@Setter
+@NoArgsConstructor
 public class ResourceType {
+    // Идентификатор выдает последовательность serial в PostgreSQL.
     @Id
-    @GeneratedValue(strategy=GenerationType.IDENTITY)
-    @Column(name="resource_type_id", nullable=false)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "resource_type_id", nullable = false)
     private Integer resourceTypeId;
-    @Column(name="name", nullable=false)
-    private String name;
-    @Column(name="unit", nullable=false)
-    private String unit;
-    @Column(name="is_meat", nullable=false)
-    private Boolean isMeat;
-    public ResourceType() {}
-    public Integer getResourceTypeId() { return resourceTypeId; }
-    public void setResourceTypeId(Integer value) { resourceTypeId=value; }
-    public String getName() { return name; }
-    public void setName(String value) { name=value; }
-    public String getUnit() { return unit; }
-    public void setUnit(String value) { unit=value; }
-    public Boolean getIsMeat() { return isMeat; }
-    public void setIsMeat(Boolean value) { isMeat=value; }
-}
 
+    @Column(name = "name", nullable = false)
+    private String name;
+
+    @Column(name = "unit", nullable = false)
+    private String unit;
+
+    @Column(name = "is_meat", nullable = false)
+    private Boolean isMeat;
+
+}
