@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="960" viewBox="0 0 1540 960">
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1,1 L10,6 L1,11" fill="none" stroke="#222" stroke-width="1.5"/></marker></defs>
+<rect width="1540" height="960" fill="white"/>
+<style>text{font-family:Arial,sans-serif;fill:#111}.title{font-size:25px;font-weight:700}.name{font-size:23px;font-weight:700}.method{font-size:20px}.small{font-size:19px}.box{fill:white;stroke:#222;stroke-width:1.6}.edge{fill:none;stroke:#333;stroke-width:1.5;stroke-dasharray:7 5;marker-end:url(#arrow)}</style>
+<text x="170" y="34" class="title" text-anchor="middle">controller: REST + DTO</text>
+<text x="640" y="34" class="title" text-anchor="middle">service: @Transactional</text>
+<text x="1202" y="34" class="title" text-anchor="middle">repository / PostgreSQL</text>
+<rect x="20" y="66" width="300" height="80" class="box"/>
+<text x="170.0" y="94" class="name" text-anchor="middle">AuthController</text>
+<path d="M20,105 H320" stroke="#222"/>
+<text x="34" y="131" class="method" text-anchor="start">+ REST endpoints</text>
+<rect x="420" y="66" width="440" height="80" class="box"/>
+<text x="640.0" y="94" class="name" text-anchor="middle">AccountService</text>
+<path d="M420,105 H860" stroke="#222"/>
+<text x="434" y="131" class="method" text-anchor="start">+ register(command) / profile()</text>
+<path d="M320,106 H410" class="edge"/>
+<rect x="20" y="160" width="300" height="80" class="box"/>
+<text x="170.0" y="188" class="name" text-anchor="middle">CatalogController</text>
+<path d="M20,199 H320" stroke="#222"/>
+<text x="34" y="225" class="method" text-anchor="start">+ REST endpoints</text>
+<rect x="420" y="160" width="440" height="80" class="box"/>
+<text x="640.0" y="188" class="name" text-anchor="middle">CatalogService</text>
+<path d="M420,199 H860" stroke="#222"/>
+<text x="434" y="225" class="method" text-anchor="start">+ publicMap() : List&lt;MapView&gt;</text>
+<path d="M320,200 H410" class="edge"/>
+<rect x="20" y="254" width="300" height="80" class="box"/>
+<text x="170.0" y="282" class="name" text-anchor="middle">QuarantineController</text>
+<path d="M20,293 H320" stroke="#222"/>
+<text x="34" y="319" class="method" text-anchor="start">+ REST endpoints</text>
+<rect x="420" y="254" width="440" height="80" class="box"/>
+<text x="640.0" y="282" class="name" text-anchor="middle">QuarantineService</text>
+<path d="M420,293 H860" stroke="#222"/>
+<text x="434" y="319" class="method" text-anchor="start">+ change(command) : OrderVersionView</text>
+<path d="M320,294 H410" class="edge"/>
+<rect x="20" y="348" width="300" height="80" class="box"/>
+<text x="170.0" y="376" class="name" text-anchor="middle">ResearchController</text>
+<path d="M20,387 H320" stroke="#222"/>
+<text x="34" y="413" class="method" text-anchor="start">+ REST endpoints</text>
+<rect x="420" y="348" width="440" height="80" class="box"/>
+<text x="640.0" y="376" class="name" text-anchor="middle">ResearchService</text>
+<path d="M420,387 H860" stroke="#222"/>
+<text x="434" y="413" class="method" text-anchor="start">+ finish(id, result) : ExpeditionView</text>
+<path d="M320,388 H410" class="edge"/>
+<rect x="20" y="442" width="300" height="80" class="box"/>
+<text x="170.0" y="470" class="name" text-anchor="middle">MedicalController</text>
+<path d="M20,481 H320" stroke="#222"/>
+<text x="34" y="507" class="method" text-anchor="start">+ REST endpoints</text>
+<rect x="420" y="442" width="440" height="80" class="box"/>
+<text x="640.0" y="470" class="name" text-anchor="middle">MedicalService</text>
+<path d="M420,481 H860" stroke="#222"/>
+<text x="434" y="507" class="method" text-anchor="start">+ schedule(command) / examine(id, result)</text>
+<path d="M320,482 H410" class="edge"/>
+<rect x="20" y="536" width="300" height="80" class="box"/>
+<text x="170.0" y="564" class="name" text-anchor="middle">ResourceController</text>
+<path d="M20,575 H320" stroke="#222"/>
+<text x="34" y="601" class="method" text-anchor="start">+ REST endpoints</text>
+<rect x="420" y="536" width="440" height="80" class="box"/>
+<text x="640.0" y="564" class="name" text-anchor="middle">ResourceService</text>
+<path d="M420,575 H860" stroke="#222"/>
+<text x="434" y="601" class="method" text-anchor="start">+ inspect(id, result) / receive(trip, resource)</text>
+<path d="M320,576 H410" class="edge"/>
+<rect x="20" y="630" width="300" height="80" class="box"/>
+<text x="170.0" y="658" class="name" text-anchor="middle">TripController</text>
+<path d="M20,669 H320" stroke="#222"/>
+<text x="34" y="695" class="method" text-anchor="start">+ REST endpoints</text>
+<rect x="420" y="630" width="440" height="80" class="box"/>
+<text x="640.0" y="658" class="name" text-anchor="middle">TripService</text>
+<path d="M420,669 H860" stroke="#222"/>
+<text x="434" y="695" class="method" text-anchor="start">+ dispatch(id) / finish(id, result)</text>
+<path d="M320,670 H410" class="edge"/>
+<rect x="20" y="724" width="300" height="80" class="box"/>
+<text x="170.0" y="752" class="name" text-anchor="middle">RelocationController</text>
+<path d="M20,763 H320" stroke="#222"/>
+<text x="34" y="789" class="method" text-anchor="start">+ REST endpoints</text>
+<rect x="420" y="724" width="440" height="80" class="box"/>
+<text x="640.0" y="752" class="name" text-anchor="middle">RelocationService</text>
+<path d="M420,763 H860" stroke="#222"/>
+<text x="434" y="789" class="method" text-anchor="start">+ create(command) / finish(id)</text>
+<path d="M320,764 H410" class="edge"/>
+<rect x="970" y="66" width="480" height="190" class="box"/>
+<text x="1210.0" y="94" class="name" text-anchor="middle">«interface» JpaRepository&lt;T, ID&gt;</text>
+<path d="M970,105 H1450" stroke="#222"/>
+<text x="984" y="131" class="method" text-anchor="start">+ findById(id) / saveAndFlush(entity)</text>
+<text x="984" y="157" class="method" text-anchor="start">20 интерфейсов Spring Data JPA</text>
+<text x="984" y="183" class="method" text-anchor="start">ApplicationUserRepository, TripItemRepository,</text>
+<text x="984" y="209" class="method" text-anchor="start">CourierTripRepository и остальные</text>
+<text x="984" y="235" class="method" text-anchor="start">Репозитории: lockById() → блокировка</text>
+<rect x="970" y="288" width="480" height="101" class="box"/>
+<text x="1210.0" y="316" class="name" text-anchor="middle">ViewRepository</text>
+<path d="M970,327 H1450" stroke="#222"/>
+<text x="984" y="353" class="method" text-anchor="start">+ publicMap() / stock()</text>
+<text x="984" y="379" class="method" text-anchor="start">JdbcTemplate → два SQL-представления</text>
+<rect x="970" y="422" width="480" height="236" class="box"/>
+<text x="1210.0" y="450" class="name" text-anchor="middle">CriticalOperations</text>
+<path d="M970,461 H1450" stroke="#222"/>
+<text x="984" y="487" class="method" text-anchor="start">+ changeQuarantine(...)</text>
+<text x="984" y="513" class="method" text-anchor="start">+ dispatchDelivery(...) / finishTrip(...)</text>
+<text x="984" y="539" class="method" text-anchor="start">+ receiveResource(...)</text>
+<text x="984" y="565" class="method" text-anchor="start">+ finishExpedition(...)</text>
+<text x="984" y="591" class="method" text-anchor="start">+ completeRelocation(...)</text>
+<text x="984" y="617" class="method" text-anchor="start">EntityManager.flush() → JDBC → clear()</text>
+<text x="984" y="643" class="method" text-anchor="start">@Transactional(MANDATORY)</text>
+<rect x="970" y="691" width="480" height="114" class="box"/>
+<text x="1210.0" y="719" class="name" text-anchor="middle">«database» PostgreSQL: studs</text>
+<path d="M970,730 H1450" stroke="#222"/>
+<text x="984" y="756" class="method" text-anchor="start">s466113.pathologic_*</text>
+<text x="984" y="782" class="method" text-anchor="start">20 таблиц • 2 представления • 6 операций</text>
+<path d="M860,106 H960" class="edge"/>
+<text x="870" y="92" class="small" text-anchor="start">JPA</text>
+<path d="M860,200 H910 V328 H960" class="edge"/>
+<text x="872" y="222" class="small" text-anchor="start">JDBC</text>
+<path d="M860,294 H890 V462 H960" class="edge"/>
+<path d="M860,388 H904 V514 H960" class="edge"/>
+<path d="M860,576 H960" class="edge"/>
+<path d="M860,670 H920 V618 H960" class="edge"/>
+<path d="M860,764 H940 V644 H960" class="edge"/>
+<path d="M1210,658 V680" class="edge"/>
+<text x="1235" y="679" class="small" text-anchor="start">SELECT / CALL</text>
+<path d="M1450,160 H1480 V718 H1460" class="edge"/>
+<path d="M1450,336 H1510 V760 H1460" class="edge"/>
+<path d="M20,837 H1450" stroke="#aaa"/>
+<rect x="20" y="855" width="440" height="87" class="box"/>
+<text x="240.0" y="883" class="name" text-anchor="middle">AccessPolicy / UserPrincipal</text>
+<path d="M20,894 H460" stroke="#222"/>
+<text x="34" y="920" class="method" text-anchor="start">Роль и автор из серверной HTTP-сессии</text>
+<rect x="490" y="855" width="480" height="87" class="box"/>
+<text x="730.0" y="883" class="name" text-anchor="middle">PersistenceSupport</text>
+<path d="M490,894 H970" stroke="#222"/>
+<text x="504" y="920" class="method" text-anchor="start">saveAndFlush() + refresh() / audit()</text>
+<rect x="1000" y="855" width="450" height="87" class="box"/>
+<text x="1225.0" y="883" class="name" text-anchor="middle">«entity» / «record»</text>
+<path d="M1000,894 H1450" stroke="#222"/>
+<text x="1014" y="920" class="method" text-anchor="start">20 JPA-сущностей / Commands / Views</text>
+</svg>

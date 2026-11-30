@@ -1,0 +1,26 @@
+{
+  "checkedOn": "2026-11-30",
+  "target": "helios, pg:5432/studs",
+  "serverVersion": "18.3",
+  "schema": "s466113",
+  "objectPrefix": "pathologic_",
+  "tables": 20,
+  "columns": 133,
+  "foreignKeys": 39,
+  "freshInstallAssertions": 56,
+  "freshInstallMethod": "create pathologic_verify_* and seed + test in a single transaction, then ROLLBACK",
+  "temporaryVerificationTablesAfterRollback": 0,
+  "legacyTablesPresent": [
+    "app_user",
+    "car",
+    "coordinates",
+    "human_being",
+    "import_history"
+  ],
+  "assessmentStateType": "text",
+  "pickupPointNullable": false,
+  "inspectionStatusNullable": true,
+  "noPrefixedDomainValues": true,
+  "result": "passed",
+  "prefixedProjectTriggers": 25
+}

@@ -1,0 +1,14 @@
+{
+  "checkedOn": "2026-11-30",
+  "renderer": "Microsoft Word native PDF export + Poppler page PNGs",
+  "canonicalRenderer": "render_docx.py attempted; LibreOffice soffice.exe absent on this Windows host",
+  "pages": 20,
+  "originalPageCount": 14,
+  "allPagesVisuallyInspected": true,
+  "newPages": [15, 16, 17, 18, 19, 20],
+  "classDiagramPage": 16,
+  "newDiagramOrientation": "landscape",
+  "unchangedOriginalPageText": "pages 2 through 14 equal the stage-2 reference after whitespace normalization",
+  "unchangedPagePixelsBetweenQaIterations": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+  "result": "passed"
+}

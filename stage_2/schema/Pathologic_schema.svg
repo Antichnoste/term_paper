@@ -1,0 +1,451 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2520" height="1780" viewBox="0 0 2520 1780">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,sans-serif;fill:#000}.relationship{fill:none;stroke:#111;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}.glyph{fill:none;stroke:#000;stroke-width:1.8}</style>
+<g class="edge"><title>district → app_user: district_id</title><path d="M 1220,150 L 1220,460 L 1290,460 L 1290,520" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1220,150 L 1220,460 L 1290,460 L 1290,520" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>district → assessment: district_id</title><path d="M 1060,110 L 940,110 L 940,170 L 880,170" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1060,110 L 940,110 L 940,170 L 880,170" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>quarantine_order → order_version: order_id</title><path d="M 220,190 L 220,460 L 160,460 L 160,520" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 220,190 L 220,460 L 160,460 L 160,520" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>district → warehouse: district_id</title><path d="M 1380,120 L 1500,120 L 1500,140 L 1560,140" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1380,120 L 1500,120 L 1500,140 L 1560,140" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>app_user → resource_request: requester_id</title><path d="M 1240,750 L 1240,910 L 1220,910 L 1220,970" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1240,750 L 1240,910 L 1220,910 L 1220,970" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>resource_request → request_item: request_id</title><path d="M 1380,1090 L 1500,1090 L 1500,1030 L 1560,1030" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1380,1090 L 1500,1090 L 1500,1030 L 1560,1030"/></g>
+<g class="edge"><title>resource_type → request_item: resource_type_id</title><path d="M 2060,1040 L 1940,1040 L 1940,1030 L 1880,1030" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 2060,1040 L 1940,1040 L 1940,1030 L 1880,1030"/></g>
+<g class="edge"><title>app_user → courier_trip: courier_id</title><path d="M 1380,640 L 1500,640 L 1500,610 L 1560,610" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1380,640 L 1500,640 L 1500,610 L 1560,610" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>app_user → courier_trip: coordinator_id</title><path d="M 1380,700 L 1500,700 L 1500,720 L 1560,720" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1380,700 L 1500,700 L 1500,720 L 1560,720" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>warehouse → courier_trip: to_warehouse_id</title><path d="M 1720,190 L 1720,520" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1720,190 L 1720,520" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>courier_trip → trip_item: trip_id</title><path d="M 1880,660 L 2000,660 L 2000,600 L 2060,600" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1880,660 L 2000,660 L 2000,600 L 2060,600"/></g>
+<g class="edge"><title>resource_type → trip_item: resource_type_id</title><path d="M 2220,970 L 2220,730 L 2160,730 L 2160,670" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 2220,970 L 2220,730 L 2160,730 L 2160,670"/></g>
+<g class="edge"><title>warehouse → stock_movement: warehouse_id</title><path d="M 1880,140 L 2000,140 L 2000,150 L 2060,150" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1880,140 L 2000,140 L 2000,150 L 2060,150" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>trip_item → stock_movement: trip_id, resource_type_id</title><path d="M 2220,520 L 2220,280" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 2220,520 L 2220,280" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>app_user → notification: user_id</title><path d="M 1060,620 L 880,620" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1060,620 L 880,620" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>order_version → notification: version_id</title><path d="M 380,690 L 500,690 L 500,620 L 560,620" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 380,690 L 500,690 L 500,620 L 560,620" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>expedition → sample: expedition_id</title><path d="M 1560,1540 L 1440,1540 L 1440,1480 L 1380,1480" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1560,1540 L 1440,1540 L 1440,1480 L 1380,1480" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>sample → experiment: sample_id</title><path d="M 1060,1480 L 940,1480 L 940,1520 L 880,1520" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1060,1480 L 940,1480 L 940,1520 L 880,1520" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>app_user → assessment: doctor_id</title><path d="M 1160,520 L 1160,320 L 790,320 L 790,260" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1160,520 L 1160,320 L 790,320 L 790,260" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>district → quarantine_order: district_id</title><path d="M 1060,130 L 900,130 L 900,50 L 440,50 L 440,140 L 380,140" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1060,130 L 900,130 L 900,50 L 440,50 L 440,140 L 380,140" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>assessment → order_version: assessment_id</title><path d="M 660,260 L 660,460 L 290,460 L 290,520" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 660,260 L 660,460 L 290,460 L 290,520" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>app_user → order_version: author_id</title><path d="M 1060,580 L 900,580 L 900,500 L 440,500 L 440,600 L 380,600" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1060,580 L 900,580 L 900,500 L 440,500 L 440,600 L 380,600" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>district → resource_request: district_id</title><path d="M 1280,150 L 1280,440 L 990,440 L 990,910 L 1140,910 L 1140,970" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1280,150 L 1280,440 L 990,440 L 990,910 L 1140,910 L 1140,970" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>resource_request → courier_trip: request_id</title><path d="M 1320,970 L 1320,850 L 1720,850 L 1720,790" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1320,970 L 1320,850 L 1720,850 L 1720,790" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>trip_item → meat_batch: trip_id, resource_type_id</title><path d="M 2290,670 L 2290,950 L 2400,950 L 2400,1360 L 2290,1360 L 2290,1420" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 2290,670 L 2290,950 L 2400,950 L 2400,1360 L 2290,1360 L 2290,1420" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>medical_visit → notification: visit_id</title><path d="M 220,970 L 220,770 L 720,770 L 720,710" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 220,970 L 220,770 L 720,770 L 720,710" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>app_user → relocation: resident_id</title><path d="M 1170,750 L 1170,890 L 620,890 L 620,970" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1170,750 L 1170,890 L 620,890 L 620,970" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>app_user → relocation: coordinator_id</title><path d="M 1210,750 L 1210,870 L 690,870 L 690,970" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1210,750 L 1210,870 L 690,870 L 690,970" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>app_user → stock_movement: author_id</title><path d="M 1380,590 L 1540,590 L 1540,260 L 2000,260 L 2000,220 L 2060,220" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1380,590 L 1540,590 L 1540,260 L 2000,260 L 2000,220 L 2060,220" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>app_user → medical_visit: patient_id</title><path d="M 1060,670 L 900,670 L 900,850 L 440,850 L 440,1060 L 380,1060" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1060,670 L 900,670 L 900,850 L 440,850 L 440,1060 L 380,1060" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>app_user → medical_visit: doctor_id</title><path d="M 1060,710 L 920,710 L 920,830 L 460,830 L 460,1150 L 380,1150" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1060,710 L 920,710 L 920,830 L 460,830 L 460,1150 L 380,1150" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>app_user → expedition: coordinator_id</title><path d="M 1280,750 L 1280,900 L 1480,900 L 1480,1350 L 1720,1350 L 1720,1420" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1280,750 L 1280,900 L 1480,900 L 1480,1350 L 1720,1350 L 1720,1420" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>app_user → expedition: responsible_id</title><path d="M 1310,750 L 1310,830 L 1460,830 L 1460,1330 L 1820,1330 L 1820,1420" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1310,750 L 1310,830 L 1460,830 L 1460,1330 L 1820,1330 L 1820,1420" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>app_user → experiment: doctor_id</title><path d="M 1140,750 L 1140,850 L 920,850 L 920,1360 L 720,1360 L 720,1420" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1140,750 L 1140,850 L 920,850 L 920,1360 L 720,1360 L 720,1420" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>district → relocation: from_district_id</title><path d="M 1120,150 L 1120,420 L 950,420 L 950,810 L 760,810 L 760,970" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1120,150 L 1120,420 L 950,420 L 950,810 L 760,810 L 760,970" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>district → relocation: to_district_id</title><path d="M 1170,150 L 1170,300 L 970,300 L 970,910 L 830,910 L 830,970" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1170,150 L 1170,300 L 970,300 L 970,910 L 830,910 L 830,970" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>app_user → meat_batch: inspected_by</title><path d="M 1340,750 L 1340,810 L 1700,810 L 1700,950 L 1990,950 L 1990,1360 L 2160,1360 L 2160,1420" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1340,750 L 1340,810 L 1700,810 L 1700,950 L 1990,950 L 1990,1360 L 2160,1360 L 2160,1420" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>district → expedition: district_id</title><path d="M 1330,150 L 1330,500 L 1450,500 L 1450,790 L 1440,790 L 1440,1070 L 1540,1070 L 1540,1310 L 1640,1310 L 1640,1420" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1330,150 L 1330,500 L 1450,500 L 1450,790 L 1440,790 L 1440,1070 L 1540,1070 L 1540,1310 L 1640,1310 L 1640,1420" stroke-dasharray="7 5"/></g>
+<g class="edge"><title>app_user → audit_log: user_id</title><path d="M 1110,750 L 1110,950 L 900,950 L 900,1340 L 220,1340 L 220,1420" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<path class="relationship" d="M 1110,750 L 1110,950 L 900,950 L 900,1340 L 220,1340 L 220,1420" stroke-dasharray="7 5"/></g>
+<g class="node"><title>quarantine_order</title><rect x="60" y="70" width="320" height="120" fill="white" stroke="black" stroke-width="1.6"/>
+<path d="M 60,99 H 380" stroke="black" stroke-width="1.3"/>
+<text x="220.0" y="90" font-size="16" font-weight="bold" text-anchor="middle">quarantine_order</text>
+<text x="69" y="118" font-size="14">order_id</text><text x="235" y="118" font-size="14">serial</text><text x="371" y="118" font-size="13" text-anchor="end">PK</text>
+<text x="69" y="139" font-size="14">district_id</text><text x="235" y="139" font-size="14">int</text><text x="371" y="139" font-size="13" text-anchor="end">FK</text>
+<text x="69" y="160" font-size="14">status</text><text x="235" y="160" font-size="14">text</text><text x="371" y="160" font-size="13" text-anchor="end"></text>
+<text x="69" y="181" font-size="14">updated_at</text><text x="235" y="181" font-size="14">timestamptz</text><text x="371" y="181" font-size="13" text-anchor="end"></text>
+</g>
+<g class="node"><title>assessment</title><rect x="560" y="70" width="320" height="190" fill="white" stroke="black" stroke-width="1.6"/>
+<path d="M 560,99 H 880" stroke="black" stroke-width="1.3"/>
+<text x="720.0" y="90" font-size="16" font-weight="bold" text-anchor="middle">assessment</text>
+<text x="569" y="118" font-size="14">assessment_id</text><text x="735" y="118" font-size="14">serial</text><text x="871" y="118" font-size="13" text-anchor="end">PK</text>
+<text x="569" y="139" font-size="14">district_id</text><text x="735" y="139" font-size="14">int</text><text x="871" y="139" font-size="13" text-anchor="end">FK</text>
+<text x="569" y="160" font-size="14">doctor_id</text><text x="735" y="160" font-size="14">int</text><text x="871" y="160" font-size="13" text-anchor="end">FK</text>
+<text x="569" y="181" font-size="14">state</text><text x="735" y="181" font-size="14">text</text><text x="871" y="181" font-size="13" text-anchor="end"></text>
+<text x="569" y="202" font-size="14">recommendation</text><text x="735" y="202" font-size="14">text</text><text x="871" y="202" font-size="13" text-anchor="end"></text>
+<text x="569" y="223" font-size="14">reason</text><text x="735" y="223" font-size="14">text</text><text x="871" y="223" font-size="13" text-anchor="end"></text>
+<text x="569" y="244" font-size="14">created_at</text><text x="735" y="244" font-size="14">timestamptz</text><text x="871" y="244" font-size="13" text-anchor="end"></text>
+</g>
+<g class="node"><title>district</title><rect x="1060" y="70" width="320" height="80" fill="white" stroke="black" stroke-width="1.6"/>
+<path d="M 1060,99 H 1380" stroke="black" stroke-width="1.3"/>
+<text x="1220.0" y="90" font-size="16" font-weight="bold" text-anchor="middle">district</text>
+<text x="1069" y="118" font-size="14">district_id</text><text x="1235" y="118" font-size="14">serial</text><text x="1371" y="118" font-size="13" text-anchor="end">PK</text>
+<text x="1069" y="139" font-size="14">name</text><text x="1235" y="139" font-size="14">text</text><text x="1371" y="139" font-size="13" text-anchor="end">UQ</text>
+</g>
+<g class="node"><title>warehouse</title><rect x="1560" y="70" width="320" height="120" fill="white" stroke="black" stroke-width="1.6"/>
+<path d="M 1560,99 H 1880" stroke="black" stroke-width="1.3"/>
+<text x="1720.0" y="90" font-size="16" font-weight="bold" text-anchor="middle">warehouse</text>
+<text x="1569" y="118" font-size="14">warehouse_id</text><text x="1735" y="118" font-size="14">serial</text><text x="1871" y="118" font-size="13" text-anchor="end">PK</text>
+<text x="1569" y="139" font-size="14">name</text><text x="1735" y="139" font-size="14">text</text><text x="1871" y="139" font-size="13" text-anchor="end">UQ</text>
+<text x="1569" y="160" font-size="14">district_id</text><text x="1735" y="160" font-size="14">int</text><text x="1871" y="160" font-size="13" text-anchor="end">FK</text>
+<text x="1569" y="181" font-size="14">is_central</text><text x="1735" y="181" font-size="14">boolean</text><text x="1871" y="181" font-size="13" text-anchor="end"></text>
+</g>
+<g class="node"><title>stock_movement</title><rect x="2060" y="70" width="320" height="210" fill="white" stroke="black" stroke-width="1.6"/>
+<path d="M 2060,99 H 2380" stroke="black" stroke-width="1.3"/>
+<text x="2220.0" y="90" font-size="16" font-weight="bold" text-anchor="middle">stock_movement</text>
+<text x="2069" y="118" font-size="14">movement_id</text><text x="2235" y="118" font-size="14">serial</text><text x="2371" y="118" font-size="13" text-anchor="end">PK</text>
+<text x="2069" y="139" font-size="14">warehouse_id</text><text x="2235" y="139" font-size="14">int</text><text x="2371" y="139" font-size="13" text-anchor="end">FK</text>
+<text x="2069" y="160" font-size="14">trip_id</text><text x="2235" y="160" font-size="14">int</text><text x="2371" y="160" font-size="13" text-anchor="end">FK</text>
+<text x="2069" y="181" font-size="14">resource_type_id</text><text x="2235" y="181" font-size="14">int</text><text x="2371" y="181" font-size="13" text-anchor="end">FK</text>
+<text x="2069" y="202" font-size="14">operation</text><text x="2235" y="202" font-size="14">text</text><text x="2371" y="202" font-size="13" text-anchor="end"></text>
+<text x="2069" y="223" font-size="14">quantity</text><text x="2235" y="223" font-size="14">numeric(12,3)</text><text x="2371" y="223" font-size="13" text-anchor="end"></text>
+<text x="2069" y="244" font-size="14">author_id</text><text x="2235" y="244" font-size="14">int</text><text x="2371" y="244" font-size="13" text-anchor="end">FK</text>
+<text x="2069" y="265" font-size="14">created_at</text><text x="2235" y="265" font-size="14">timestamptz</text><text x="2371" y="265" font-size="13" text-anchor="end"></text>
+</g>
+<g class="node"><title>order_version</title><rect x="60" y="520" width="320" height="230" fill="white" stroke="black" stroke-width="1.6"/>
+<path d="M 60,549 H 380" stroke="black" stroke-width="1.3"/>
+<text x="220.0" y="540" font-size="16" font-weight="bold" text-anchor="middle">order_version</text>
+<text x="69" y="568" font-size="14">version_id</text><text x="235" y="568" font-size="14">serial</text><text x="371" y="568" font-size="13" text-anchor="end">PK</text>
+<text x="69" y="589" font-size="14">order_id</text><text x="235" y="589" font-size="14">int</text><text x="371" y="589" font-size="13" text-anchor="end">FK</text>
+<text x="69" y="610" font-size="14">number</text><text x="235" y="610" font-size="14">int</text><text x="371" y="610" font-size="13" text-anchor="end"></text>
+<text x="69" y="631" font-size="14">assessment_id</text><text x="235" y="631" font-size="14">int</text><text x="371" y="631" font-size="13" text-anchor="end">FK, UQ</text>
+<text x="69" y="652" font-size="14">author_id</text><text x="235" y="652" font-size="14">int</text><text x="371" y="652" font-size="13" text-anchor="end">FK</text>
+<text x="69" y="673" font-size="14">action</text><text x="235" y="673" font-size="14">text</text><text x="371" y="673" font-size="13" text-anchor="end"></text>
+<text x="69" y="694" font-size="14">restrictions</text><text x="235" y="694" font-size="14">text</text><text x="371" y="694" font-size="13" text-anchor="end"></text>
+<text x="69" y="715" font-size="14">reason</text><text x="235" y="715" font-size="14">text</text><text x="371" y="715" font-size="13" text-anchor="end"></text>
+<text x="69" y="736" font-size="14">created_at</text><text x="235" y="736" font-size="14">timestamptz</text><text x="371" y="736" font-size="13" text-anchor="end"></text>
+</g>
+<g class="node"><title>notification</title><rect x="560" y="520" width="320" height="190" fill="white" stroke="black" stroke-width="1.6"/>
+<path d="M 560,549 H 880" stroke="black" stroke-width="1.3"/>
+<text x="720.0" y="540" font-size="16" font-weight="bold" text-anchor="middle">notification</text>
+<text x="569" y="568" font-size="14">notification_id</text><text x="735" y="568" font-size="14">serial</text><text x="871" y="568" font-size="13" text-anchor="end">PK</text>
+<text x="569" y="589" font-size="14">user_id</text><text x="735" y="589" font-size="14">int</text><text x="871" y="589" font-size="13" text-anchor="end">FK</text>
+<text x="569" y="610" font-size="14">version_id</text><text x="735" y="610" font-size="14">int ?</text><text x="871" y="610" font-size="13" text-anchor="end">FK</text>
+<text x="569" y="631" font-size="14">visit_id</text><text x="735" y="631" font-size="14">int ?</text><text x="871" y="631" font-size="13" text-anchor="end">FK</text>
+<text x="569" y="652" font-size="14">message</text><text x="735" y="652" font-size="14">text</text><text x="871" y="652" font-size="13" text-anchor="end"></text>
+<text x="569" y="673" font-size="14">created_at</text><text x="735" y="673" font-size="14">timestamptz</text><text x="871" y="673" font-size="13" text-anchor="end"></text>
+<text x="569" y="694" font-size="14">read_at</text><text x="735" y="694" font-size="14">timestamptz ?</text><text x="871" y="694" font-size="13" text-anchor="end"></text>
+</g>
+<g class="node"><title>app_user</title><rect x="1060" y="520" width="320" height="230" fill="white" stroke="black" stroke-width="1.6"/>
+<path d="M 1060,549 H 1380" stroke="black" stroke-width="1.3"/>
+<text x="1220.0" y="540" font-size="16" font-weight="bold" text-anchor="middle">app_user</text>
+<text x="1069" y="568" font-size="14">user_id</text><text x="1235" y="568" font-size="14">serial</text><text x="1371" y="568" font-size="13" text-anchor="end">PK</text>
+<text x="1069" y="589" font-size="14">login</text><text x="1235" y="589" font-size="14">text</text><text x="1371" y="589" font-size="13" text-anchor="end">UQ</text>
+<text x="1069" y="610" font-size="14">password_hash</text><text x="1235" y="610" font-size="14">text</text><text x="1371" y="610" font-size="13" text-anchor="end"></text>
+<text x="1069" y="631" font-size="14">name</text><text x="1235" y="631" font-size="14">text</text><text x="1371" y="631" font-size="13" text-anchor="end"></text>
+<text x="1069" y="652" font-size="14">role</text><text x="1235" y="652" font-size="14">text</text><text x="1371" y="652" font-size="13" text-anchor="end"></text>
+<text x="1069" y="673" font-size="14">district_id</text><text x="1235" y="673" font-size="14">int</text><text x="1371" y="673" font-size="13" text-anchor="end">FK</text>
+<text x="1069" y="694" font-size="14">exit_allowed</text><text x="1235" y="694" font-size="14">boolean</text><text x="1371" y="694" font-size="13" text-anchor="end"></text>
+<text x="1069" y="715" font-size="14">permission_reason</text><text x="1235" y="715" font-size="14">text ?</text><text x="1371" y="715" font-size="13" text-anchor="end"></text>
+<text x="1069" y="736" font-size="14">updated_at</text><text x="1235" y="736" font-size="14">timestamptz</text><text x="1371" y="736" font-size="13" text-anchor="end"></text>
+</g>
+<g class="node"><title>courier_trip</title><rect x="1560" y="520" width="320" height="270" fill="white" stroke="black" stroke-width="1.6"/>
+<path d="M 1560,549 H 1880" stroke="black" stroke-width="1.3"/>
+<text x="1720.0" y="540" font-size="16" font-weight="bold" text-anchor="middle">courier_trip</text>
+<text x="1569" y="568" font-size="14">trip_id</text><text x="1735" y="568" font-size="14">serial</text><text x="1871" y="568" font-size="13" text-anchor="end">PK</text>
+<text x="1569" y="589" font-size="14">kind</text><text x="1735" y="589" font-size="14">text</text><text x="1871" y="589" font-size="13" text-anchor="end"></text>
+<text x="1569" y="610" font-size="14">pickup_point</text><text x="1735" y="610" font-size="14">text</text><text x="1871" y="610" font-size="13" text-anchor="end"></text>
+<text x="1569" y="631" font-size="14">courier_id</text><text x="1735" y="631" font-size="14">int</text><text x="1871" y="631" font-size="13" text-anchor="end">FK</text>
+<text x="1569" y="652" font-size="14">coordinator_id</text><text x="1735" y="652" font-size="14">int</text><text x="1871" y="652" font-size="13" text-anchor="end">FK</text>
+<text x="1569" y="673" font-size="14">request_id</text><text x="1735" y="673" font-size="14">int ?</text><text x="1871" y="673" font-size="13" text-anchor="end">FK</text>
+<text x="1569" y="694" font-size="14">to_warehouse_id</text><text x="1735" y="694" font-size="14">int ?</text><text x="1871" y="694" font-size="13" text-anchor="end">FK</text>
+<text x="1569" y="715" font-size="14">status</text><text x="1735" y="715" font-size="14">text</text><text x="1871" y="715" font-size="13" text-anchor="end"></text>
+<text x="1569" y="736" font-size="14">result</text><text x="1735" y="736" font-size="14">text ?</text><text x="1871" y="736" font-size="13" text-anchor="end"></text>
+<text x="1569" y="757" font-size="14">created_at</text><text x="1735" y="757" font-size="14">timestamptz</text><text x="1871" y="757" font-size="13" text-anchor="end"></text>
+<text x="1569" y="778" font-size="14">updated_at</text><text x="1735" y="778" font-size="14">timestamptz</text><text x="1871" y="778" font-size="13" text-anchor="end"></text>
+</g>
+<g class="node"><title>trip_item</title><rect x="2060" y="520" width="320" height="150" fill="white" stroke="black" stroke-width="1.6"/>
+<path d="M 2060,549 H 2380" stroke="black" stroke-width="1.3"/>
+<text x="2220.0" y="540" font-size="16" font-weight="bold" text-anchor="middle">trip_item</text>
+<text x="2069" y="568" font-size="14">trip_id</text><text x="2235" y="568" font-size="14">int</text><text x="2371" y="568" font-size="13" text-anchor="end">PK, FK</text>
+<text x="2069" y="589" font-size="14">resource_type_id</text><text x="2235" y="589" font-size="14">int</text><text x="2371" y="589" font-size="13" text-anchor="end">PK, FK</text>
+<text x="2069" y="610" font-size="14">planned_quantity</text><text x="2235" y="610" font-size="14">numeric(12,3)</text><text x="2371" y="610" font-size="13" text-anchor="end"></text>
+<text x="2069" y="631" font-size="14">actual_quantity</text><text x="2235" y="631" font-size="14">numeric(12,3) ?</text><text x="2371" y="631" font-size="13" text-anchor="end"></text>
+<text x="2069" y="652" font-size="14">updated_at</text><text x="2235" y="652" font-size="14">timestamptz</text><text x="2371" y="652" font-size="13" text-anchor="end"></text>
+</g>
+<g class="node"><title>medical_visit</title><rect x="60" y="970" width="320" height="250" fill="white" stroke="black" stroke-width="1.6"/>
+<path d="M 60,999 H 380" stroke="black" stroke-width="1.3"/>
+<text x="220.0" y="990" font-size="16" font-weight="bold" text-anchor="middle">medical_visit</text>
+<text x="69" y="1018" font-size="14">visit_id</text><text x="235" y="1018" font-size="14">serial</text><text x="371" y="1018" font-size="13" text-anchor="end">PK</text>
+<text x="69" y="1039" font-size="14">patient_id</text><text x="235" y="1039" font-size="14">int</text><text x="371" y="1039" font-size="13" text-anchor="end">FK</text>
+<text x="69" y="1060" font-size="14">doctor_id</text><text x="235" y="1060" font-size="14">int</text><text x="371" y="1060" font-size="13" text-anchor="end">FK</text>
+<text x="69" y="1081" font-size="14">scheduled_at</text><text x="235" y="1081" font-size="14">timestamptz</text><text x="371" y="1081" font-size="13" text-anchor="end"></text>
+<text x="69" y="1102" font-size="14">status</text><text x="235" y="1102" font-size="14">text</text><text x="371" y="1102" font-size="13" text-anchor="end"></text>
+<text x="69" y="1123" font-size="14">symptoms</text><text x="235" y="1123" font-size="14">text ?</text><text x="371" y="1123" font-size="13" text-anchor="end"></text>
+<text x="69" y="1144" font-size="14">health_state</text><text x="235" y="1144" font-size="14">text ?</text><text x="371" y="1144" font-size="13" text-anchor="end"></text>
+<text x="69" y="1165" font-size="14">prescription</text><text x="235" y="1165" font-size="14">text ?</text><text x="371" y="1165" font-size="13" text-anchor="end"></text>
+<text x="69" y="1186" font-size="14">examined_at</text><text x="235" y="1186" font-size="14">timestamptz ?</text><text x="371" y="1186" font-size="13" text-anchor="end"></text>
+<text x="69" y="1207" font-size="14">updated_at</text><text x="235" y="1207" font-size="14">timestamptz</text><text x="371" y="1207" font-size="13" text-anchor="end"></text>
+</g>
+<g class="node"><title>relocation</title><rect x="560" y="970" width="320" height="230" fill="white" stroke="black" stroke-width="1.6"/>
+<path d="M 560,999 H 880" stroke="black" stroke-width="1.3"/>
+<text x="720.0" y="990" font-size="16" font-weight="bold" text-anchor="middle">relocation</text>
+<text x="569" y="1018" font-size="14">relocation_id</text><text x="735" y="1018" font-size="14">serial</text><text x="871" y="1018" font-size="13" text-anchor="end">PK</text>
+<text x="569" y="1039" font-size="14">resident_id</text><text x="735" y="1039" font-size="14">int</text><text x="871" y="1039" font-size="13" text-anchor="end">FK</text>
+<text x="569" y="1060" font-size="14">from_district_id</text><text x="735" y="1060" font-size="14">int</text><text x="871" y="1060" font-size="13" text-anchor="end">FK</text>
+<text x="569" y="1081" font-size="14">to_district_id</text><text x="735" y="1081" font-size="14">int</text><text x="871" y="1081" font-size="13" text-anchor="end">FK</text>
+<text x="569" y="1102" font-size="14">coordinator_id</text><text x="735" y="1102" font-size="14">int</text><text x="871" y="1102" font-size="13" text-anchor="end">FK</text>
+<text x="569" y="1123" font-size="14">reason</text><text x="735" y="1123" font-size="14">text</text><text x="871" y="1123" font-size="13" text-anchor="end"></text>
+<text x="569" y="1144" font-size="14">status</text><text x="735" y="1144" font-size="14">text</text><text x="871" y="1144" font-size="13" text-anchor="end"></text>
+<text x="569" y="1165" font-size="14">result_reason</text><text x="735" y="1165" font-size="14">text ?</text><text x="871" y="1165" font-size="13" text-anchor="end"></text>
+<text x="569" y="1186" font-size="14">updated_at</text><text x="735" y="1186" font-size="14">timestamptz</text><text x="871" y="1186" font-size="13" text-anchor="end"></text>
+</g>
+<g class="node"><title>resource_request</title><rect x="1060" y="970" width="320" height="210" fill="white" stroke="black" stroke-width="1.6"/>
+<path d="M 1060,999 H 1380" stroke="black" stroke-width="1.3"/>
+<text x="1220.0" y="990" font-size="16" font-weight="bold" text-anchor="middle">resource_request</text>
+<text x="1069" y="1018" font-size="14">request_id</text><text x="1235" y="1018" font-size="14">serial</text><text x="1371" y="1018" font-size="13" text-anchor="end">PK</text>
+<text x="1069" y="1039" font-size="14">district_id</text><text x="1235" y="1039" font-size="14">int</text><text x="1371" y="1039" font-size="13" text-anchor="end">FK</text>
+<text x="1069" y="1060" font-size="14">requester_id</text><text x="1235" y="1060" font-size="14">int</text><text x="1371" y="1060" font-size="13" text-anchor="end">FK</text>
+<text x="1069" y="1081" font-size="14">reason</text><text x="1235" y="1081" font-size="14">text</text><text x="1371" y="1081" font-size="13" text-anchor="end"></text>
+<text x="1069" y="1102" font-size="14">status</text><text x="1235" y="1102" font-size="14">text</text><text x="1371" y="1102" font-size="13" text-anchor="end"></text>
+<text x="1069" y="1123" font-size="14">rejection_reason</text><text x="1235" y="1123" font-size="14">text ?</text><text x="1371" y="1123" font-size="13" text-anchor="end"></text>
+<text x="1069" y="1144" font-size="14">created_at</text><text x="1235" y="1144" font-size="14">timestamptz</text><text x="1371" y="1144" font-size="13" text-anchor="end"></text>
+<text x="1069" y="1165" font-size="14">updated_at</text><text x="1235" y="1165" font-size="14">timestamptz</text><text x="1371" y="1165" font-size="13" text-anchor="end"></text>
+</g>
+<g class="node"><title>request_item</title><rect x="1560" y="970" width="320" height="100" fill="white" stroke="black" stroke-width="1.6"/>
+<path d="M 1560,999 H 1880" stroke="black" stroke-width="1.3"/>
+<text x="1720.0" y="990" font-size="16" font-weight="bold" text-anchor="middle">request_item</text>
+<text x="1569" y="1018" font-size="14">request_id</text><text x="1735" y="1018" font-size="14">int</text><text x="1871" y="1018" font-size="13" text-anchor="end">PK, FK</text>
+<text x="1569" y="1039" font-size="14">resource_type_id</text><text x="1735" y="1039" font-size="14">int</text><text x="1871" y="1039" font-size="13" text-anchor="end">PK, FK</text>
+<text x="1569" y="1060" font-size="14">quantity</text><text x="1735" y="1060" font-size="14">numeric(12,3)</text><text x="1871" y="1060" font-size="13" text-anchor="end"></text>
+</g>
+<g class="node"><title>resource_type</title><rect x="2060" y="970" width="320" height="120" fill="white" stroke="black" stroke-width="1.6"/>
+<path d="M 2060,999 H 2380" stroke="black" stroke-width="1.3"/>
+<text x="2220.0" y="990" font-size="16" font-weight="bold" text-anchor="middle">resource_type</text>
+<text x="2069" y="1018" font-size="14">resource_type_id</text><text x="2235" y="1018" font-size="14">serial</text><text x="2371" y="1018" font-size="13" text-anchor="end">PK</text>
+<text x="2069" y="1039" font-size="14">name</text><text x="2235" y="1039" font-size="14">text</text><text x="2371" y="1039" font-size="13" text-anchor="end">UQ</text>
+<text x="2069" y="1060" font-size="14">unit</text><text x="2235" y="1060" font-size="14">text</text><text x="2371" y="1060" font-size="13" text-anchor="end"></text>
+<text x="2069" y="1081" font-size="14">is_meat</text><text x="2235" y="1081" font-size="14">boolean</text><text x="2371" y="1081" font-size="13" text-anchor="end"></text>
+</g>
+<g class="node"><title>audit_log</title><rect x="60" y="1420" width="320" height="170" fill="white" stroke="black" stroke-width="1.6"/>
+<path d="M 60,1449 H 380" stroke="black" stroke-width="1.3"/>
+<text x="220.0" y="1440" font-size="16" font-weight="bold" text-anchor="middle">audit_log</text>
+<text x="69" y="1468" font-size="14">log_id</text><text x="235" y="1468" font-size="14">serial</text><text x="371" y="1468" font-size="13" text-anchor="end">PK</text>
+<text x="69" y="1489" font-size="14">user_id</text><text x="235" y="1489" font-size="14">int</text><text x="371" y="1489" font-size="13" text-anchor="end">FK</text>
+<text x="69" y="1510" font-size="14">table_name</text><text x="235" y="1510" font-size="14">text</text><text x="371" y="1510" font-size="13" text-anchor="end"></text>
+<text x="69" y="1531" font-size="14">operation</text><text x="235" y="1531" font-size="14">text</text><text x="371" y="1531" font-size="13" text-anchor="end"></text>
+<text x="69" y="1552" font-size="14">record_key</text><text x="235" y="1552" font-size="14">text</text><text x="371" y="1552" font-size="13" text-anchor="end"></text>
+<text x="69" y="1573" font-size="14">created_at</text><text x="235" y="1573" font-size="14">timestamptz</text><text x="371" y="1573" font-size="13" text-anchor="end"></text>
+</g>
+<g class="node"><title>experiment</title><rect x="560" y="1420" width="320" height="190" fill="white" stroke="black" stroke-width="1.6"/>
+<path d="M 560,1449 H 880" stroke="black" stroke-width="1.3"/>
+<text x="720.0" y="1440" font-size="16" font-weight="bold" text-anchor="middle">experiment</text>
+<text x="569" y="1468" font-size="14">experiment_id</text><text x="735" y="1468" font-size="14">serial</text><text x="871" y="1468" font-size="13" text-anchor="end">PK</text>
+<text x="569" y="1489" font-size="14">sample_id</text><text x="735" y="1489" font-size="14">int</text><text x="871" y="1489" font-size="13" text-anchor="end">FK, UQ</text>
+<text x="569" y="1510" font-size="14">doctor_id</text><text x="735" y="1510" font-size="14">int</text><text x="871" y="1510" font-size="13" text-anchor="end">FK</text>
+<text x="569" y="1531" font-size="14">goal</text><text x="735" y="1531" font-size="14">text</text><text x="871" y="1531" font-size="13" text-anchor="end"></text>
+<text x="569" y="1552" font-size="14">result</text><text x="735" y="1552" font-size="14">text ?</text><text x="871" y="1552" font-size="13" text-anchor="end"></text>
+<text x="569" y="1573" font-size="14">conclusion</text><text x="735" y="1573" font-size="14">text ?</text><text x="871" y="1573" font-size="13" text-anchor="end"></text>
+<text x="569" y="1594" font-size="14">updated_at</text><text x="735" y="1594" font-size="14">timestamptz</text><text x="871" y="1594" font-size="13" text-anchor="end"></text>
+</g>
+<g class="node"><title>sample</title><rect x="1060" y="1420" width="320" height="100" fill="white" stroke="black" stroke-width="1.6"/>
+<path d="M 1060,1449 H 1380" stroke="black" stroke-width="1.3"/>
+<text x="1220.0" y="1440" font-size="16" font-weight="bold" text-anchor="middle">sample</text>
+<text x="1069" y="1468" font-size="14">sample_id</text><text x="1235" y="1468" font-size="14">serial</text><text x="1371" y="1468" font-size="13" text-anchor="end">PK</text>
+<text x="1069" y="1489" font-size="14">expedition_id</text><text x="1235" y="1489" font-size="14">int</text><text x="1371" y="1489" font-size="13" text-anchor="end">FK</text>
+<text x="1069" y="1510" font-size="14">label</text><text x="1235" y="1510" font-size="14">text</text><text x="1371" y="1510" font-size="13" text-anchor="end"></text>
+</g>
+<g class="node"><title>expedition</title><rect x="1560" y="1420" width="320" height="210" fill="white" stroke="black" stroke-width="1.6"/>
+<path d="M 1560,1449 H 1880" stroke="black" stroke-width="1.3"/>
+<text x="1720.0" y="1440" font-size="16" font-weight="bold" text-anchor="middle">expedition</text>
+<text x="1569" y="1468" font-size="14">expedition_id</text><text x="1735" y="1468" font-size="14">serial</text><text x="1871" y="1468" font-size="13" text-anchor="end">PK</text>
+<text x="1569" y="1489" font-size="14">district_id</text><text x="1735" y="1489" font-size="14">int</text><text x="1871" y="1489" font-size="13" text-anchor="end">FK</text>
+<text x="1569" y="1510" font-size="14">coordinator_id</text><text x="1735" y="1510" font-size="14">int</text><text x="1871" y="1510" font-size="13" text-anchor="end">FK</text>
+<text x="1569" y="1531" font-size="14">responsible_id</text><text x="1735" y="1531" font-size="14">int</text><text x="1871" y="1531" font-size="13" text-anchor="end">FK</text>
+<text x="1569" y="1552" font-size="14">goal</text><text x="1735" y="1552" font-size="14">text</text><text x="1871" y="1552" font-size="13" text-anchor="end"></text>
+<text x="1569" y="1573" font-size="14">status</text><text x="1735" y="1573" font-size="14">text</text><text x="1871" y="1573" font-size="13" text-anchor="end"></text>
+<text x="1569" y="1594" font-size="14">report</text><text x="1735" y="1594" font-size="14">text ?</text><text x="1871" y="1594" font-size="13" text-anchor="end"></text>
+<text x="1569" y="1615" font-size="14">updated_at</text><text x="1735" y="1615" font-size="14">timestamptz</text><text x="1871" y="1615" font-size="13" text-anchor="end"></text>
+</g>
+<g class="node"><title>meat_batch</title><rect x="2060" y="1420" width="320" height="230" fill="white" stroke="black" stroke-width="1.6"/>
+<path d="M 2060,1449 H 2380" stroke="black" stroke-width="1.3"/>
+<text x="2220.0" y="1440" font-size="16" font-weight="bold" text-anchor="middle">meat_batch</text>
+<text x="2069" y="1468" font-size="14">batch_id</text><text x="2235" y="1468" font-size="14">serial</text><text x="2371" y="1468" font-size="13" text-anchor="end">PK</text>
+<text x="2069" y="1489" font-size="14">trip_id</text><text x="2235" y="1489" font-size="14">int</text><text x="2371" y="1489" font-size="13" text-anchor="end">FK</text>
+<text x="2069" y="1510" font-size="14">resource_type_id</text><text x="2235" y="1510" font-size="14">int</text><text x="2371" y="1510" font-size="13" text-anchor="end">FK</text>
+<text x="2069" y="1531" font-size="14">batch_number</text><text x="2235" y="1531" font-size="14">text</text><text x="2371" y="1531" font-size="13" text-anchor="end">UQ</text>
+<text x="2069" y="1552" font-size="14">quantity</text><text x="2235" y="1552" font-size="14">numeric(12,3)</text><text x="2371" y="1552" font-size="13" text-anchor="end"></text>
+<text x="2069" y="1573" font-size="14">inspected_by</text><text x="2235" y="1573" font-size="14">int ?</text><text x="2371" y="1573" font-size="13" text-anchor="end">FK</text>
+<text x="2069" y="1594" font-size="14">inspection_status</text><text x="2235" y="1594" font-size="14">text ?</text><text x="2371" y="1594" font-size="13" text-anchor="end"></text>
+<text x="2069" y="1615" font-size="14">conclusion</text><text x="2235" y="1615" font-size="14">text ?</text><text x="2371" y="1615" font-size="13" text-anchor="end"></text>
+<text x="2069" y="1636" font-size="14">updated_at</text><text x="2235" y="1636" font-size="14">timestamptz</text><text x="2371" y="1636" font-size="13" text-anchor="end"></text>
+</g>
+<g class="cardinality">
+<path d="M 1220,151 L 1220,193" stroke="white" stroke-width="7"/><path d="M 1220,151 L 1220,193" class="glyph"/><path d="M 1227,159 L 1213,159" class="glyph"/><path d="M 1227,167 L 1213,167" class="glyph"/>
+<path d="M 1290,519 L 1290,477" stroke="white" stroke-width="7"/><path d="M 1290,519 L 1290,477" class="glyph"/><path d="M 1282,517 L 1290,500" class="glyph"/><path d="M 1298,517 L 1290,500" class="glyph"/><circle cx="1290" cy="488" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1059,110 L 1017,110" stroke="white" stroke-width="7"/><path d="M 1059,110 L 1017,110" class="glyph"/><path d="M 1051,117 L 1051,103" class="glyph"/><path d="M 1043,117 L 1043,103" class="glyph"/>
+<path d="M 881,170 L 923,170" stroke="white" stroke-width="7"/><path d="M 881,170 L 923,170" class="glyph"/><path d="M 883,162 L 900,170" class="glyph"/><path d="M 883,178 L 900,170" class="glyph"/><circle cx="912" cy="170" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1160,519 L 1160,477" stroke="white" stroke-width="7"/><path d="M 1160,519 L 1160,477" class="glyph"/><path d="M 1153,511 L 1167,511" class="glyph"/><path d="M 1153,503 L 1167,503" class="glyph"/>
+<path d="M 790,261 L 790,303" stroke="white" stroke-width="7"/><path d="M 790,261 L 790,303" class="glyph"/><path d="M 798,263 L 790,280" class="glyph"/><path d="M 782,263 L 790,280" class="glyph"/><circle cx="790" cy="292" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1059,130 L 1017,130" stroke="white" stroke-width="7"/><path d="M 1059,130 L 1017,130" class="glyph"/><path d="M 1051,137 L 1051,123" class="glyph"/><path d="M 1043,137 L 1043,123" class="glyph"/>
+<path d="M 381,140 L 423,140" stroke="white" stroke-width="7"/><path d="M 381,140 L 423,140" class="glyph"/><path d="M 383,132 L 400,140" class="glyph"/><path d="M 383,148 L 400,140" class="glyph"/><circle cx="412" cy="140" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 220,191 L 220,233" stroke="white" stroke-width="7"/><path d="M 220,191 L 220,233" class="glyph"/><path d="M 227,199 L 213,199" class="glyph"/><path d="M 227,207 L 213,207" class="glyph"/>
+<path d="M 160,519 L 160,477" stroke="white" stroke-width="7"/><path d="M 160,519 L 160,477" class="glyph"/><path d="M 152,517 L 160,500" class="glyph"/><path d="M 168,517 L 160,500" class="glyph"/><circle cx="160" cy="488" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 660,261 L 660,303" stroke="white" stroke-width="7"/><path d="M 660,261 L 660,303" class="glyph"/><path d="M 667,269 L 653,269" class="glyph"/><path d="M 667,277 L 653,277" class="glyph"/>
+<path d="M 290,519 L 290,477" stroke="white" stroke-width="7"/><path d="M 290,519 L 290,477" class="glyph"/><path d="M 283,511 L 297,511" class="glyph"/><circle cx="290" cy="488" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1059,580 L 1017,580" stroke="white" stroke-width="7"/><path d="M 1059,580 L 1017,580" class="glyph"/><path d="M 1051,587 L 1051,573" class="glyph"/><path d="M 1043,587 L 1043,573" class="glyph"/>
+<path d="M 381,600 L 423,600" stroke="white" stroke-width="7"/><path d="M 381,600 L 423,600" class="glyph"/><path d="M 383,592 L 400,600" class="glyph"/><path d="M 383,608 L 400,600" class="glyph"/><circle cx="412" cy="600" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1381,120 L 1423,120" stroke="white" stroke-width="7"/><path d="M 1381,120 L 1423,120" class="glyph"/><path d="M 1389,113 L 1389,127" class="glyph"/><path d="M 1397,113 L 1397,127" class="glyph"/>
+<path d="M 1559,140 L 1517,140" stroke="white" stroke-width="7"/><path d="M 1559,140 L 1517,140" class="glyph"/><path d="M 1557,148 L 1540,140" class="glyph"/><path d="M 1557,132 L 1540,140" class="glyph"/><circle cx="1528" cy="140" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1280,151 L 1280,193" stroke="white" stroke-width="7"/><path d="M 1280,151 L 1280,193" class="glyph"/><path d="M 1287,159 L 1273,159" class="glyph"/><path d="M 1287,167 L 1273,167" class="glyph"/>
+<path d="M 1140,969 L 1140,927" stroke="white" stroke-width="7"/><path d="M 1140,969 L 1140,927" class="glyph"/><path d="M 1132,967 L 1140,950" class="glyph"/><path d="M 1148,967 L 1140,950" class="glyph"/><circle cx="1140" cy="938" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1240,751 L 1240,793" stroke="white" stroke-width="7"/><path d="M 1240,751 L 1240,793" class="glyph"/><path d="M 1247,759 L 1233,759" class="glyph"/><path d="M 1247,767 L 1233,767" class="glyph"/>
+<path d="M 1220,969 L 1220,927" stroke="white" stroke-width="7"/><path d="M 1220,969 L 1220,927" class="glyph"/><path d="M 1212,967 L 1220,950" class="glyph"/><path d="M 1228,967 L 1220,950" class="glyph"/><circle cx="1220" cy="938" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1381,1090 L 1423,1090" stroke="white" stroke-width="7"/><path d="M 1381,1090 L 1423,1090" class="glyph"/><path d="M 1389,1083 L 1389,1097" class="glyph"/><path d="M 1397,1083 L 1397,1097" class="glyph"/>
+<path d="M 1559,1030 L 1517,1030" stroke="white" stroke-width="7"/><path d="M 1559,1030 L 1517,1030" class="glyph"/><path d="M 1557,1038 L 1540,1030" class="glyph"/><path d="M 1557,1022 L 1540,1030" class="glyph"/><circle cx="1528" cy="1030" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 2059,1040 L 2017,1040" stroke="white" stroke-width="7"/><path d="M 2059,1040 L 2017,1040" class="glyph"/><path d="M 2051,1047 L 2051,1033" class="glyph"/><path d="M 2043,1047 L 2043,1033" class="glyph"/>
+<path d="M 1881,1030 L 1923,1030" stroke="white" stroke-width="7"/><path d="M 1881,1030 L 1923,1030" class="glyph"/><path d="M 1883,1022 L 1900,1030" class="glyph"/><path d="M 1883,1038 L 1900,1030" class="glyph"/><circle cx="1912" cy="1030" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1381,640 L 1423,640" stroke="white" stroke-width="7"/><path d="M 1381,640 L 1423,640" class="glyph"/><path d="M 1389,633 L 1389,647" class="glyph"/><path d="M 1397,633 L 1397,647" class="glyph"/>
+<path d="M 1559,610 L 1517,610" stroke="white" stroke-width="7"/><path d="M 1559,610 L 1517,610" class="glyph"/><path d="M 1557,618 L 1540,610" class="glyph"/><path d="M 1557,602 L 1540,610" class="glyph"/><circle cx="1528" cy="610" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1381,700 L 1423,700" stroke="white" stroke-width="7"/><path d="M 1381,700 L 1423,700" class="glyph"/><path d="M 1389,693 L 1389,707" class="glyph"/><path d="M 1397,693 L 1397,707" class="glyph"/>
+<path d="M 1559,720 L 1517,720" stroke="white" stroke-width="7"/><path d="M 1559,720 L 1517,720" class="glyph"/><path d="M 1557,728 L 1540,720" class="glyph"/><path d="M 1557,712 L 1540,720" class="glyph"/><circle cx="1528" cy="720" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1320,969 L 1320,927" stroke="white" stroke-width="7"/><path d="M 1320,969 L 1320,927" class="glyph"/><path d="M 1313,961 L 1327,961" class="glyph"/><circle cx="1320" cy="938" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+<path d="M 1720,791 L 1720,833" stroke="white" stroke-width="7"/><path d="M 1720,791 L 1720,833" class="glyph"/><path d="M 1728,793 L 1720,810" class="glyph"/><path d="M 1712,793 L 1720,810" class="glyph"/><circle cx="1720" cy="822" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1720,191 L 1720,233" stroke="white" stroke-width="7"/><path d="M 1720,191 L 1720,233" class="glyph"/><path d="M 1727,199 L 1713,199" class="glyph"/><circle cx="1720" cy="222" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+<path d="M 1720,519 L 1720,477" stroke="white" stroke-width="7"/><path d="M 1720,519 L 1720,477" class="glyph"/><path d="M 1712,517 L 1720,500" class="glyph"/><path d="M 1728,517 L 1720,500" class="glyph"/><circle cx="1720" cy="488" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1881,660 L 1923,660" stroke="white" stroke-width="7"/><path d="M 1881,660 L 1923,660" class="glyph"/><path d="M 1889,653 L 1889,667" class="glyph"/><path d="M 1897,653 L 1897,667" class="glyph"/>
+<path d="M 2059,600 L 2017,600" stroke="white" stroke-width="7"/><path d="M 2059,600 L 2017,600" class="glyph"/><path d="M 2057,608 L 2040,600" class="glyph"/><path d="M 2057,592 L 2040,600" class="glyph"/><circle cx="2028" cy="600" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 2220,969 L 2220,927" stroke="white" stroke-width="7"/><path d="M 2220,969 L 2220,927" class="glyph"/><path d="M 2213,961 L 2227,961" class="glyph"/><path d="M 2213,953 L 2227,953" class="glyph"/>
+<path d="M 2160,671 L 2160,713" stroke="white" stroke-width="7"/><path d="M 2160,671 L 2160,713" class="glyph"/><path d="M 2168,673 L 2160,690" class="glyph"/><path d="M 2152,673 L 2160,690" class="glyph"/><circle cx="2160" cy="702" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 2290,671 L 2290,713" stroke="white" stroke-width="7"/><path d="M 2290,671 L 2290,713" class="glyph"/><path d="M 2297,679 L 2283,679" class="glyph"/><path d="M 2297,687 L 2283,687" class="glyph"/>
+<path d="M 2290,1419 L 2290,1377" stroke="white" stroke-width="7"/><path d="M 2290,1419 L 2290,1377" class="glyph"/><path d="M 2282,1417 L 2290,1400" class="glyph"/><path d="M 2298,1417 L 2290,1400" class="glyph"/><circle cx="2290" cy="1388" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1340,751 L 1340,793" stroke="white" stroke-width="7"/><path d="M 1340,751 L 1340,793" class="glyph"/><path d="M 1347,759 L 1333,759" class="glyph"/><circle cx="1340" cy="782" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+<path d="M 2160,1419 L 2160,1377" stroke="white" stroke-width="7"/><path d="M 2160,1419 L 2160,1377" class="glyph"/><path d="M 2152,1417 L 2160,1400" class="glyph"/><path d="M 2168,1417 L 2160,1400" class="glyph"/><circle cx="2160" cy="1388" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1881,140 L 1923,140" stroke="white" stroke-width="7"/><path d="M 1881,140 L 1923,140" class="glyph"/><path d="M 1889,133 L 1889,147" class="glyph"/><path d="M 1897,133 L 1897,147" class="glyph"/>
+<path d="M 2059,150 L 2017,150" stroke="white" stroke-width="7"/><path d="M 2059,150 L 2017,150" class="glyph"/><path d="M 2057,158 L 2040,150" class="glyph"/><path d="M 2057,142 L 2040,150" class="glyph"/><circle cx="2028" cy="150" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 2220,519 L 2220,477" stroke="white" stroke-width="7"/><path d="M 2220,519 L 2220,477" class="glyph"/><path d="M 2213,511 L 2227,511" class="glyph"/><path d="M 2213,503 L 2227,503" class="glyph"/>
+<path d="M 2220,281 L 2220,323" stroke="white" stroke-width="7"/><path d="M 2220,281 L 2220,323" class="glyph"/><path d="M 2228,283 L 2220,300" class="glyph"/><path d="M 2212,283 L 2220,300" class="glyph"/><circle cx="2220" cy="312" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1381,590 L 1423,590" stroke="white" stroke-width="7"/><path d="M 1381,590 L 1423,590" class="glyph"/><path d="M 1389,583 L 1389,597" class="glyph"/><path d="M 1397,583 L 1397,597" class="glyph"/>
+<path d="M 2059,220 L 2017,220" stroke="white" stroke-width="7"/><path d="M 2059,220 L 2017,220" class="glyph"/><path d="M 2057,228 L 2040,220" class="glyph"/><path d="M 2057,212 L 2040,220" class="glyph"/><circle cx="2028" cy="220" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1059,670 L 1017,670" stroke="white" stroke-width="7"/><path d="M 1059,670 L 1017,670" class="glyph"/><path d="M 1051,677 L 1051,663" class="glyph"/><path d="M 1043,677 L 1043,663" class="glyph"/>
+<path d="M 381,1060 L 423,1060" stroke="white" stroke-width="7"/><path d="M 381,1060 L 423,1060" class="glyph"/><path d="M 383,1052 L 400,1060" class="glyph"/><path d="M 383,1068 L 400,1060" class="glyph"/><circle cx="412" cy="1060" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1059,710 L 1017,710" stroke="white" stroke-width="7"/><path d="M 1059,710 L 1017,710" class="glyph"/><path d="M 1051,717 L 1051,703" class="glyph"/><path d="M 1043,717 L 1043,703" class="glyph"/>
+<path d="M 381,1150 L 423,1150" stroke="white" stroke-width="7"/><path d="M 381,1150 L 423,1150" class="glyph"/><path d="M 383,1142 L 400,1150" class="glyph"/><path d="M 383,1158 L 400,1150" class="glyph"/><circle cx="412" cy="1150" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1059,620 L 1017,620" stroke="white" stroke-width="7"/><path d="M 1059,620 L 1017,620" class="glyph"/><path d="M 1051,627 L 1051,613" class="glyph"/><path d="M 1043,627 L 1043,613" class="glyph"/>
+<path d="M 881,620 L 923,620" stroke="white" stroke-width="7"/><path d="M 881,620 L 923,620" class="glyph"/><path d="M 883,612 L 900,620" class="glyph"/><path d="M 883,628 L 900,620" class="glyph"/><circle cx="912" cy="620" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 381,690 L 423,690" stroke="white" stroke-width="7"/><path d="M 381,690 L 423,690" class="glyph"/><path d="M 389,683 L 389,697" class="glyph"/><circle cx="412" cy="690" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+<path d="M 559,620 L 517,620" stroke="white" stroke-width="7"/><path d="M 559,620 L 517,620" class="glyph"/><path d="M 557,628 L 540,620" class="glyph"/><path d="M 557,612 L 540,620" class="glyph"/><circle cx="528" cy="620" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 220,969 L 220,927" stroke="white" stroke-width="7"/><path d="M 220,969 L 220,927" class="glyph"/><path d="M 213,961 L 227,961" class="glyph"/><circle cx="220" cy="938" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+<path d="M 720,711 L 720,753" stroke="white" stroke-width="7"/><path d="M 720,711 L 720,753" class="glyph"/><path d="M 728,713 L 720,730" class="glyph"/><path d="M 712,713 L 720,730" class="glyph"/><circle cx="720" cy="742" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1330,151 L 1330,193" stroke="white" stroke-width="7"/><path d="M 1330,151 L 1330,193" class="glyph"/><path d="M 1337,159 L 1323,159" class="glyph"/><path d="M 1337,167 L 1323,167" class="glyph"/>
+<path d="M 1640,1419 L 1640,1377" stroke="white" stroke-width="7"/><path d="M 1640,1419 L 1640,1377" class="glyph"/><path d="M 1632,1417 L 1640,1400" class="glyph"/><path d="M 1648,1417 L 1640,1400" class="glyph"/><circle cx="1640" cy="1388" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1280,751 L 1280,793" stroke="white" stroke-width="7"/><path d="M 1280,751 L 1280,793" class="glyph"/><path d="M 1287,759 L 1273,759" class="glyph"/><path d="M 1287,767 L 1273,767" class="glyph"/>
+<path d="M 1720,1419 L 1720,1377" stroke="white" stroke-width="7"/><path d="M 1720,1419 L 1720,1377" class="glyph"/><path d="M 1712,1417 L 1720,1400" class="glyph"/><path d="M 1728,1417 L 1720,1400" class="glyph"/><circle cx="1720" cy="1388" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1310,751 L 1310,793" stroke="white" stroke-width="7"/><path d="M 1310,751 L 1310,793" class="glyph"/><path d="M 1317,759 L 1303,759" class="glyph"/><path d="M 1317,767 L 1303,767" class="glyph"/>
+<path d="M 1820,1419 L 1820,1377" stroke="white" stroke-width="7"/><path d="M 1820,1419 L 1820,1377" class="glyph"/><path d="M 1812,1417 L 1820,1400" class="glyph"/><path d="M 1828,1417 L 1820,1400" class="glyph"/><circle cx="1820" cy="1388" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1559,1540 L 1517,1540" stroke="white" stroke-width="7"/><path d="M 1559,1540 L 1517,1540" class="glyph"/><path d="M 1551,1547 L 1551,1533" class="glyph"/><path d="M 1543,1547 L 1543,1533" class="glyph"/>
+<path d="M 1381,1480 L 1423,1480" stroke="white" stroke-width="7"/><path d="M 1381,1480 L 1423,1480" class="glyph"/><path d="M 1383,1472 L 1400,1480" class="glyph"/><path d="M 1383,1488 L 1400,1480" class="glyph"/><circle cx="1412" cy="1480" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1059,1480 L 1017,1480" stroke="white" stroke-width="7"/><path d="M 1059,1480 L 1017,1480" class="glyph"/><path d="M 1051,1487 L 1051,1473" class="glyph"/><path d="M 1043,1487 L 1043,1473" class="glyph"/>
+<path d="M 881,1520 L 923,1520" stroke="white" stroke-width="7"/><path d="M 881,1520 L 923,1520" class="glyph"/><path d="M 889,1513 L 889,1527" class="glyph"/><circle cx="912" cy="1520" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1140,751 L 1140,793" stroke="white" stroke-width="7"/><path d="M 1140,751 L 1140,793" class="glyph"/><path d="M 1147,759 L 1133,759" class="glyph"/><path d="M 1147,767 L 1133,767" class="glyph"/>
+<path d="M 720,1419 L 720,1377" stroke="white" stroke-width="7"/><path d="M 720,1419 L 720,1377" class="glyph"/><path d="M 712,1417 L 720,1400" class="glyph"/><path d="M 728,1417 L 720,1400" class="glyph"/><circle cx="720" cy="1388" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1170,751 L 1170,793" stroke="white" stroke-width="7"/><path d="M 1170,751 L 1170,793" class="glyph"/><path d="M 1177,759 L 1163,759" class="glyph"/><path d="M 1177,767 L 1163,767" class="glyph"/>
+<path d="M 620,969 L 620,927" stroke="white" stroke-width="7"/><path d="M 620,969 L 620,927" class="glyph"/><path d="M 612,967 L 620,950" class="glyph"/><path d="M 628,967 L 620,950" class="glyph"/><circle cx="620" cy="938" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1210,751 L 1210,793" stroke="white" stroke-width="7"/><path d="M 1210,751 L 1210,793" class="glyph"/><path d="M 1217,759 L 1203,759" class="glyph"/><path d="M 1217,767 L 1203,767" class="glyph"/>
+<path d="M 690,969 L 690,927" stroke="white" stroke-width="7"/><path d="M 690,969 L 690,927" class="glyph"/><path d="M 682,967 L 690,950" class="glyph"/><path d="M 698,967 L 690,950" class="glyph"/><circle cx="690" cy="938" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1120,151 L 1120,193" stroke="white" stroke-width="7"/><path d="M 1120,151 L 1120,193" class="glyph"/><path d="M 1127,159 L 1113,159" class="glyph"/><path d="M 1127,167 L 1113,167" class="glyph"/>
+<path d="M 760,969 L 760,927" stroke="white" stroke-width="7"/><path d="M 760,969 L 760,927" class="glyph"/><path d="M 752,967 L 760,950" class="glyph"/><path d="M 768,967 L 760,950" class="glyph"/><circle cx="760" cy="938" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1170,151 L 1170,193" stroke="white" stroke-width="7"/><path d="M 1170,151 L 1170,193" class="glyph"/><path d="M 1177,159 L 1163,159" class="glyph"/><path d="M 1177,167 L 1163,167" class="glyph"/>
+<path d="M 830,969 L 830,927" stroke="white" stroke-width="7"/><path d="M 830,969 L 830,927" class="glyph"/><path d="M 822,967 L 830,950" class="glyph"/><path d="M 838,967 L 830,950" class="glyph"/><circle cx="830" cy="938" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+<g class="cardinality">
+<path d="M 1110,751 L 1110,793" stroke="white" stroke-width="7"/><path d="M 1110,751 L 1110,793" class="glyph"/><path d="M 1117,759 L 1103,759" class="glyph"/><path d="M 1117,767 L 1103,767" class="glyph"/>
+<path d="M 220,1419 L 220,1377" stroke="white" stroke-width="7"/><path d="M 220,1419 L 220,1377" class="glyph"/><path d="M 212,1417 L 220,1400" class="glyph"/><path d="M 228,1417 L 220,1400" class="glyph"/><circle cx="220" cy="1388" r="5" fill="white" stroke="black" stroke-width="1.8"/>
+</g>
+</svg>

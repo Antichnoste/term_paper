@@ -1,0 +1,34 @@
+package ru.itmo.pathologic.service;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import ru.itmo.pathologic.repository.*;
+import ru.itmo.pathologic.entity.*;
+import ru.itmo.pathologic.dto.*;
+import java.nio.charset.StandardCharsets;
+
+@Service
+@Transactional
+public class AccountService {
+    private final ApplicationUserRepository users;
+    private final DistrictRepository districts;
+    private final AuditLogRepository logs;
+    private final PasswordEncoder passwords;
+    private final AccessPolicy access;
+    private final PersistenceSupport store;
+    public AccountService(ApplicationUserRepository users,DistrictRepository districts,AuditLogRepository logs,PasswordEncoder passwords,AccessPolicy access,PersistenceSupport store) {
+        this.users=users;this.districts=districts;this.logs=logs;this.passwords=passwords;this.access=access;this.store=store;
+    }
+    public Views.ApplicationUserView register(Commands.Register command) {
+        if(!districts.existsById(command.districtId())) throw BusinessException.missing();
+        if(command.password().getBytes(StandardCharsets.UTF_8).length>72) throw BusinessException.invalid("Пароль превышает 72 байта");
+        if(users.findByLogin(command.login()).isPresent()) throw BusinessException.conflict("Логин уже занят");
+        var user=new ApplicationUser();user.setLogin(command.login());user.setName(command.name().strip());
+        user.setPasswordHash(passwords.encode(command.password()));user.setRole("resident");user.setDistrictId(command.districtId());user.setExitAllowed(false);
+        user=store.save(users,user);store.audit(logs,user.getUserId(),"app_user","REGISTER",user.getUserId());
+        return Views.view(user);
+    }
+    @Transactional(readOnly=true)
+    public Views.ApplicationUserView profile() { return Views.view(users.findById(access.userId()).orElseThrow(BusinessException::missing)); }
+}

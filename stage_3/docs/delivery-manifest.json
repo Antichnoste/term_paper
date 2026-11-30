@@ -1,0 +1,636 @@
+{
+  "checkedOn": "2026-11-30",
+  "jarSha256": "c617e6feedaaf0253e160885d270d4d92b5ed4b37226305b280ef85a9a9fcd80",
+  "jarMatchesHelios": true,
+  "reportPages": 20,
+  "httpRequests": 159,
+  "apiAssertions": 219,
+  "sqlAssertions": 56,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 74,
+      "sha256": "a6da82615a56263010f5914b086dd5802ef2a5731fa550e95a0aefcc822cbf96"
+    },
+    {
+      "path": "build.gradle",
+      "bytes": 1227,
+      "sha256": "10a0dd8cbc9cce1a341cbb45d340ceabcbcb924a2baf6656bff39f46a7e138c8"
+    },
+    {
+      "path": "docs/api-verification.json",
+      "bytes": 28125,
+      "sha256": "ca48461480f9f8d335682f6696d40dd8bad71b71867ad018d3fb1d808542e16f"
+    },
+    {
+      "path": "docs/API.md",
+      "bytes": 13812,
+      "sha256": "1362df23697db83ce34ea661aed7176d4de44310f540542d1db484067fe8927c"
+    },
+    {
+      "path": "docs/class-architecture.png",
+      "bytes": 806738,
+      "sha256": "009aea1533e0b032b2d7a385683cd1572aadc549e1834a57adbe43d4f30b379d"
+    },
+    {
+      "path": "docs/class-architecture.svg",
+      "bytes": 9727,
+      "sha256": "952b36481269389459fc1f14fda8dee73b1fc63a3fa32ec6ada2bcb9b67150ef"
+    },
+    {
+      "path": "docs/database-verification.json",
+      "bytes": 729,
+      "sha256": "60f9a76655f98e49da1bb80ad58bd80926dbb572654025a017f58c37f17fc5fc"
+    },
+    {
+      "path": "docs/helios-build.log",
+      "bytes": 555,
+      "sha256": "6ac50e055a1095a72da62dc2987f048d4b4d2b4101896c1962cbb5460c02dbf5"
+    },
+    {
+      "path": "docs/physical-names.json",
+      "bytes": 2971,
+      "sha256": "399daceb633817f0d97032cc08ca0ce3c3d2555de6760a8b30b510d4b58bf9ef"
+    },
+    {
+      "path": "docs/report-fidelity.json",
+      "bytes": 465,
+      "sha256": "e8c9bea8205d6f3a9973aca0353aa7685519aa33dd45b0c84f316b95713f8042"
+    },
+    {
+      "path": "docs/report-layout-verification.json",
+      "bytes": 618,
+      "sha256": "0b6bbaf6fc0bec5c2bf8a9ae5d08be60a28f2325fe8737d0f8f32c93534ae869"
+    },
+    {
+      "path": "docs/schema.json",
+      "bytes": 20994,
+      "sha256": "8c0400707267f4467da8f099fbd8363fce7784c1265f1ca2fc137cee2114ea53"
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.jar",
+      "bytes": 43764,
+      "sha256": "7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172"
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "bytes": 341,
+      "sha256": "42ff5f4a504c4295ef954bc052081e1abb4fca36d6558ecfc2631d523d251892"
+    },
+    {
+      "path": "gradle.lockfile",
+      "bytes": 7596,
+      "sha256": "668a899591a406382803f20e29e94ce3ce0fe14e3a3d4bbc1c67f56bd03031eb"
+    },
+    {
+      "path": "gradlew",
+      "bytes": 8733,
+      "sha256": "b187b4c52e749f5760afdd6fadc31b2a98ad35fb249bf0dff03b72650f320409"
+    },
+    {
+      "path": "gradlew.bat",
+      "bytes": 2937,
+      "sha256": "1d297e00bd21de3ace22b4d7f2de1f9dfa858883d66bbf7c1ccbecccec8f4f3b"
+    },
+    {
+      "path": "pathologic-stage3.jar",
+      "bytes": 58114945,
+      "sha256": "c617e6feedaaf0253e160885d270d4d92b5ed4b37226305b280ef85a9a9fcd80"
+    },
+    {
+      "path": "Pathologic_stages_1_2_3.docx",
+      "bytes": 5459928,
+      "sha256": "11b1398f285f5198fee16e0094984aaa475755daf6db79498ff22a13fc637356"
+    },
+    {
+      "path": "README.md",
+      "bytes": 14601,
+      "sha256": "6071ca8a1947d625873a22596bf9f0f0a9194ed67bde6ec49515678b24fe9bee"
+    },
+    {
+      "path": "scripts/api_smoke.py",
+      "bytes": 18394,
+      "sha256": "7e49620ef363d0cfc728c6efcda6ae1b9542aee3c6667f3f0459c218dcb171af"
+    },
+    {
+      "path": "scripts/build_class_diagram.py",
+      "bytes": 4176,
+      "sha256": "eaa45bf45c5899b073b3c2d1a328f68c495a6c8fc78985f2babd336d603c90b1"
+    },
+    {
+      "path": "scripts/build_report.py",
+      "bytes": 27613,
+      "sha256": "1ffd1d692f3aec4a52bf9d1039056492775d3ff6aeb96b9b115e03fec9cd8122"
+    },
+    {
+      "path": "scripts/install-helios.sh",
+      "bytes": 612,
+      "sha256": "6b28b8fb12c1cfb7bc5e374f2ff9be8a5f836fa0dc87d4224496a46160090ee8"
+    },
+    {
+      "path": "scripts/package_project.py",
+      "bytes": 2546,
+      "sha256": "ba5d6050747d12fdcb2c61a0e0815e48e29d43358b393ea4adfb76fbba478b0d"
+    },
+    {
+      "path": "scripts/prepare_helios_sql.py",
+      "bytes": 3078,
+      "sha256": "41a2e3c1df6253ea0075a05214d9fa285590763840c272d9ee68b8ef08e6c921"
+    },
+    {
+      "path": "scripts/render_diagram.cjs",
+      "bytes": 482,
+      "sha256": "78c711827182be5913eb38ac3310608660e6f1b8244b0e13e09f330c8b6decfb"
+    },
+    {
+      "path": "scripts/start-helios.sh",
+      "bytes": 1326,
+      "sha256": "aecd5c238d0f65b7c9a15a8dbdb854c45ab40b25c182bd6aa1158098de3cedf8"
+    },
+    {
+      "path": "scripts/stop-helios.sh",
+      "bytes": 554,
+      "sha256": "e05c96a734aaf436d0f80d1e25ba0155e64ea9922bc89883b3a4e167ae88a05f"
+    },
+    {
+      "path": "scripts/tunnel.ps1",
+      "bytes": 156,
+      "sha256": "c59a4715c637f9d99e5e67da94b3aeeb5815f143d38edfe0f617ca0188000ede"
+    },
+    {
+      "path": "scripts/tunnel.sh",
+      "bytes": 183,
+      "sha256": "11303b4e6c5940744ccf2aef7e1230ce320dbf107b4393466233d607e5ccd989"
+    },
+    {
+      "path": "settings.gradle",
+      "bytes": 39,
+      "sha256": "eec0b13faa588e669553a3199cb1508c65fd4ef5bad08f0ea8d9b86ffe2dde41"
+    },
+    {
+      "path": "sql/01_tables.sql",
+      "bytes": 9923,
+      "sha256": "ff520ca471a9b7d542fc283e80d5bfa9ffafa52906fe2635a0b6387ce20bcdea"
+    },
+    {
+      "path": "sql/02_triggers.sql",
+      "bytes": 9769,
+      "sha256": "67cedb799a8092f7ba8f8df6991a61940ad4651c75540256758bfc92127559fb"
+    },
+    {
+      "path": "sql/03_functions.sql",
+      "bytes": 8942,
+      "sha256": "784d22af8ccf7801ace102a2c15c0365a3be549d3c759975e8f1141e54a7c2c7"
+    },
+    {
+      "path": "sql/04_indexes.sql",
+      "bytes": 678,
+      "sha256": "53b08ac6e0feb4f19d7f77b9a880020f53740bcc997d7b424e1be4e968097f5a"
+    },
+    {
+      "path": "sql/05_seed.sql",
+      "bytes": 6205,
+      "sha256": "1898e5a8f9013338521f3dcaa8d1dda078b8d4486e13eea4c777b061bad65fab"
+    },
+    {
+      "path": "sql/06_test.sql",
+      "bytes": 16291,
+      "sha256": "2a3259d7e1995a867e42bfece15319b0ffda419466d5c006fde5668feaf39e53"
+    },
+    {
+      "path": "sql/create_database.sql",
+      "bytes": 151,
+      "sha256": "00b53f248f0e40f32b66b53d3bd9555677b2b85fc2994fbb74bcef273ec1a3a7"
+    },
+    {
+      "path": "sql/drop_database.sql",
+      "bytes": 144,
+      "sha256": "a9247bf73ad34c9a52061f26ff71e1e5be44783fc72e03d682c711a48fd81b09"
+    },
+    {
+      "path": "sql/drop_objects.sql",
+      "bytes": 827,
+      "sha256": "34aeab9e43cda5017debc19cbd6445a7cce80f66edb19078bf859bb8c2fed1e8"
+    },
+    {
+      "path": "sql/helios/01_tables.sql",
+      "bytes": 10470,
+      "sha256": "c95e8a29558d903899258502e83e4cfc480dd3447af0dd58e3ff2b9a00bcad53"
+    },
+    {
+      "path": "sql/helios/02_triggers.sql",
+      "bytes": 11012,
+      "sha256": "1912f08a14ef0949224b9a7ac3533990dfd453a039855f3d410c0e9d12a44480"
+    },
+    {
+      "path": "sql/helios/03_functions.sql",
+      "bytes": 9701,
+      "sha256": "8dd871d1a2f1569b6e24b3d46b502753e11d9891dbeddbf900e36f9c55de20f1"
+    },
+    {
+      "path": "sql/helios/04_indexes.sql",
+      "bytes": 832,
+      "sha256": "716b4d3b61d176144ccc31b37896beb4da82ea35896679624f9477aa1ee8ede4"
+    },
+    {
+      "path": "sql/helios/05_seed.sql",
+      "bytes": 6656,
+      "sha256": "9310d0f4bd73ed923afb93443ce6b01ab65ead5187a8ae43e462fe68f6df6212"
+    },
+    {
+      "path": "sql/helios/06_test.sql",
+      "bytes": 17683,
+      "sha256": "f229e02641b763e5c294bd5ab7059caf1cec72d37263bb5220490c7e2c44882f"
+    },
+    {
+      "path": "sql/helios/drop_objects.sql",
+      "bytes": 1234,
+      "sha256": "4c02ee54e57222c959e324dfd0b4b0df2dd10508b35d9609a6a8eebcb5c8f72d"
+    },
+    {
+      "path": "sql/helios/install.sql",
+      "bytes": 131,
+      "sha256": "4781ea913910b81244816c31af8a844b44bfc15196ea9492e8614cf3180b5b3a"
+    },
+    {
+      "path": "sql/helios/verify_fresh.sql",
+      "bytes": 59306,
+      "sha256": "d314db65cdaddde88a5de4c1f3f0935677cabd8a887d5df92365a50725766fc2"
+    },
+    {
+      "path": "sql/install.sql",
+      "bytes": 131,
+      "sha256": "4781ea913910b81244816c31af8a844b44bfc15196ea9492e8614cf3180b5b3a"
+    },
+    {
+      "path": "sql/README.md",
+      "bytes": 8435,
+      "sha256": "332b33a0953463b81c21ad9da12e7f34a3830a713c0d970783ccf7b4cca7329d"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/config/DemoAccountInitializer.java",
+      "bytes": 2077,
+      "sha256": "b88f817e2b0aa40d607053da5b13172e4ae39e965e36ef440aecee82f59b69f5"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/config/PathologicNamingStrategy.java",
+      "bytes": 597,
+      "sha256": "857f79cf366bea4e760a693aabc37f45e5077ca9a72334c517e28672b8c2d7e4"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/config/PersistenceConfig.java",
+      "bytes": 644,
+      "sha256": "b1e06190174153bb17b5b4f7f73dd885c6fb5be8d42906096901c1c73e069233"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/config/SecurityConfig.java",
+      "bytes": 2804,
+      "sha256": "38933ad4bff9fc9a67d256a207e72a961a3af9272c8fa674f185a28a411ca966"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/config/UserPrincipal.java",
+      "bytes": 663,
+      "sha256": "c525c671d2f292413c4ce135bfb41bc5d2f349e4b07dc51a3fa5e545426f290d"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/controller/ApiExceptionHandler.java",
+      "bytes": 2873,
+      "sha256": "49210552f0b0674335a8ba44d38d4ba148c3718cbdf5b6440d71031768b8163d"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/controller/AuthController.java",
+      "bytes": 1094,
+      "sha256": "dcfddb2b38d171e6a4f81fc72f91972a5b7847bf7dedc8b6c0ca14ed049fb25e"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/controller/CatalogController.java",
+      "bytes": 1112,
+      "sha256": "367ecba4387616cf3a78936ca2a696cc38afb2f1965e59a04dd5c09ba0069714"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/controller/MedicalController.java",
+      "bytes": 1820,
+      "sha256": "58032e2b3c7023890ce3833e0f8464e7982aafe8b64f072ee1806bd36b4aa77c"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/controller/QuarantineController.java",
+      "bytes": 1265,
+      "sha256": "333cbb8487d27995741410a4338ca44a07bb460052e137fe45b4556fc48a74dc"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/controller/RelocationController.java",
+      "bytes": 1349,
+      "sha256": "b25f20db53e119d6c41a04d8d3cd7d9d7562b4bfb074f4b38945b3bc31c00b26"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/controller/ResearchController.java",
+      "bytes": 1949,
+      "sha256": "71f502ee1b5304385477bc5a90deda6536eaa3d200a5d8069d8bad07858ce7ec"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/controller/ResourceController.java",
+      "bytes": 1832,
+      "sha256": "2b74bb3fcd277050fdab3d1a4c34a2d6759acb0b7259d31a532fd440d8802070"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/controller/TripController.java",
+      "bytes": 1984,
+      "sha256": "512ba8c1eb4f6d62530db0e4399dd9d1f6548cce2b46741a93a36cb553b66734"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/dto/Commands.java",
+      "bytes": 3371,
+      "sha256": "109e6c143db19da0dd5656f5413729b0404ef8e4766956c2e341bbf0860c97a1"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/dto/Views.java",
+      "bytes": 8357,
+      "sha256": "36c30273a3af1f4bd9648ab1825ab45435130ed3c01fc0fd1e3e5524a20bdab0"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/entity/ApplicationUser.java",
+      "bytes": 2399,
+      "sha256": "5c55949c088b8c09dfca0b23ff9921aaecae243762b1412ee8db43983daa0bf0"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/entity/Assessment.java",
+      "bytes": 2194,
+      "sha256": "bc4120e629212109d586c89444f1a520bc2e0a7201513e760cfad8e9c9daf7a6"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/entity/AuditLog.java",
+      "bytes": 1750,
+      "sha256": "b97442e08c42d8327b220a35173fdadc5d70414225f2534d604d5dd93c275683"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/entity/CourierTrip.java",
+      "bytes": 3429,
+      "sha256": "94226cea9932ed315a576c5bda2c84a8db882c401bf8480e30a66f06629e8994"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/entity/District.java",
+      "bytes": 720,
+      "sha256": "9fdab188f6ab18a9dee96478d991063fce22dc5a5a8d8d31aaea6dff6aa7ee0f"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/entity/Expedition.java",
+      "bytes": 2605,
+      "sha256": "9b88bba01538cd02707fad371e1b1963a1d809b54db4d04c46d08750e0a5fecc"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/entity/Experiment.java",
+      "bytes": 2143,
+      "sha256": "0e0c8a3962d276ea14350a1beb5a0583e89c93b653b90a3339104ccbb6019993"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/entity/MeatBatch.java",
+      "bytes": 2869,
+      "sha256": "7e5870a7257db5707de08e6b2374e50fba9e3c273a623f333efb1d752a3bdf02"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/entity/MedicalVisit.java",
+      "bytes": 2850,
+      "sha256": "3e5f79a11f0dbdfca5dcdf60fc0552bc7776a3391066b1c4d62f7149b54f7c72"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/entity/Notification.java",
+      "bytes": 2370,
+      "sha256": "5d8b9f2cdea0fa30f15084d2a9d57cdf6637f8d980efbc1c25dc49f2c7b35cc2"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/entity/OrderVersion.java",
+      "bytes": 2756,
+      "sha256": "4e40e167d16cd24cc8b6798b6e2f6e099e73f4c34a18f3e96e53fb8a15d3b240"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/entity/QuarantineOrder.java",
+      "bytes": 1390,
+      "sha256": "9b4d93230acd6d1f75f8bcfbad01354d66e8da2e4482a55dd0ae073ab582ef54"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/entity/Relocation.java",
+      "bytes": 3077,
+      "sha256": "ee97e07a979226a62e3cfbacac4019b6c111016b70ec19302385fc3b663e038b"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/entity/RequestItem.java",
+      "bytes": 1201,
+      "sha256": "a19c02f7fb9b8b6981f1e44c2557d9ee8701ee8bc32c0c3619f17ea33828e771"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/entity/RequestItemId.java",
+      "bytes": 1102,
+      "sha256": "412fa0932a8bd122c76b025989c6065bafdbc49dd744aa91c6bccd5e636dfb0c"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/entity/ResourceRequest.java",
+      "bytes": 2487,
+      "sha256": "a05df288d8571f9e79da3be6d42faf5bed9ac0948117eb5af320c0e98f0faaea"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/entity/ResourceType.java",
+      "bytes": 1112,
+      "sha256": "a2ddf79ba0a35bc2ecba49da42fbddd4fab30c0bf80482d8da971bed57267109"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/entity/Sample.java",
+      "bytes": 1121,
+      "sha256": "b5e9266f06842c26f2abb5adcc265b0b756dc629324ab66d182486e245139c6d"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/entity/StockMovement.java",
+      "bytes": 2823,
+      "sha256": "d63737a0367cd22d6c8b202370dc3f125607db8c8702ad04d713c7a88088bb1f"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/entity/TripItem.java",
+      "bytes": 1733,
+      "sha256": "0beff68aeb035014ed1136149d4c1e591cf0f04cb8ca39cdaf1094576ab5fbe5"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/entity/TripItemId.java",
+      "bytes": 1054,
+      "sha256": "57c6cae796fb1763ada5579db2af7f8179717d75654fd2430b901b634a6aacf6"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/entity/Warehouse.java",
+      "bytes": 1327,
+      "sha256": "25d8d7a1624f86b6704d6778647bf4442bba33f4f16165d2a8065e265ecdab6d"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/PathologicApplication.java",
+      "bytes": 329,
+      "sha256": "145e4749d5b3e72d281604c4a780bda01f270fea326ad9815946038dc75bb4d5"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/repository/ApplicationUserRepository.java",
+      "bytes": 635,
+      "sha256": "881705b5841b50ecc413f14def3cdedf45bc5cf6deb59109eb87cba0714abd71"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/repository/AssessmentRepository.java",
+      "bytes": 553,
+      "sha256": "182f3e43844df82937569a9c6ee0dccd6cc61cf6660d9eaa141be0a5cdb42ebf"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/repository/AuditLogRepository.java",
+      "bytes": 538,
+      "sha256": "8dba3e465097fe7347477be42874073b213cbbb5ebd08b62974eb2f93b0b70c2"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/repository/CourierTripRepository.java",
+      "bytes": 709,
+      "sha256": "9f564dfad520bed7ce6b26657bbde8a453fc60ab08f4bf6ed7a55659b360f7da"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/repository/CriticalOperations.java",
+      "bytes": 2501,
+      "sha256": "0a0b44102394d7d7836fc5dc7fe91b4495f73dd2ff5ec36ed8a220f25e0f9daa"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/repository/DistrictRepository.java",
+      "bytes": 543,
+      "sha256": "18001d745f7ca9db540c78ee6c31f8e22918f2f4eaf4f0d2161cdecb2beb3ba4"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/repository/ExpeditionRepository.java",
+      "bytes": 553,
+      "sha256": "3c55af1c1cecfb65eb8d1faab58c6bf0a9a644c8ac55788b26ca3a6c8a6f4d40"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/repository/ExperimentRepository.java",
+      "bytes": 553,
+      "sha256": "6d48921d6f57d63fc73819d82d9267424dfd8affd4d2cc69cb364cfb35cb76d7"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/repository/MeatBatchRepository.java",
+      "bytes": 605,
+      "sha256": "4c4107a1280d46b2f1a260725e9988d4c0971c67629e372525891fb2bb4fa5f1"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/repository/MedicalVisitRepository.java",
+      "bytes": 737,
+      "sha256": "380567eb3199f0432fd14134dc14f47324b360f642aa6d6da52270cda9755e1c"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/repository/NotificationRepository.java",
+      "bytes": 647,
+      "sha256": "ca874327f7b6a8afe6c757ca1bb7f40fba8932770c1a842b0260fbcd4566dbf9"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/repository/OrderVersionRepository.java",
+      "bytes": 641,
+      "sha256": "2e9c7a328382ebf7312435091c6df3dab0797f121264882e0ac63ff09ec32dae"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/repository/QuarantineOrderRepository.java",
+      "bytes": 568,
+      "sha256": "7dd16c6684c8036e324f18886cb598bad10298ddd9370eb4f1c482fa863e2c32"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/repository/RelocationRepository.java",
+      "bytes": 553,
+      "sha256": "bfb3d0594fcc7398e74a5e8a0892146a9880bb62b149859035dde2ecfec10c74"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/repository/RequestItemRepository.java",
+      "bytes": 630,
+      "sha256": "373c47d67d4ab99304384b2ffa9a210d65ad72c3e677547f9adf8f7ce656b51f"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/repository/ResourceRequestRepository.java",
+      "bytes": 570,
+      "sha256": "5b3a0f0555ea778a668872b3c9857a147975c514f3908414ee3a0828d539ad74"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/repository/ResourceTypeRepository.java",
+      "bytes": 563,
+      "sha256": "f326f70862f23b7977ab3f05ccb988b4efe50b06cf054c2147f69746ffbd937b"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/repository/SampleRepository.java",
+      "bytes": 603,
+      "sha256": "8e39c3ae70594c9c87c7b7c0be5a6f47f0b243488bf90a39484b0c417fd358cc"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/repository/StockMovementRepository.java",
+      "bytes": 563,
+      "sha256": "55c294766624251fe91094088a006de0a98e2a6ad5eafd0207bdf31d80dd5b50"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/repository/TripItemRepository.java",
+      "bytes": 603,
+      "sha256": "aeaef2186bb6a075998150b47e75b229e08c90446e8d74a85908ef51dcb3969e"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/repository/ViewRepository.java",
+      "bytes": 912,
+      "sha256": "001f6101da1eae766f839b65cdac39f604574a7c69bcde54e939438f5ecbd701"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/repository/WarehouseRepository.java",
+      "bytes": 548,
+      "sha256": "6f11f86bdd7f862a234dae8f11655bc08d072ddc66c1bdfb53066de5854a93bd"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/service/AccessPolicy.java",
+      "bytes": 1422,
+      "sha256": "4d53842d6d553712adf96ccabaa5cc3cccdb220b5cc038c40e69d07cafdf4322"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/service/AccountService.java",
+      "bytes": 2057,
+      "sha256": "a9007bee078eab11db5651eb415a0c81ce1b4070f688e49574687368dd29b98b"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/service/BusinessException.java",
+      "bytes": 722,
+      "sha256": "45cf249860b0feaca93fc8c04c1f3ffcde514d56e6048aa30e541f385730e5bd"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/service/CatalogService.java",
+      "bytes": 2383,
+      "sha256": "41c5164364142c2da4cbe11783727fadce9e4c5db2fa6be44dd0258cfe0d172f"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/service/MedicalService.java",
+      "bytes": 3647,
+      "sha256": "6cb9905ccddd88a7f115e00191ebcea2aa8d7a06d5aa94eaa92d38704cece1dc"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/service/PersistenceSupport.java",
+      "bytes": 937,
+      "sha256": "e54100291391a49fc74945d3ab758ef83f946d61470546661121473f3eed9641"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/service/QuarantineService.java",
+      "bytes": 2832,
+      "sha256": "0d1f505aadab3b3e60fb7e66e673fa2e86f1a6fd8982129e7fec671471c8aa10"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/service/RelocationService.java",
+      "bytes": 3654,
+      "sha256": "6651d5f7f9bdac781fc5ed03143328692413c9d2e9071741bcb982018d3adb7a"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/service/ResearchService.java",
+      "bytes": 4888,
+      "sha256": "bf176953c52713810900f290b93c107f0ab951ad0575d28e7aef984d405601e9"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/service/ResourceService.java",
+      "bytes": 5909,
+      "sha256": "08a555cc8502af268880878c740835602b8669e4e97cfd1553ace5986ac24700"
+    },
+    {
+      "path": "src/main/java/ru/itmo/pathologic/service/TripService.java",
+      "bytes": 10231,
+      "sha256": "a2cfa2c6c78e8f0d2e3b0104897dd16df759b41f664dd2e45d28ffdf44157593"
+    },
+    {
+      "path": "src/main/resources/application.yml",
+      "bytes": 895,
+      "sha256": "9e91ca23dadcfa6fe202eb447a8ce02f8f73d3afcbfe8de03621f79d84a31762"
+    }
+  ]
+}

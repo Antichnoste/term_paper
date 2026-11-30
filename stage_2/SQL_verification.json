@@ -1,0 +1,64 @@
+{
+  "engine": "PostgreSQL 19.0 (PGlite 0.6.1) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit",
+  "files": [
+    "01_tables.sql",
+    "02_triggers.sql",
+    "03_functions.sql",
+    "04_indexes.sql",
+    "05_seed.sql"
+  ],
+  "checks": [
+    "20 tables / 133 columns / 39 FK / exact names, types, NULL and serial defaults",
+    "drop_objects removes all project tables and routines",
+    "installation, all 56 tests and cleanup succeed in a separate schema"
+  ],
+  "stock": [
+    {
+      "name": "Резервный склад Кожевенного",
+      "resource": "Лекарства",
+      "quantity": "10.000"
+    },
+    {
+      "name": "Резервный склад Кожевенного",
+      "resource": "Средства защиты",
+      "quantity": "5.000"
+    },
+    {
+      "name": "Центральный склад",
+      "resource": "Лекарства",
+      "quantity": "90.000"
+    },
+    {
+      "name": "Центральный склад",
+      "resource": "Мясо",
+      "quantity": "40.000"
+    },
+    {
+      "name": "Центральный склад",
+      "resource": "Средства защиты",
+      "quantity": "45.000"
+    }
+  ],
+  "behavior": [
+    {
+      "set_config": "0"
+    },
+    {
+      "passed_checks": 56
+    },
+    {
+      "result": "Проверки пройдены, тестовые изменения отменены"
+    }
+  ],
+  "isolated_schema_behavior": [
+    {
+      "set_config": "0"
+    },
+    {
+      "passed_checks": 56
+    },
+    {
+      "result": "Проверки пройдены, тестовые изменения отменены"
+    }
+  ]
+}

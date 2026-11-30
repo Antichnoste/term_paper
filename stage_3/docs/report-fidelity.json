@@ -1,0 +1,11 @@
+{
+  "source": "C:\\Users\\anti\\Desktop\\IS\\Term_paper\\stage_2\\Pathologic_stages_1_2_final.docx",
+  "sourceSha256": "cc78619cdabe5fd25a3cfb93160b10a748183ac998f3d091d45b697674b9b154",
+  "target": "C:\\Users\\anti\\Desktop\\IS\\Term_paper\\stage_3\\Pathologic_stages_1_2_3.docx",
+  "unchangedPackageParts": 22,
+  "changedPackageParts": [
+    "word/document.xml",
+    "word/_rels/document.xml.rels"
+  ],
+  "unchangedPreviousBodyElementsExceptTitle": 81
+}

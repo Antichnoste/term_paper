@@ -1,0 +1,1039 @@
+{
+  "target": "helios via SSH tunnel",
+  "baseUrl": "http://127.0.0.1:18080",
+  "run": "403302583000",
+  "result": "passed",
+  "assertions": 219,
+  "httpRequests": 159,
+  "checks": [
+    "GET /api/public/districts: expected (200,), got 200",
+    "GET /api/public/map: expected (200,), got 200",
+    "GET /api/me: expected (401,), got 401",
+    "No technical error disclosure: /api/me",
+    "GET /api/auth/csrf: expected (200,), got 200",
+    "POST /api/auth/register: expected (403,), got 403",
+    "No technical error disclosure: /api/auth/register",
+    "POST /api/auth/register: expected (201,), got 201",
+    "Registration fixes role and hides password hash",
+    "GET /api/me: expected (401,), got 401",
+    "No technical error disclosure: /api/me",
+    "POST /api/auth/register: expected (409,), got 409",
+    "No technical error disclosure: /api/auth/register",
+    "POST /api/auth/register: expected (400,), got 400",
+    "No technical error disclosure: /api/auth/register",
+    "GET /api/auth/csrf: expected (200,), got 200",
+    "POST /api/auth/login: expected (401,), got 401",
+    "No technical error disclosure: /api/auth/login",
+    "GET /api/me: expected (401,), got 401",
+    "No technical error disclosure: /api/me",
+    "GET /api/auth/csrf: expected (200,), got 200",
+    "POST /api/auth/login: expected (200,), got 200",
+    "GET /api/auth/csrf: expected (200,), got 200",
+    "GET /api/auth/csrf: expected (200,), got 200",
+    "POST /api/auth/login: expected (200,), got 200",
+    "GET /api/auth/csrf: expected (200,), got 200",
+    "GET /api/auth/csrf: expected (200,), got 200",
+    "POST /api/auth/login: expected (200,), got 200",
+    "GET /api/auth/csrf: expected (200,), got 200",
+    "GET /api/auth/csrf: expected (200,), got 200",
+    "POST /api/auth/login: expected (200,), got 200",
+    "GET /api/auth/csrf: expected (200,), got 200",
+    "GET /api/auth/csrf: expected (200,), got 200",
+    "POST /api/auth/login: expected (200,), got 200",
+    "GET /api/auth/csrf: expected (200,), got 200",
+    "GET /api/me: expected (200,), got 200",
+    "GET /api/me: expected (200,), got 200",
+    "GET /api/me: expected (200,), got 200",
+    "GET /api/me: expected (200,), got 200",
+    "GET /api/resources: expected (200,), got 200",
+    "GET /api/warehouses: expected (200,), got 200",
+    "GET /api/stock: expected (403,), got 403",
+    "No technical error disclosure: /api/stock",
+    "GET /api/resources: expected (403,), got 403",
+    "No technical error disclosure: /api/resources",
+    "GET /api/warehouses: expected (403,), got 403",
+    "No technical error disclosure: /api/warehouses",
+    "GET /api/users: expected (403,), got 403",
+    "No technical error disclosure: /api/users",
+    "GET /api/audit: expected (403,), got 403",
+    "No technical error disclosure: /api/audit",
+    "GET /api/requests: expected (403,), got 403",
+    "No technical error disclosure: /api/requests",
+    "GET /api/trips: expected (403,), got 403",
+    "No technical error disclosure: /api/trips",
+    "GET /api/experiments: expected (403,), got 403",
+    "No technical error disclosure: /api/experiments",
+    "GET /api/expeditions: expected (403,), got 403",
+    "No technical error disclosure: /api/expeditions",
+    "GET /api/quarantine/assessments: expected (403,), got 403",
+    "No technical error disclosure: /api/quarantine/assessments",
+    "GET /api/relocations: expected (403,), got 403",
+    "No technical error disclosure: /api/relocations",
+    "GET /api/me/visits: expected (200,), got 200",
+    "Employees retain personal resident capabilities",
+    "POST /api/trips: expected (201,), got 201",
+    "POST /api/trips/13/accept: expected (200,), got 200",
+    "POST /api/trips/13/accept: expected (409,), got 409",
+    "No technical error disclosure: /api/trips/13/accept",
+    "POST /api/trips/13/depart: expected (200,), got 200",
+    "POST /api/trips/13/finish: expected (400,), got 400",
+    "No technical error disclosure: /api/trips/13/finish",
+    "GET /api/trips/13: expected (200,), got 200",
+    "Invalid return does not change trip",
+    "POST /api/trips/13/finish: expected (200,), got 200",
+    "GET /api/stock: expected (200,), got 200",
+    "POST /api/trips/13/resources/2/receive: expected (200,), got 200",
+    "GET /api/stock: expected (200,), got 200",
+    "Station receipt adds factual quantity",
+    "POST /api/trips/13/resources/2/receive: expected (409,), got 409",
+    "No technical error disclosure: /api/trips/13/resources/2/receive",
+    "POST /api/requests: expected (201,), got 201",
+    "POST /api/trips: expected (201,), got 201",
+    "PUT /api/trips/14/items: expected (200,), got 200",
+    "POST /api/trips/14/accept: expected (200,), got 200",
+    "GET /api/stock: expected (200,), got 200",
+    "GET /api/stock: expected (200,), got 200",
+    "GET /api/stock: expected (200,), got 200",
+    "POST /api/trips/14/dispatch: expected (200,), got 200",
+    "GET /api/stock: expected (200,), got 200",
+    "dispatch_delivery debits central warehouse",
+    "GET /api/trips/14: expected (200,), got 200",
+    "JPA sees state written by JDBC procedure",
+    "POST /api/trips/14/finish: expected (200,), got 200",
+    "GET /api/stock: expected (200,), got 200",
+    "GET /api/stock: expected (200,), got 200",
+    "Delivery credits only chosen warehouse",
+    "GET /api/requests: expected (200,), got 200",
+    "Delivery completes request",
+    "POST /api/trips/14/finish: expected (409,), got 409",
+    "No technical error disclosure: /api/trips/14/finish",
+    "POST /api/requests: expected (201,), got 201",
+    "POST /api/trips: expected (400,), got 400",
+    "No technical error disclosure: /api/trips",
+    "GET /api/requests: expected (200,), got 200",
+    "Invalid route does not assign request",
+    "POST /api/requests/5/reject: expected (200,), got 200",
+    "POST /api/trips: expected (201,), got 201",
+    "POST /api/trips/15/accept: expected (200,), got 200",
+    "POST /api/trips/15/depart: expected (200,), got 200",
+    "POST /api/trips/15/finish: expected (200,), got 200",
+    "POST /api/batches: expected (201,), got 201",
+    "POST /api/batches: expected (201,), got 201",
+    "POST /api/batches/5/inspect: expected (403,), got 403",
+    "No technical error disclosure: /api/batches/5/inspect",
+    "POST /api/batches/6/inspect: expected (200,), got 200",
+    "POST /api/trips/15/resources/1/receive: expected (409,), got 409",
+    "No technical error disclosure: /api/trips/15/resources/1/receive",
+    "POST /api/batches/5/inspect: expected (200,), got 200",
+    "POST /api/batches/5/inspect: expected (409,), got 409",
+    "No technical error disclosure: /api/batches/5/inspect",
+    "GET /api/stock: expected (200,), got 200",
+    "POST /api/trips/15/resources/1/receive: expected (200,), got 200",
+    "GET /api/stock: expected (200,), got 200",
+    "Only approved meat reaches stock",
+    "POST /api/expeditions: expected (201,), got 201",
+    "POST /api/expeditions/3/complete: expected (409,), got 409",
+    "No technical error disclosure: /api/expeditions/3/complete",
+    "POST /api/expeditions/3/start: expected (200,), got 200",
+    "POST /api/expeditions/3/complete: expected (200,), got 200",
+    "GET /api/expeditions/3/samples: expected (200,), got 200",
+    "finish_expedition atomically creates samples",
+    "POST /api/experiments: expected (201,), got 201",
+    "POST /api/experiments: expected (409,), got 409",
+    "No technical error disclosure: /api/experiments",
+    "POST /api/experiments/3/complete: expected (200,), got 200",
+    "POST /api/experiments/3/complete: expected (409,), got 409",
+    "No technical error disclosure: /api/experiments/3/complete",
+    "POST /api/expeditions: expected (201,), got 201",
+    "POST /api/expeditions/4/start: expected (200,), got 200",
+    "POST /api/expeditions/4/complete: expected (200,), got 200",
+    "GET /api/expeditions/4/samples: expected (200,), got 200",
+    "Empty sample list supported by JDBC array binding",
+    "POST /api/medical/visits: expected (201,), got 201",
+    "GET /api/medical/visits: expected (403,), got 403",
+    "No technical error disclosure: /api/medical/visits",
+    "GET /api/medical/visits/2: expected (403,), got 403",
+    "No technical error disclosure: /api/medical/visits/2",
+    "PATCH /api/medical/visits/2: expected (200,), got 200",
+    "POST /api/medical/visits/2/complete: expected (200,), got 200",
+    "GET /api/medical/visits/2: expected (200,), got 200",
+    "Patient sees own examination",
+    "POST /api/medical/visits/2/complete: expected (409,), got 409",
+    "No technical error disclosure: /api/medical/visits/2/complete",
+    "GET /api/me/notifications: expected (200,), got 200",
+    "Scheduling, rescheduling and result create notifications",
+    "POST /api/me/notifications/8/read: expected (200,), got 200",
+    "GET /api/me/notifications: expected (200,), got 200",
+    "Notification read timestamp persisted",
+    "GET /api/medical/visits: expected (200,), got 200",
+    "GET /api/medical/visits/1: expected (403,), got 403",
+    "No technical error disclosure: /api/medical/visits/1",
+    "POST /api/relocations: expected (201,), got 201",
+    "POST /api/relocations/3/complete: expected (409,), got 409",
+    "No technical error disclosure: /api/relocations/3/complete",
+    "PUT /api/residents/8/exit-permission: expected (200,), got 200",
+    "POST /api/relocations/3/complete: expected (200,), got 200",
+    "GET /api/me: expected (200,), got 200",
+    "Relocation changes district and resets permission",
+    "POST /api/quarantine/assessments: expected (201,), got 201",
+    "POST /api/quarantine/orders: expected (201,), got 201",
+    "GET /api/public/map: expected (200,), got 200",
+    "Public map reflects active order",
+    "POST /api/quarantine/assessments: expected (201,), got 201",
+    "POST /api/quarantine/orders: expected (409,), got 409",
+    "No technical error disclosure: /api/quarantine/orders",
+    "POST /api/quarantine/orders: expected (201,), got 201",
+    "POST /api/quarantine/assessments: expected (201,), got 201",
+    "POST /api/quarantine/orders: expected (201,), got 201",
+    "GET /api/quarantine/orders/2/versions: expected (200,), got 200",
+    "Three immutable quarantine versions",
+    "GET /api/public/map: expected (200,), got 200",
+    "Public map reflects closed order",
+    "POST /api/requests: expected (201,), got 201",
+    "POST /api/trips: expected (201,), got 201",
+    "POST /api/trips/16/accept: expected (200,), got 200",
+    "GET /api/stock: expected (200,), got 200",
+    "POST /api/trips/16/dispatch: expected (409,), got 409",
+    "No technical error disclosure: /api/trips/16/dispatch",
+    "GET /api/stock: expected (200,), got 200",
+    "A later stock failure rolls back an earlier debit",
+    "GET /api/trips/16: expected (200,), got 200",
+    "Failed JDBC procedure keeps trip accepted",
+    "GET /api/requests: expected (200,), got 200",
+    "Failed procedure keeps request assigned",
+    "POST /api/trips/16/cancel: expected (200,), got 200",
+    "GET /api/stock: expected (200,), got 200",
+    "POST /api/requests: expected (201,), got 201",
+    "POST /api/trips: expected (201,), got 201",
+    "POST /api/trips/17/accept: expected (200,), got 200",
+    "POST /api/requests: expected (201,), got 201",
+    "POST /api/trips: expected (201,), got 201",
+    "POST /api/trips/18/accept: expected (200,), got 200",
+    "GET /api/auth/csrf: expected (200,), got 200",
+    "POST /api/auth/login: expected (200,), got 200",
+    "GET /api/auth/csrf: expected (200,), got 200",
+    "GET /api/auth/csrf: expected (200,), got 200",
+    "POST /api/auth/login: expected (200,), got 200",
+    "GET /api/auth/csrf: expected (200,), got 200",
+    "No technical error disclosure: /api/trips/18/dispatch",
+    "Concurrent overspending: exactly one dispatch succeeds",
+    "GET /api/stock: expected (200,), got 200",
+    "Concurrent dispatch preserves nonnegative correct balance",
+    "POST /api/trips/17/finish: expected (200,), got 200",
+    "POST /api/trips/18/cancel: expected (200,), got 200",
+    "GET /api/audit: expected (200,), got 200",
+    "POST /api/auth/logout: expected (204,), got 204",
+    "GET /api/me: expected (401,), got 401",
+    "No technical error disclosure: /api/me"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/public/districts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/map",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/me",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/me",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 400
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "path": "/api/me",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/resources",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/warehouses",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/stock",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/resources",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/warehouses",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/users",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/audit",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/requests",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/experiments",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/expeditions",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/quarantine/assessments",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/relocations",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/me/visits",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips/13/accept",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips/13/accept",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips/13/depart",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips/13/finish",
+      "status": 400
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/13",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips/13/finish",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/stock",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips/13/resources/2/receive",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/stock",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips/13/resources/2/receive",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/requests",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips",
+      "status": 201
+    },
+    {
+      "method": "PUT",
+      "path": "/api/trips/14/items",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips/14/accept",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/stock",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/stock",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/stock",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips/14/dispatch",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/stock",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/14",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips/14/finish",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/stock",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/stock",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/requests",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips/14/finish",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/requests",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips",
+      "status": 400
+    },
+    {
+      "method": "GET",
+      "path": "/api/requests",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/requests/5/reject",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips/15/accept",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips/15/depart",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips/15/finish",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/batches",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/batches",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/batches/5/inspect",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "/api/batches/6/inspect",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips/15/resources/1/receive",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/batches/5/inspect",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/batches/5/inspect",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "path": "/api/stock",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips/15/resources/1/receive",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/stock",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/expeditions",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/expeditions/3/complete",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/expeditions/3/start",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/expeditions/3/complete",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/expeditions/3/samples",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/experiments",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/experiments",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/experiments/3/complete",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/experiments/3/complete",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/expeditions",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/expeditions/4/start",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/expeditions/4/complete",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/expeditions/4/samples",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/medical/visits",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/medical/visits",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/medical/visits/2",
+      "status": 403
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/medical/visits/2",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/medical/visits/2/complete",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/medical/visits/2",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/medical/visits/2/complete",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "path": "/api/me/notifications",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/me/notifications/8/read",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/me/notifications",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/medical/visits",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/medical/visits/1",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "/api/relocations",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/relocations/3/complete",
+      "status": 409
+    },
+    {
+      "method": "PUT",
+      "path": "/api/residents/8/exit-permission",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/relocations/3/complete",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/me",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/quarantine/assessments",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/quarantine/orders",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/map",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/quarantine/assessments",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/quarantine/orders",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/quarantine/orders",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/quarantine/assessments",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/quarantine/orders",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/quarantine/orders/2/versions",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/map",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/requests",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips/16/accept",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/stock",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips/16/dispatch",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "path": "/api/stock",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/16",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/requests",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips/16/cancel",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/stock",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/requests",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips/17/accept",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/requests",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips/18/accept",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips/17/dispatch",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips/18/dispatch",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "path": "/api/stock",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips/17/finish",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips/18/cancel",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/audit",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/me",
+      "status": 401
+    }
+  ],
+  "proceduresCovered": [
+    "change_quarantine",
+    "dispatch_delivery",
+    "finish_trip",
+    "receive_resource",
+    "finish_expedition",
+    "complete_relocation"
+  ],
+  "concurrentDispatchStatuses": [
+    200,
+    409
+  ],
+  "checkedOn": "2026-11-30"
+}

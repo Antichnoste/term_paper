@@ -1,0 +1,7 @@
+.gradle/
+build/
+work/
+.env
+*.log
+*.pid
+!gradle/wrapper/gradle-wrapper.jar

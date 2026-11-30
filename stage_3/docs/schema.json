@@ -1,0 +1,1106 @@
+{
+  "district": [
+    {
+      "name": "district_id",
+      "type": "serial",
+      "nullable": false,
+      "pk": true,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "name",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": true,
+      "fk": null
+    }
+  ],
+  "app_user": [
+    {
+      "name": "user_id",
+      "type": "serial",
+      "nullable": false,
+      "pk": true,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "login",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": true,
+      "fk": null
+    },
+    {
+      "name": "password_hash",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "name",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "role",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "district_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "district"
+    },
+    {
+      "name": "exit_allowed",
+      "type": "boolean",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "permission_reason",
+      "type": "text",
+      "nullable": true,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    }
+  ],
+  "assessment": [
+    {
+      "name": "assessment_id",
+      "type": "serial",
+      "nullable": false,
+      "pk": true,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "district_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "district"
+    },
+    {
+      "name": "doctor_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "app_user"
+    },
+    {
+      "name": "state",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "recommendation",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "reason",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    }
+  ],
+  "quarantine_order": [
+    {
+      "name": "order_id",
+      "type": "serial",
+      "nullable": false,
+      "pk": true,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "district_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "district"
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    }
+  ],
+  "order_version": [
+    {
+      "name": "version_id",
+      "type": "serial",
+      "nullable": false,
+      "pk": true,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "order_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "quarantine_order"
+    },
+    {
+      "name": "number",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "assessment_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": true,
+      "fk": "assessment"
+    },
+    {
+      "name": "author_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "app_user"
+    },
+    {
+      "name": "action",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "restrictions",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "reason",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    }
+  ],
+  "resource_type": [
+    {
+      "name": "resource_type_id",
+      "type": "serial",
+      "nullable": false,
+      "pk": true,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "name",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": true,
+      "fk": null
+    },
+    {
+      "name": "unit",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "is_meat",
+      "type": "boolean",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    }
+  ],
+  "warehouse": [
+    {
+      "name": "warehouse_id",
+      "type": "serial",
+      "nullable": false,
+      "pk": true,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "name",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": true,
+      "fk": null
+    },
+    {
+      "name": "district_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "district"
+    },
+    {
+      "name": "is_central",
+      "type": "boolean",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    }
+  ],
+  "resource_request": [
+    {
+      "name": "request_id",
+      "type": "serial",
+      "nullable": false,
+      "pk": true,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "district_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "district"
+    },
+    {
+      "name": "requester_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "app_user"
+    },
+    {
+      "name": "reason",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "rejection_reason",
+      "type": "text",
+      "nullable": true,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    }
+  ],
+  "request_item": [
+    {
+      "name": "request_id",
+      "type": "int",
+      "nullable": false,
+      "pk": true,
+      "uq": false,
+      "fk": "resource_request"
+    },
+    {
+      "name": "resource_type_id",
+      "type": "int",
+      "nullable": false,
+      "pk": true,
+      "uq": false,
+      "fk": "resource_type"
+    },
+    {
+      "name": "quantity",
+      "type": "numeric(12,3)",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    }
+  ],
+  "courier_trip": [
+    {
+      "name": "trip_id",
+      "type": "serial",
+      "nullable": false,
+      "pk": true,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "kind",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "pickup_point",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "courier_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "app_user"
+    },
+    {
+      "name": "coordinator_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "app_user"
+    },
+    {
+      "name": "request_id",
+      "type": "int",
+      "nullable": true,
+      "pk": false,
+      "uq": false,
+      "fk": "resource_request"
+    },
+    {
+      "name": "to_warehouse_id",
+      "type": "int",
+      "nullable": true,
+      "pk": false,
+      "uq": false,
+      "fk": "warehouse"
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "result",
+      "type": "text",
+      "nullable": true,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    }
+  ],
+  "trip_item": [
+    {
+      "name": "trip_id",
+      "type": "int",
+      "nullable": false,
+      "pk": true,
+      "uq": false,
+      "fk": "courier_trip"
+    },
+    {
+      "name": "resource_type_id",
+      "type": "int",
+      "nullable": false,
+      "pk": true,
+      "uq": false,
+      "fk": "resource_type"
+    },
+    {
+      "name": "planned_quantity",
+      "type": "numeric(12,3)",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "actual_quantity",
+      "type": "numeric(12,3)",
+      "nullable": true,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    }
+  ],
+  "meat_batch": [
+    {
+      "name": "batch_id",
+      "type": "serial",
+      "nullable": false,
+      "pk": true,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "trip_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "trip_item"
+    },
+    {
+      "name": "resource_type_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "trip_item"
+    },
+    {
+      "name": "batch_number",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": true,
+      "fk": null
+    },
+    {
+      "name": "quantity",
+      "type": "numeric(12,3)",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "inspected_by",
+      "type": "int",
+      "nullable": true,
+      "pk": false,
+      "uq": false,
+      "fk": "app_user"
+    },
+    {
+      "name": "inspection_status",
+      "type": "text",
+      "nullable": true,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "conclusion",
+      "type": "text",
+      "nullable": true,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    }
+  ],
+  "stock_movement": [
+    {
+      "name": "movement_id",
+      "type": "serial",
+      "nullable": false,
+      "pk": true,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "warehouse_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "warehouse"
+    },
+    {
+      "name": "trip_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "trip_item"
+    },
+    {
+      "name": "resource_type_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "trip_item"
+    },
+    {
+      "name": "operation",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "quantity",
+      "type": "numeric(12,3)",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "author_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "app_user"
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    }
+  ],
+  "medical_visit": [
+    {
+      "name": "visit_id",
+      "type": "serial",
+      "nullable": false,
+      "pk": true,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "patient_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "app_user"
+    },
+    {
+      "name": "doctor_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "app_user"
+    },
+    {
+      "name": "scheduled_at",
+      "type": "timestamptz",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "symptoms",
+      "type": "text",
+      "nullable": true,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "health_state",
+      "type": "text",
+      "nullable": true,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "prescription",
+      "type": "text",
+      "nullable": true,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "examined_at",
+      "type": "timestamptz",
+      "nullable": true,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    }
+  ],
+  "notification": [
+    {
+      "name": "notification_id",
+      "type": "serial",
+      "nullable": false,
+      "pk": true,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "user_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "app_user"
+    },
+    {
+      "name": "version_id",
+      "type": "int",
+      "nullable": true,
+      "pk": false,
+      "uq": false,
+      "fk": "order_version"
+    },
+    {
+      "name": "visit_id",
+      "type": "int",
+      "nullable": true,
+      "pk": false,
+      "uq": false,
+      "fk": "medical_visit"
+    },
+    {
+      "name": "message",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "read_at",
+      "type": "timestamptz",
+      "nullable": true,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    }
+  ],
+  "expedition": [
+    {
+      "name": "expedition_id",
+      "type": "serial",
+      "nullable": false,
+      "pk": true,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "district_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "district"
+    },
+    {
+      "name": "coordinator_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "app_user"
+    },
+    {
+      "name": "responsible_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "app_user"
+    },
+    {
+      "name": "goal",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "report",
+      "type": "text",
+      "nullable": true,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    }
+  ],
+  "sample": [
+    {
+      "name": "sample_id",
+      "type": "serial",
+      "nullable": false,
+      "pk": true,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "expedition_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "expedition"
+    },
+    {
+      "name": "label",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    }
+  ],
+  "experiment": [
+    {
+      "name": "experiment_id",
+      "type": "serial",
+      "nullable": false,
+      "pk": true,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "sample_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": true,
+      "fk": "sample"
+    },
+    {
+      "name": "doctor_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "app_user"
+    },
+    {
+      "name": "goal",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "result",
+      "type": "text",
+      "nullable": true,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "conclusion",
+      "type": "text",
+      "nullable": true,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    }
+  ],
+  "relocation": [
+    {
+      "name": "relocation_id",
+      "type": "serial",
+      "nullable": false,
+      "pk": true,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "resident_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "app_user"
+    },
+    {
+      "name": "from_district_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "district"
+    },
+    {
+      "name": "to_district_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "district"
+    },
+    {
+      "name": "coordinator_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "app_user"
+    },
+    {
+      "name": "reason",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "result_reason",
+      "type": "text",
+      "nullable": true,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    }
+  ],
+  "audit_log": [
+    {
+      "name": "log_id",
+      "type": "serial",
+      "nullable": false,
+      "pk": true,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "user_id",
+      "type": "int",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": "app_user"
+    },
+    {
+      "name": "table_name",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "operation",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "record_key",
+      "type": "text",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "nullable": false,
+      "pk": false,
+      "uq": false,
+      "fk": null
+    }
+  ]
+}
