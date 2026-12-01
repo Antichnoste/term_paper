@@ -6,7 +6,6 @@ plugins {
 
 group = 'ru.itmo.pathologic'
 version = '1.0.0'
-// Версия языка соответствует Java, установленной на helios.
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(17)
@@ -25,7 +24,6 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-jdbc'
     implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.17'
 
-    // Lombok генерирует геттеры, сеттеры и конструкторы при компиляции.
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
 
@@ -38,4 +36,28 @@ tasks.withType(JavaCompile).configureEach {
 }
 tasks.named('bootJar') {
     archiveFileName = 'pathologic-stage3.jar'
+}
+
+def applicationJar = tasks.named('bootJar')
+
+tasks.register('deployHelios') {
+    group = 'deployment'
+    description = 'Build and upload the application JAR to helios'
+    dependsOn applicationJar
+
+    doLast {
+        def jarFile = applicationJar.get().archiveFile.get().asFile
+        def host = 's466113@se.ifmo.ru'
+        def remoteJar = '/home/studs/s466113/pathologic_stage3_jwt/pathologic-stage3.jar'
+
+        providers.exec {
+            commandLine 'scp', '-P', '2222', jarFile.absolutePath, "${host}:${remoteJar}.next"
+        }.result.get()
+
+        providers.exec {
+            commandLine 'ssh', '-p', '2222', host, "mv -f '${remoteJar}.next' '${remoteJar}'"
+        }.result.get()
+
+        logger.lifecycle("JAR загружен на helios: ${remoteJar}")
+    }
 }

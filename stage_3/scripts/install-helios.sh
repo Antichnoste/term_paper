@@ -13,7 +13,6 @@ if [ -z "${PGPASSWORD+x}" ]; then
     fi
     export PGPASSWORD
 fi
-# Установка использует отдельные имена объектов в существующей схеме аккаунта.
 psql -X -w -h pg -U s466113 -d studs -v ON_ERROR_STOP=1 <<'SQL'
 SET search_path TO s466113, public;
 \i sql/helios/install.sql

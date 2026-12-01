@@ -1,17 +1,15 @@
 package ru.itmo.pathologic.service;
 
-import ru.itmo.pathologic.entity.*;
-import java.util.ArrayList;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.data.domain.Sort;
+import ru.itmo.pathologic.config.security.AccessPolicy;
+import ru.itmo.pathologic.dto.Commands;
+import ru.itmo.pathologic.entity.*;
 import ru.itmo.pathologic.repository.*;
-import ru.itmo.pathologic.entity.Assessment;
-import ru.itmo.pathologic.dto.*;
-import java.util.List;
 
-/** Оценки врача и версии карантинных приказов. Критическое изменение выполняется функцией БД. */
 @Service
 @Transactional
 @RequiredArgsConstructor
@@ -20,12 +18,11 @@ public class QuarantineService {
     private final QuarantineOrderRepository orders;
     private final OrderVersionRepository versions;
     private final DistrictRepository districts;
-    private final AuditLogRepository logs;
     private final CriticalOperations operations;
     private final AccessPolicy access;
-    private final PersistenceSupport store;
+    private final AuditLogRepository auditLog;
 
-    public Views.AssessmentView assess(Commands.Assessment command) {
+    public Assessment assess(Commands.Assessment command) {
         access.require("doctor");
         districts.findById(command.districtId()).orElseThrow(BusinessException::missing);
         Assessment value = new Assessment();
@@ -34,16 +31,12 @@ public class QuarantineService {
         value.setState(command.state());
         value.setRecommendation(command.recommendation());
         value.setReason(command.reason());
-        value = store.save(assessments, value);
-        store.audit(logs, access.userId(), "assessment", "INSERT", value.getAssessmentId());
-        return Views.view(value);
+        value = assessments.saveAndFlush(value);
+        auditLog.add(access.userId(), "assessment", "INSERT", value.getAssessmentId());
+        return value;
     }
 
-    /**
-     * SQL-функция проверяет последнюю оценку, создает версию и уведомляет жителей в одной
-     * транзакции.
-     */
-    public Views.OrderVersionView change(Commands.Quarantine command) {
+    public OrderVersion change(Commands.Quarantine command) {
         access.require("coordinator");
         int id =
                 operations.changeQuarantine(
@@ -53,36 +46,24 @@ public class QuarantineService {
                         command.restrictions(),
                         command.reason(),
                         access.userId());
-        return Views.view(versions.findById(id).orElseThrow(BusinessException::missing));
+        return versions.findById(id).orElseThrow(BusinessException::missing);
     }
 
     @Transactional(readOnly = true)
-    public List<Views.AssessmentView> assessments() {
+    public List<Assessment> assessments() {
         access.require("doctor", "coordinator");
-        List<Views.AssessmentView> result = new ArrayList<>();
-        for (Assessment value : assessments.findAll(Sort.by("assessmentId").descending())) {
-            result.add(Views.view(value));
-        }
-        return result;
+        return assessments.findAll(Sort.by("assessmentId").descending());
     }
 
     @Transactional(readOnly = true)
-    public List<Views.QuarantineOrderView> orders() {
+    public List<QuarantineOrder> orders() {
         access.require("doctor", "coordinator");
-        List<Views.QuarantineOrderView> result = new ArrayList<>();
-        for (QuarantineOrder value : orders.findAll(Sort.by("orderId"))) {
-            result.add(Views.view(value));
-        }
-        return result;
+        return orders.findAll(Sort.by("orderId"));
     }
 
     @Transactional(readOnly = true)
-    public List<Views.OrderVersionView> versions(int order) {
+    public List<OrderVersion> versions(int order) {
         access.require("doctor", "coordinator");
-        List<Views.OrderVersionView> result = new ArrayList<>();
-        for (OrderVersion value : versions.findByOrderIdOrderByNumberDesc(order)) {
-            result.add(Views.view(value));
-        }
-        return result;
+        return versions.findByOrderIdOrderByNumberDesc(order);
     }
 }

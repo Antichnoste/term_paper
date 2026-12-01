@@ -12,7 +12,6 @@ case "$pid" in
         exit 1
         ;;
 esac
-# Без -ww длинная команда Java обрезается до ширины терминала и имя JAR теряется.
 command=$(ps -ww -p "$pid" -o command= 2>/dev/null || true)
 case "$command" in
     *pathologic-stage3.jar*)
@@ -26,7 +25,6 @@ case "$command" in
         exit 1
         ;;
 esac
-# SIGTERM запускает корректное завершение Spring; ждем его перед удалением PID-файла.
 attempt=0
 while kill -0 "$pid" 2>/dev/null; do
     if [ "$attempt" -ge 30 ]; then

@@ -3,13 +3,16 @@ package ru.itmo.pathologic.controller;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
-import ru.itmo.pathologic.service.CatalogService;
 import ru.itmo.pathologic.dto.Views;
-import java.util.List;
+import ru.itmo.pathologic.entity.AuditLog;
+import ru.itmo.pathologic.entity.District;
+import ru.itmo.pathologic.entity.ResourceType;
+import ru.itmo.pathologic.entity.Warehouse;
+import ru.itmo.pathologic.service.CatalogService;
 
-/** REST-маршруты: публичная карта и справочные данные. Правила операций находятся в сервисе. */
 @RestController
 @Tag(name = "Справочники и аудит")
 @RequestMapping("/api")
@@ -27,19 +30,19 @@ public class CatalogController {
     @GetMapping("/public/districts")
     @Operation(summary = "Список районов")
     @SecurityRequirements
-    public List<Views.DistrictView> districts() {
+    public List<District> districts() {
         return catalog.districts();
     }
 
     @GetMapping("/resources")
     @Operation(summary = "Список видов ресурсов")
-    public List<Views.ResourceTypeView> resources() {
+    public List<ResourceType> resources() {
         return catalog.resources();
     }
 
     @GetMapping("/warehouses")
     @Operation(summary = "Список складов")
-    public List<Views.WarehouseView> warehouses() {
+    public List<Warehouse> warehouses() {
         return catalog.warehouses();
     }
 
@@ -57,7 +60,7 @@ public class CatalogController {
 
     @GetMapping("/audit")
     @Operation(summary = "Последние записи аудита")
-    public List<Views.AuditLogView> audit() {
+    public List<AuditLog> audit() {
         return catalog.audit();
     }
 }

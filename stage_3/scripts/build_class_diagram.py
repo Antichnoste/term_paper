@@ -1,5 +1,3 @@
-"""Создает редактируемую UML-диаграмму с именами реализованных классов."""
-
 from pathlib import Path
 from html import escape
 
@@ -36,8 +34,8 @@ text(1202, 34, "repository / PostgreSQL", "title", "middle")
 rows = [
     ("AuthController", "AccountService", ["+ register(command) / profile()"]),
     ("CatalogController", "CatalogService", ["+ publicMap() : List<MapView>"]),
-    ("QuarantineController", "QuarantineService", ["+ change(command) : OrderVersionView"]),
-    ("ResearchController", "ResearchService", ["+ finish(id, result) : ExpeditionView"]),
+    ("QuarantineController", "QuarantineService", ["+ change(command) : OrderVersion"]),
+    ("ResearchController", "ResearchService", ["+ finish(id, result) : Expedition"]),
     ("MedicalController", "MedicalService", ["+ schedule(command) / examine(id, result)"]),
     ("ResourceController", "ResourceService", ["+ inspect(id, result) / receive(trip, resource)"]),
     ("TripController", "TripService", ["+ dispatch(id) / finish(id, result)"]),
@@ -101,7 +99,6 @@ box(
         "20 таблиц • 2 представления • 6 операций",
     ],
 )
-# Зависимости слоев: наконечники стрелок разнесены, чтобы связи оставались различимыми.
 edge("M860,106 H960")
 text(870, 92, "JPA", "small")
 edge("M860,200 H910 V328 H960")
@@ -121,9 +118,9 @@ box(
     855,
     440,
     87,
-    "AccessPolicy / UserPrincipal",
+    "config/security",
     [
-        "Роль и автор из серверной HTTP-сессии",
+        "Вход, JWT на пять минут и проверки ролей",
     ],
 )
 box(
@@ -131,9 +128,9 @@ box(
     855,
     480,
     87,
-    "PersistenceSupport",
+    "AuditLogRepository",
     [
-        "saveAndFlush() + refresh() / audit()",
+        "Запись событий аудита через JPA",
     ],
 )
 box(

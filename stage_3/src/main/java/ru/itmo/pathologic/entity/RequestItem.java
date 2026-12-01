@@ -1,22 +1,21 @@
 package ru.itmo.pathologic.entity;
 
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.Getter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
-import java.time.OffsetDateTime;
 import java.math.BigDecimal;
+import lombok.Getter;
+import lombok.Setter;
 
-/** Позиция заявки. Пара идентификаторов заявки и ресурса образует составной ключ. */
 @Entity
-@Table(name = "request_item")
+@Table(name = "pathologic_request_item")
 @Getter
 @Setter
-@NoArgsConstructor
 public class RequestItem {
-    @EmbeddedId private RequestItemId id;
+    @JsonIgnore
+    @EmbeddedId
+    private RequestItemId id;
 
-    @Column(name = "quantity", nullable = false, precision = 12, scale = 3)
+    @Column(precision = 12, scale = 3)
     private BigDecimal quantity;
 
     public Integer getRequestId() {
@@ -26,5 +25,4 @@ public class RequestItem {
     public Integer getResourceTypeId() {
         return id.getResourceTypeId();
     }
-
 }

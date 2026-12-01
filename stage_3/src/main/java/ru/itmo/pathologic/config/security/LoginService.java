@@ -1,4 +1,4 @@
-package ru.itmo.pathologic.service;
+package ru.itmo.pathologic.config.security;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
@@ -14,7 +14,6 @@ import org.springframework.security.oauth2.jwt.JwtClaimsSet;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.stereotype.Service;
-import ru.itmo.pathologic.config.UserPrincipal;
 import ru.itmo.pathologic.dto.Commands;
 
 @Service
@@ -31,7 +30,6 @@ public class LoginService {
         if (command.password().getBytes(StandardCharsets.UTF_8).length > 72) {
             throw new BadCredentialsException("Неверный логин или пароль");
         }
-        // Spring Security сверяет пароль с хешем BCrypt из БД.
         Authentication credentials = UsernamePasswordAuthenticationToken.unauthenticated(
                 command.login(), command.password());
         Authentication authenticated = authenticationManager.authenticate(credentials);

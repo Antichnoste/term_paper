@@ -13,10 +13,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import ru.itmo.pathologic.config.security.LoginService;
 import ru.itmo.pathologic.dto.Commands;
-import ru.itmo.pathologic.dto.Views;
+import ru.itmo.pathologic.entity.ApplicationUser;
 import ru.itmo.pathologic.service.AccountService;
-import ru.itmo.pathologic.service.LoginService;
 
 @RestController
 @RequiredArgsConstructor
@@ -37,13 +37,13 @@ public class AuthController {
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Зарегистрировать жителя")
     @SecurityRequirements
-    public Views.ApplicationUserView register(@Valid @RequestBody Commands.Register command) {
+    public ApplicationUser register(@Valid @RequestBody Commands.Register command) {
         return accounts.register(command);
     }
 
     @GetMapping("/api/me")
     @Operation(summary = "Посмотреть свой профиль и роль")
-    public Views.ApplicationUserView profile() {
+    public ApplicationUser profile() {
         return accounts.profile();
     }
 }

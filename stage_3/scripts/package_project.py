@@ -1,5 +1,3 @@
-"""Упаковывает исходники этапа для переноса на helios."""
-
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -13,6 +11,7 @@ FILES = [
     "gradlew",
     "gradlew.bat",
     "docs/API.md",
+    "docs/class-architecture.svg",
     "docs/physical-names.json",
 ]
 

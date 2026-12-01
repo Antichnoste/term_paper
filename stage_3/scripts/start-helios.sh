@@ -2,7 +2,6 @@
 set -eu
 cd "$(dirname "$0")/.."
 mkdir -p logs
-# Не создаем второй экземпляр, если процесс из PID-файла еще существует.
 if [ -f application.pid ] && kill -0 "$(cat application.pid)" 2>/dev/null; then
     printf 'Приложение уже работает, PID %s\n' "$(cat application.pid)"
     exit 1
@@ -29,7 +28,6 @@ if [ -z "${PATHOLOGIC_JAR+x}" ] && [ ! -f "$JAR" ]; then
     JAR=pathologic-stage3.jar
 fi
 test -f "$JAR"
-# Ограничиваем память JVM для helios и отделяем процесс от текущей SSH-сессии.
 nohup "$JAVA_BIN" -Xms64m -Xmx384m -Xss512k -XX:MaxMetaspaceSize=192m \
     -XX:ReservedCodeCacheSize=64m -XX:ActiveProcessorCount=2 -Dfile.encoding=UTF-8 \
     -jar "$JAR" >logs/application.log 2>&1 </dev/null &

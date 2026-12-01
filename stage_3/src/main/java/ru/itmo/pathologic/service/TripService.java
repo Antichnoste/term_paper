@@ -1,20 +1,19 @@
 package ru.itmo.pathologic.service;
 
+import java.math.BigDecimal;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.data.domain.Sort;
-import ru.itmo.pathologic.repository.*;
+import ru.itmo.pathologic.config.security.AccessPolicy;
+import ru.itmo.pathologic.dto.Commands;
 import ru.itmo.pathologic.entity.*;
-import ru.itmo.pathologic.dto.*;
-import java.util.List;
-import java.util.HashSet;
-import java.util.HashMap;
-import java.util.ArrayList;
-import java.util.Map;
-import java.math.BigDecimal;
+import ru.itmo.pathologic.repository.*;
 
-/** Назначение рейсов и переходы их состояний. Складские движения проводятся процедурами БД. */
 @Service
 @Transactional
 @RequiredArgsConstructor
@@ -25,16 +24,11 @@ public class TripService {
     private final ResourceTypeRepository resources;
     private final WarehouseRepository warehouses;
     private final ResourceRequestRepository requests;
-    private final AuditLogRepository logs;
     private final CriticalOperations operations;
     private final AccessPolicy access;
-    private final PersistenceSupport store;
+    private final AuditLogRepository auditLog;
 
-    /**
-     * Для доставки блокируем заявку: два координатора не должны назначить на нее разные активные
-     * рейсы.
-     */
-    public Views.CourierTripView create(Commands.Trip command) {
+    public CourierTrip create(Commands.Trip command) {
         access.require("coordinator");
         ResourceService.distinct(command.items());
         ApplicationUser courier = users.findById(command.courierId()).orElseThrow(BusinessException::missing);
@@ -72,16 +66,12 @@ public class TripService {
         trip.setRequestId(command.requestId());
         trip.setToWarehouseId(command.toWarehouseId());
         trip.setStatus("planned");
-        trip = store.save(trips, trip);
+        trip = trips.saveAndFlush(trip);
         putCargo(trip, command.items());
-        store.audit(logs, access.userId(), "courier_trip", "INSERT", trip.getTripId());
-        return Views.view(trip);
+        auditLog.add(access.userId(), "courier_trip", "INSERT", trip.getTripId());
+        return trip;
     }
 
-    /**
-     * Существующие позиции обновляются по составному ключу; проведенный груз защищают также
-     * триггеры БД.
-     */
     private void putCargo(CourierTrip trip, List<Commands.Amount> lines) {
         ResourceService.distinct(lines);
         Map<Integer, TripItem> existing = new HashMap<>();
@@ -114,19 +104,17 @@ public class TripService {
         items.flush();
     }
 
-    /** Кладовщик может менять комплект доставки только до отправления. */
-    public List<Views.TripItemView> cargo(int id, Commands.Cargo command) {
+    public List<TripItem> cargo(int id, Commands.Cargo command) {
         access.require("storekeeper");
         CourierTrip trip = trips.lockById(id).orElseThrow(BusinessException::missing);
         if (!"district".equals(trip.getKind())
                 || !List.of("planned", "accepted").contains(trip.getStatus()))
             throw BusinessException.conflict("Груз доставки уже нельзя изменить");
         putCargo(trip, command.items());
-        store.audit(logs, access.userId(), "courier_trip", "CARGO", id);
-        return cargoViews(id);
+        auditLog.add(access.userId(), "courier_trip", "CARGO", id);
+        return items.findByIdTripId(id);
     }
 
-    /** Курьер может выполнять только назначенное ему задание; строка рейса блокируется. */
     private CourierTrip assigned(int id) {
         access.require("courier");
         CourierTrip trip = trips.lockById(id).orElseThrow(BusinessException::missing);
@@ -134,46 +122,42 @@ public class TripService {
         return trip;
     }
 
-    public Views.CourierTripView accept(int id) {
+    public CourierTrip accept(int id) {
         CourierTrip trip = assigned(id);
-        AccessPolicy.state(trip.getStatus(), "planned");
+        BusinessException.requireState(trip.getStatus(), "planned");
         trip.setStatus("accepted");
-        trip = store.save(trips, trip);
-        store.audit(logs, access.userId(), "courier_trip", "ACCEPT", id);
-        return Views.view(trip);
+        trip = trips.saveAndFlush(trip);
+        auditLog.add(access.userId(), "courier_trip", "ACCEPT", id);
+        return trip;
     }
 
-    public Views.CourierTripView depart(int id) {
+    public CourierTrip depart(int id) {
         CourierTrip trip = assigned(id);
-        AccessPolicy.state(trip.getStatus(), "accepted");
+        BusinessException.requireState(trip.getStatus(), "accepted");
         if ("district".equals(trip.getKind()))
             throw BusinessException.conflict(
                     "Груз доставки передает кладовщик через dispatch_delivery");
         if (items.findByIdTripId(id).isEmpty())
             throw BusinessException.conflict("Плановый груз не указан");
         trip.setStatus("in_transit");
-        trip = store.save(trips, trip);
-        store.audit(logs, access.userId(), "courier_trip", "DEPART", id);
-        return Views.view(trip);
+        trip = trips.saveAndFlush(trip);
+        auditLog.add(access.userId(), "courier_trip", "DEPART", id);
+        return trip;
     }
 
-    /**
-     * Выдача и списание запаса выполняются одной процедурой, чтобы не оставить частичных движений.
-     */
-    public Views.CourierTripView dispatch(int id) {
+    public CourierTrip dispatch(int id) {
         access.require("storekeeper");
         CourierTrip trip = trips.lockById(id).orElseThrow(BusinessException::missing);
-        AccessPolicy.state(trip.getStatus(), "accepted");
+        BusinessException.requireState(trip.getStatus(), "accepted");
         if (!"district".equals(trip.getKind()))
             throw BusinessException.invalid("Выдача доступна только для доставки в район");
         operations.dispatchDelivery(id, access.userId());
-        return Views.view(trips.findById(id).orElseThrow(BusinessException::missing));
+        return trips.findById(id).orElseThrow(BusinessException::missing);
     }
 
-    /** У возвращения нужен факт по каждой позиции; доставка использует уже выданный груз. */
-    public Views.CourierTripView finish(int id, Commands.FinishTrip command) {
+    public CourierTrip finish(int id, Commands.FinishTrip command) {
         CourierTrip trip = assigned(id);
-        AccessPolicy.state(trip.getStatus(), "in_transit");
+        BusinessException.requireState(trip.getStatus(), "in_transit");
         if ("district".equals(trip.getKind())) {
             if (!command.items().isEmpty())
                 throw BusinessException.invalid("Доставляется ранее выданный груз");
@@ -181,7 +165,7 @@ public class TripService {
             saveActualQuantities(id, command.items());
         }
         operations.finishTrip(id, command.confirmation(), access.userId());
-        return Views.view(trips.findById(id).orElseThrow(BusinessException::missing));
+        return trips.findById(id).orElseThrow(BusinessException::missing);
     }
 
     private void saveActualQuantities(int tripId, List<Commands.Actual> lines) {
@@ -193,7 +177,6 @@ public class TripService {
             quantities.put(line.resourceTypeId(), line.quantity());
         }
 
-        // В отчете курьера должны быть ровно те позиции, которые указаны в плане рейса.
         List<TripItem> cargo = items.findByIdTripId(tripId);
         if (cargo.isEmpty() || cargo.size() != quantities.size()) {
             throw BusinessException.invalid("Нужно указать фактическое количество каждой позиции");
@@ -207,8 +190,7 @@ public class TripService {
         }
     }
 
-    /** До отправления запас еще не списан, поэтому можно отменить рейс и освободить заявку. */
-    public Views.CourierTripView cancel(int id, Commands.Reason command) {
+    public CourierTrip cancel(int id, Commands.Reason command) {
         access.require("coordinator", "courier");
         CourierTrip trip = trips.lockById(id).orElseThrow(BusinessException::missing);
         if ("courier".equals(access.actor().role())) access.owner(trip.getCourierId());
@@ -216,22 +198,21 @@ public class TripService {
             throw BusinessException.conflict("Рейс уже отправлен");
         trip.setStatus("cancelled");
         trip.setResult(command.reason());
-        trip = store.save(trips, trip);
+        trip = trips.saveAndFlush(trip);
         releaseRequest(trip);
-        store.audit(logs, access.userId(), "courier_trip", "CANCEL", id);
-        return Views.view(trip);
+        auditLog.add(access.userId(), "courier_trip", "CANCEL", id);
+        return trip;
     }
 
-    /** Потеря в пути освобождает заявку для нового рейса, но не возвращает уже списанный запас. */
-    public Views.CourierTripView lose(int id, Commands.Reason command) {
+    public CourierTrip lose(int id, Commands.Reason command) {
         CourierTrip trip = assigned(id);
-        AccessPolicy.state(trip.getStatus(), "in_transit");
+        BusinessException.requireState(trip.getStatus(), "in_transit");
         trip.setStatus("lost");
         trip.setResult(command.reason());
-        trip = store.save(trips, trip);
+        trip = trips.saveAndFlush(trip);
         releaseRequest(trip);
-        store.audit(logs, access.userId(), "courier_trip", "LOST", id);
-        return Views.view(trip);
+        auditLog.add(access.userId(), "courier_trip", "LOST", id);
+        return trip;
     }
 
     private void releaseRequest(CourierTrip trip) {
@@ -249,39 +230,24 @@ public class TripService {
     }
 
     @Transactional(readOnly = true)
-    public Views.CourierTripView trip(int id) {
+    public CourierTrip trip(int id) {
         CourierTrip trip = trips.findById(id).orElseThrow(BusinessException::missing);
         readable(trip);
-        return Views.view(trip);
+        return trip;
     }
 
     @Transactional(readOnly = true)
-    public List<Views.TripItemView> items(int id) {
+    public List<TripItem> items(int id) {
         trip(id);
-        return cargoViews(id);
-    }
-
-    private List<Views.TripItemView> cargoViews(int id) {
-        List<Views.TripItemView> result = new ArrayList<>();
-        for (TripItem item : items.findByIdTripId(id)) {
-            result.add(Views.view(item));
-        }
-        return result;
+        return items.findByIdTripId(id);
     }
 
     @Transactional(readOnly = true)
-    public List<Views.CourierTripView> trips() {
+    public List<CourierTrip> trips() {
         access.require("coordinator", "storekeeper", "courier");
-        List<CourierTrip> availableTrips;
         if ("courier".equals(access.actor().role())) {
-            availableTrips = trips.findByCourierIdOrderByCreatedAtDesc(access.userId());
-        } else {
-            availableTrips = trips.findAll(Sort.by("tripId"));
+            return trips.findByCourierIdOrderByCreatedAtDesc(access.userId());
         }
-        List<Views.CourierTripView> result = new ArrayList<>();
-        for (CourierTrip trip : availableTrips) {
-            result.add(Views.view(trip));
-        }
-        return result;
+        return trips.findAll(Sort.by("tripId"));
     }
 }

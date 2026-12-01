@@ -1,4 +1,3 @@
--- Проверяем последнюю оценку и атомарно сохраняем версию приказа, уведомления и аудит.
 CREATE FUNCTION pathologic_change_quarantine (p_district int, p_assessment int, p_action text, p_text text, p_reason text, p_author int)
     RETURNS int
     LANGUAGE plpgsql
@@ -94,7 +93,6 @@ BEGIN
 END
 $$;
 
--- Блокируем рейс и склад: весь груз списывается целиком либо откатывается при нехватке любой позиции.
 CREATE PROCEDURE pathologic_dispatch_delivery (p_trip int, p_author int)
 LANGUAGE plpgsql
 AS $$
@@ -200,7 +198,6 @@ END IF;
 END
 $$;
 
--- Возврат сохраняет фактический груз; доставка зачисляет ранее выданный груз только на выбранный склад.
 CREATE PROCEDURE pathologic_finish_trip (p_trip int, p_confirmation text, p_author int)
 LANGUAGE plpgsql
 AS $$
@@ -278,7 +275,6 @@ INSERT INTO pathologic_audit_log (user_id, table_name, operation, record_key)
 END
 $$;
 
--- Приемка однократна. Для мяса сначала проверяем все партии и учитываем только допущенное количество.
 CREATE FUNCTION pathologic_receive_resource (p_trip int, p_resource int, p_author int)
     RETURNS int
     LANGUAGE plpgsql
@@ -344,7 +340,6 @@ BEGIN
 END
 $$;
 
--- Отчет и образцы сохраняются вместе. Пустой массив означает экспедицию без находок.
 CREATE PROCEDURE pathologic_finish_expedition (p_expedition int, p_report text, p_labels text[])
 LANGUAGE plpgsql
 AS $$
@@ -373,7 +368,6 @@ BEGIN
 END
 $$;
 
--- Проверяем здоровье, район назначения и разрешение на выход; при успехе меняем район и сбрасываем допуск.
 CREATE PROCEDURE pathologic_complete_relocation (p_relocation int)
 LANGUAGE plpgsql
 AS $$
@@ -467,7 +461,6 @@ END IF;
 END
 $$;
 
--- Публичные сведения ограничены районом, карантином и действующими ограничениями.
 CREATE VIEW pathologic_public_map AS
 SELECT
     d.district_id,
@@ -487,4 +480,3 @@ FROM
     pathologic_district d
     LEFT JOIN pathologic_quarantine_order o ON o.district_id = d.district_id
         AND o.status = 'active';
-

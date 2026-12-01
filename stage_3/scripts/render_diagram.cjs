@@ -1,4 +1,3 @@
-// Преобразуем редактируемую SVG-диаграмму в иллюстрацию отчета и служебное превью.
 const fs = require('fs');
 const path = require('path');
 const sharp = require(process.env.SHARP_MODULE || 'sharp');

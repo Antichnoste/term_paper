@@ -1,12 +1,11 @@
 package ru.itmo.pathologic.repository;
 
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 import ru.itmo.pathologic.dto.Views;
-import java.util.List;
 
-/** Чтение SQL-представлений. Остатки и публичная карта рассчитываются средствами PostgreSQL. */
 @Repository
 @RequiredArgsConstructor
 public class ViewRepository {

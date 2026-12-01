@@ -13,8 +13,6 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: validate
-      naming:
-        physical-strategy: ru.itmo.pathologic.config.PathologicNamingStrategy
     properties:
       hibernate:
         jdbc:
@@ -22,14 +20,10 @@ spring:
   jackson:
     deserialization:
       fail-on-unknown-properties: true
-app:
-  demo-bootstrap: ${PATHOLOGIC_DEMO_BOOTSTRAP:false}
-  demo-password: ${PATHOLOGIC_DEMO_PASSWORD:}
 logging:
   level:
     org.hibernate.SQL: WARN
 
-# Страница демонстрации REST API.
 springdoc:
   swagger-ui:
     path: /swagger-ui.html

@@ -17,4 +17,3 @@ WHERE
     status IN ('planned', 'accepted', 'in_transit');
 
 CREATE INDEX pathologic_district_requests ON pathologic_resource_request (district_id, status, created_at);
-

@@ -17,4 +17,3 @@ WHERE
     status IN ('planned', 'accepted', 'in_transit');
 
 CREATE INDEX district_requests ON resource_request (district_id, status, created_at);
-

@@ -1,4 +1,3 @@
--- Идентификаторы получаем из последовательностей через RETURNING.
 DO $$
 DECLARE
     d1 int;
@@ -160,4 +159,3 @@ BEGIN
         VALUES (resident, d1, d2, coordinator, 'Переселить в безопасный район');
 END
 $$;
-

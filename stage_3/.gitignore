@@ -1,6 +1,7 @@
 .gradle/
 build/
 work/
+bin/
 .env
 *.log
 *.pid

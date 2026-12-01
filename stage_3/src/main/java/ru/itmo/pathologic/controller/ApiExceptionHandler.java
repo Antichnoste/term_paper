@@ -3,18 +3,17 @@ package ru.itmo.pathologic.controller;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.validation.FieldError;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.*;
 import org.springframework.http.converter.HttpMessageNotReadableException;
-import org.springframework.web.bind.MethodArgumentNotValidException;
-import org.springframework.web.bind.annotation.*;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.*;
 import ru.itmo.pathologic.service.BusinessException;
 
-/** Преобразование исключений в HTTP-ответы без раскрытия SQL, паролей и стека клиенту. */
 @RestControllerAdvice
 @Slf4j
 public class ApiExceptionHandler {
@@ -65,10 +64,4 @@ public class ApiExceptionHandler {
                                 Map.of()));
     }
 
-    @ExceptionHandler(Exception.class)
-    ResponseEntity<Error> unexpected(Exception e) {
-        log.error("Непредвиденная ошибка запроса", e);
-        return ResponseEntity.internalServerError()
-                .body(new Error("Внутренняя ошибка. Подробности записаны в журнал", Map.of()));
-    }
 }

@@ -1,4 +1,3 @@
--- Сохраненная история и завершенные результаты доступны только для чтения.
 CREATE FUNCTION immutable ()
     RETURNS trigger
     LANGUAGE plpgsql
@@ -111,7 +110,6 @@ CREATE TRIGGER touch_updated
     FOR EACH ROW
     EXECUTE FUNCTION touch_updated_at ();
 
--- Разрешение действует для исходного района и сбрасывается при любом изменении района жителя.
 CREATE FUNCTION reset_exit_permission ()
     RETURNS trigger
     LANGUAGE plpgsql
@@ -201,7 +199,6 @@ CREATE TRIGGER check_warehouse_route
     FOR EACH ROW
     EXECUTE FUNCTION warehouse_route_guard ();
 
--- Проведенный груз нельзя менять, иначе сохраненные движения перестанут соответствовать рейсу.
 CREATE FUNCTION trip_item_guard ()
     RETURNS trigger
     LANGUAGE plpgsql
@@ -259,7 +256,6 @@ CREATE TRIGGER check_trip_item
     FOR EACH ROW
     EXECUTE FUNCTION trip_item_guard ();
 
--- Сумма партий ограничена фактическим грузом, а проведенная приемка защищает партии от изменения.
 CREATE FUNCTION batch_guard ()
     RETURNS trigger
     LANGUAGE plpgsql
@@ -315,7 +311,6 @@ CREATE TRIGGER check_batch
     FOR EACH ROW
     EXECUTE FUNCTION batch_guard ();
 
--- Строка склада блокируется до расчета остатка, поэтому параллельные выдачи не расходуют один запас дважды.
 CREATE FUNCTION stock_guard ()
     RETURNS trigger
     LANGUAGE plpgsql
@@ -405,7 +400,6 @@ CREATE TRIGGER check_stock
     FOR EACH ROW
     EXECUTE FUNCTION stock_guard ();
 
--- Уведомление пациенту и аудит создаются в транзакции самого изменения приема.
 CREATE FUNCTION notify_visit ()
     RETURNS trigger
     LANGUAGE plpgsql
@@ -438,4 +432,3 @@ CREATE TRIGGER visit_notification
     examined_at ON medical_visit
     FOR EACH ROW
     EXECUTE FUNCTION notify_visit ();
-

@@ -1,5 +1,3 @@
-"""Подготавливает SQL для общей схемы helios, не меняя строковые значения и статусы."""
-
 from pathlib import Path
 import re
 import json
@@ -37,7 +35,6 @@ def prefix_sql(source):
 
 for p in sources:
     original = p.read_text(encoding="utf-8")
-    # Сохраняем пути команд psql; преобразуем только SQL-код.
     transformed = (
         "\n".join(
             line if line.startswith("\\") else prefix_sql(line) for line in original.splitlines()
@@ -45,7 +42,6 @@ for p in sources:
         + "\n"
     )
     (target / p.name).write_text(transformed, encoding="utf-8", newline="\n")
-# JDBC использует те же физические имена, что и подготовленные функции и представления.
 for filename in ["CriticalOperations.java", "ViewRepository.java"]:
     p = ROOT / "src/main/java/ru/itmo/pathologic/repository" / filename
     text = p.read_text(encoding="utf-8")

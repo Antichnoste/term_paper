@@ -1,4 +1,3 @@
--- Схема соответствует даталогической модели отчёта.
 CREATE TABLE district (
     district_id serial PRIMARY KEY,
     name text NOT NULL UNIQUE
@@ -267,7 +266,6 @@ CREATE UNIQUE INDEX one_relocation ON relocation (resident_id)
 WHERE
     status = 'planned';
 
--- Остаток выводится из неизменяемых движений, отдельная изменяемая таблица остатков не нужна.
 CREATE VIEW stock AS
 SELECT
     warehouse_id,
@@ -278,4 +276,3 @@ FROM
 GROUP BY
     warehouse_id,
     resource_type_id;
-

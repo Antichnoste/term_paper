@@ -30,7 +30,7 @@
 <rect x="420" y="254" width="440" height="80" class="box"/>
 <text x="640.0" y="282" class="name" text-anchor="middle">QuarantineService</text>
 <path d="M420,293 H860" stroke="#222"/>
-<text x="434" y="319" class="method" text-anchor="start">+ change(command) : OrderVersionView</text>
+<text x="434" y="319" class="method" text-anchor="start">+ change(command) : OrderVersion</text>
 <path d="M320,294 H410" class="edge"/>
 <rect x="20" y="348" width="300" height="80" class="box"/>
 <text x="170.0" y="376" class="name" text-anchor="middle">ResearchController</text>
@@ -39,7 +39,7 @@
 <rect x="420" y="348" width="440" height="80" class="box"/>
 <text x="640.0" y="376" class="name" text-anchor="middle">ResearchService</text>
 <path d="M420,387 H860" stroke="#222"/>
-<text x="434" y="413" class="method" text-anchor="start">+ finish(id, result) : ExpeditionView</text>
+<text x="434" y="413" class="method" text-anchor="start">+ finish(id, result) : Expedition</text>
 <path d="M320,388 H410" class="edge"/>
 <rect x="20" y="442" width="300" height="80" class="box"/>
 <text x="170.0" y="470" class="name" text-anchor="middle">MedicalController</text>
@@ -120,13 +120,13 @@
 <path d="M1450,336 H1510 V760 H1460" class="edge"/>
 <path d="M20,837 H1450" stroke="#aaa"/>
 <rect x="20" y="855" width="440" height="87" class="box"/>
-<text x="240.0" y="883" class="name" text-anchor="middle">AccessPolicy / UserPrincipal</text>
+<text x="240.0" y="883" class="name" text-anchor="middle">config/security</text>
 <path d="M20,894 H460" stroke="#222"/>
-<text x="34" y="920" class="method" text-anchor="start">Роль и автор из серверной HTTP-сессии</text>
+<text x="34" y="920" class="method" text-anchor="start">Вход, JWT на пять минут и проверки ролей</text>
 <rect x="490" y="855" width="480" height="87" class="box"/>
-<text x="730.0" y="883" class="name" text-anchor="middle">PersistenceSupport</text>
+<text x="730.0" y="883" class="name" text-anchor="middle">AuditLogRepository</text>
 <path d="M490,894 H970" stroke="#222"/>
-<text x="504" y="920" class="method" text-anchor="start">saveAndFlush() + refresh() / audit()</text>
+<text x="504" y="920" class="method" text-anchor="start">Запись событий аудита через JPA</text>
 <rect x="1000" y="855" width="450" height="87" class="box"/>
 <text x="1225.0" y="883" class="name" text-anchor="middle">«entity» / «record»</text>
 <path d="M1000,894 H1450" stroke="#222"/>

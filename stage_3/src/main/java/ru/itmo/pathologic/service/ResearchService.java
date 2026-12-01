@@ -1,17 +1,16 @@
 package ru.itmo.pathologic.service;
 
-import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.data.domain.Sort;
-import ru.itmo.pathologic.repository.*;
+import ru.itmo.pathologic.config.security.AccessPolicy;
+import ru.itmo.pathologic.dto.Commands;
 import ru.itmo.pathologic.entity.*;
-import ru.itmo.pathologic.dto.*;
-import java.util.List;
-import java.util.HashSet;
+import ru.itmo.pathologic.repository.*;
 
-/** Планирование экспедиций и проведение экспериментов над полученными образцами. */
 @Service
 @Transactional
 @RequiredArgsConstructor
@@ -21,12 +20,11 @@ public class ResearchService {
     private final ExperimentRepository experiments;
     private final DistrictRepository districts;
     private final ApplicationUserRepository users;
-    private final AuditLogRepository logs;
     private final CriticalOperations operations;
     private final AccessPolicy access;
-    private final PersistenceSupport store;
+    private final AuditLogRepository auditLog;
 
-    public Views.ExpeditionView create(Commands.Expedition command) {
+    public Expedition create(Commands.Expedition command) {
         access.require("coordinator");
         districts.findById(command.districtId()).orElseThrow(BusinessException::missing);
         users.findById(command.responsibleId()).orElseThrow(BusinessException::missing);
@@ -36,92 +34,77 @@ public class ResearchService {
         value.setResponsibleId(command.responsibleId());
         value.setGoal(command.goal());
         value.setStatus("planned");
-        value = store.save(expeditions, value);
-        store.audit(logs, access.userId(), "expedition", "INSERT", value.getExpeditionId());
-        return Views.view(value);
+        value = expeditions.saveAndFlush(value);
+        auditLog.add(access.userId(), "expedition", "INSERT", value.getExpeditionId());
+        return value;
     }
 
-    public Views.ExpeditionView transition(int id, String next) {
+    public Expedition transition(int id, String next) {
         access.require("coordinator");
         Expedition value = expeditions.lockById(id).orElseThrow(BusinessException::missing);
         access.owner(value.getCoordinatorId());
-        AccessPolicy.state(value.getStatus(), "planned");
+        BusinessException.requireState(value.getStatus(), "planned");
         value.setStatus(next);
-        value = store.save(expeditions, value);
-        store.audit(logs, access.userId(), "expedition", next, id);
-        return Views.view(value);
+        value = expeditions.saveAndFlush(value);
+        auditLog.add(access.userId(), "expedition", next, id);
+        return value;
     }
 
-    /** Завершение экспедиции и создание всех образцов атомарно выполняет процедура БД. */
-    public Views.ExpeditionView finish(int id, Commands.ExpeditionResult command) {
+    public Expedition finish(int id, Commands.ExpeditionResult command) {
         access.require("coordinator");
         Expedition value = expeditions.lockById(id).orElseThrow(BusinessException::missing);
         access.owner(value.getCoordinatorId());
-        AccessPolicy.state(value.getStatus(), "in_progress");
+        BusinessException.requireState(value.getStatus(), "in_progress");
         if (new HashSet<>(command.labels()).size() != command.labels().size())
             throw BusinessException.invalid("Метки образцов не должны повторяться");
         operations.finishExpedition(id, command.report(), command.labels());
-        return Views.view(expeditions.findById(id).orElseThrow(BusinessException::missing));
+        return expeditions.findById(id).orElseThrow(BusinessException::missing);
     }
 
-    /** Блокировка образца и UNIQUE в БД не позволяют использовать его в двух экспериментах. */
-    public Views.ExperimentView experiment(Commands.Experiment command) {
+    public Experiment experiment(Commands.Experiment command) {
         access.require("doctor");
         Sample sample = samples.lockById(command.sampleId()).orElseThrow(BusinessException::missing);
         Expedition expedition =
                 expeditions
                         .findById(sample.getExpeditionId())
                         .orElseThrow(BusinessException::missing);
-        AccessPolicy.state(expedition.getStatus(), "completed");
+        BusinessException.requireState(expedition.getStatus(), "completed");
         Experiment value = new Experiment();
         value.setSampleId(command.sampleId());
         value.setDoctorId(access.userId());
         value.setGoal(command.goal());
-        value = store.save(experiments, value);
-        store.audit(logs, access.userId(), "experiment", "INSERT", value.getExperimentId());
-        return Views.view(value);
+        value = experiments.saveAndFlush(value);
+        auditLog.add(access.userId(), "experiment", "INSERT", value.getExperimentId());
+        return value;
     }
 
-    /** Результат дописывается один раз и далее защищается также триггером БД. */
-    public Views.ExperimentView finishExperiment(int id, Commands.ExperimentResult command) {
+    public Experiment finishExperiment(int id, Commands.ExperimentResult command) {
         access.require("doctor");
         Experiment value = experiments.lockById(id).orElseThrow(BusinessException::missing);
         access.owner(value.getDoctorId());
         if (value.getResult() != null) throw BusinessException.conflict("Эксперимент уже завершен");
         value.setResult(command.result());
         value.setConclusion(command.conclusion());
-        value = store.save(experiments, value);
-        store.audit(logs, access.userId(), "experiment", "FINISH", id);
-        return Views.view(value);
+        value = experiments.saveAndFlush(value);
+        auditLog.add(access.userId(), "experiment", "FINISH", id);
+        return value;
     }
 
     @Transactional(readOnly = true)
-    public List<Views.ExpeditionView> expeditions() {
+    public List<Expedition> expeditions() {
         access.require("coordinator", "doctor");
-        List<Views.ExpeditionView> result = new ArrayList<>();
-        for (Expedition value : expeditions.findAll(Sort.by("expeditionId"))) {
-            result.add(Views.view(value));
-        }
-        return result;
+        return expeditions.findAll(Sort.by("expeditionId"));
     }
 
     @Transactional(readOnly = true)
-    public List<Views.SampleView> samples(int expedition) {
+    public List<Sample> samples(int expedition) {
         access.require("coordinator", "doctor");
-        List<Views.SampleView> result = new ArrayList<>();
-        for (Sample value : samples.findByExpeditionId(expedition)) {
-            result.add(Views.view(value));
-        }
-        return result;
+        return samples.findByExpeditionId(expedition);
     }
 
     @Transactional(readOnly = true)
-    public List<Views.ExperimentView> experiments() {
+    public List<Experiment> experiments() {
         access.require("doctor");
-        List<Views.ExperimentView> result = new ArrayList<>();
-        for (Experiment value : experiments.findAll(Sort.by("experimentId"))) {
-            result.add(Views.view(value));
-        }
-        return result;
+        return experiments.findAll(Sort.by("experimentId"));
     }
 }

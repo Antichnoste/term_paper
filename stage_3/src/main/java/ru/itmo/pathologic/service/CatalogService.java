@@ -1,17 +1,17 @@
 package ru.itmo.pathologic.service;
 
-import ru.itmo.pathologic.entity.*;
 import java.util.ArrayList;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.data.domain.Sort;
-import org.springframework.data.domain.PageRequest;
-import ru.itmo.pathologic.repository.*;
+import ru.itmo.pathologic.config.security.AccessPolicy;
 import ru.itmo.pathologic.dto.Views;
-import java.util.List;
+import ru.itmo.pathologic.entity.*;
+import ru.itmo.pathologic.repository.*;
 
-/** Чтение справочников, публичной карты, складских остатков и аудита с учетом роли пользователя. */
 @Service
 @Transactional(readOnly = true)
 @RequiredArgsConstructor
@@ -24,34 +24,22 @@ public class CatalogService {
     private final ViewRepository views;
     private final AccessPolicy access;
 
-    public List<Views.DistrictView> districts() {
-        List<Views.DistrictView> result = new ArrayList<>();
-        for (District value : districts.findAll(Sort.by("districtId"))) {
-            result.add(Views.view(value));
-        }
-        return result;
+    public List<District> districts() {
+        return districts.findAll(Sort.by("districtId"));
     }
 
     public List<Views.MapView> publicMap() {
         return views.publicMap();
     }
 
-    public List<Views.ResourceTypeView> resources() {
+    public List<ResourceType> resources() {
         access.require("coordinator", "doctor", "storekeeper", "courier");
-        List<Views.ResourceTypeView> result = new ArrayList<>();
-        for (ResourceType value : resources.findAll(Sort.by("resourceTypeId"))) {
-            result.add(Views.view(value));
-        }
-        return result;
+        return resources.findAll(Sort.by("resourceTypeId"));
     }
 
-    public List<Views.WarehouseView> warehouses() {
+    public List<Warehouse> warehouses() {
         access.require("coordinator", "doctor", "storekeeper", "courier");
-        List<Views.WarehouseView> result = new ArrayList<>();
-        for (Warehouse value : warehouses.findAll(Sort.by("warehouseId"))) {
-            result.add(Views.view(value));
-        }
-        return result;
+        return warehouses.findAll(Sort.by("warehouseId"));
     }
 
     public List<Views.StockView> stock() {
@@ -71,15 +59,8 @@ public class CatalogService {
         return result;
     }
 
-    public List<Views.AuditLogView> audit() {
+    public List<AuditLog> audit() {
         access.require("coordinator");
-        List<Views.AuditLogView> result = new ArrayList<>();
-        for (AuditLog value : logs
-                .findAll(
-                        PageRequest.of(
-                                0, 100, Sort.by("logId").descending()))) {
-            result.add(Views.view(value));
-        }
-        return result;
+        return logs.findAll(PageRequest.of(0, 100, Sort.by("logId").descending())).getContent();
     }
 }

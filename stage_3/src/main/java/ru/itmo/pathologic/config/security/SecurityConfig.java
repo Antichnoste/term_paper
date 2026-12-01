@@ -1,4 +1,4 @@
-package ru.itmo.pathologic.config;
+package ru.itmo.pathologic.config.security;
 
 import com.nimbusds.jose.jwk.source.ImmutableSecret;
 import java.security.SecureRandom;
@@ -50,7 +50,6 @@ public class SecurityConfig {
 
     @Bean
     SecretKey jwtKey() {
-        // Один случайный ключ на запуск. После перезапуска нужно войти заново.
         byte[] key = new byte[32];
         new SecureRandom().nextBytes(key);
         return new SecretKeySpec(key, "HmacSHA256");
@@ -64,14 +63,12 @@ public class SecurityConfig {
     @Bean
     JwtDecoder jwtDecoder(SecretKey jwtKey) {
         NimbusJwtDecoder decoder = NimbusJwtDecoder.withSecretKey(jwtKey).build();
-        // Убираем допуск по времени: по истечении пяти минут токен отклоняется.
         decoder.setJwtValidator(new JwtTimestampValidator(Duration.ZERO));
         return decoder;
     }
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        // Клиент передает JWT в заголовке Authorization. Сессий и входа через cookie нет.
         http.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
         http.csrf(AbstractHttpConfigurer::disable);
         http.logout(AbstractHttpConfigurer::disable);

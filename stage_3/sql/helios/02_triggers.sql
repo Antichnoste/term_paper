@@ -1,4 +1,3 @@
--- Сохраненная история и завершенные результаты доступны только для чтения.
 CREATE FUNCTION pathologic_immutable ()
     RETURNS trigger
     LANGUAGE plpgsql
@@ -111,7 +110,6 @@ CREATE TRIGGER pathologic_touch_updated
     FOR EACH ROW
     EXECUTE FUNCTION pathologic_touch_updated_at ();
 
--- Разрешение действует для исходного района и сбрасывается при любом изменении района жителя.
 CREATE FUNCTION pathologic_reset_exit_permission ()
     RETURNS trigger
     LANGUAGE plpgsql
@@ -201,7 +199,6 @@ CREATE TRIGGER pathologic_check_warehouse_route
     FOR EACH ROW
     EXECUTE FUNCTION pathologic_warehouse_route_guard ();
 
--- Проведенный груз нельзя менять, иначе сохраненные движения перестанут соответствовать рейсу.
 CREATE FUNCTION pathologic_trip_item_guard ()
     RETURNS trigger
     LANGUAGE plpgsql
@@ -259,7 +256,6 @@ CREATE TRIGGER pathologic_check_trip_item
     FOR EACH ROW
     EXECUTE FUNCTION pathologic_trip_item_guard ();
 
--- Сумма партий ограничена фактическим грузом, а проведенная приемка защищает партии от изменения.
 CREATE FUNCTION pathologic_batch_guard ()
     RETURNS trigger
     LANGUAGE plpgsql
@@ -315,7 +311,6 @@ CREATE TRIGGER pathologic_check_batch
     FOR EACH ROW
     EXECUTE FUNCTION pathologic_batch_guard ();
 
--- Строка склада блокируется до расчета остатка, поэтому параллельные выдачи не расходуют один запас дважды.
 CREATE FUNCTION pathologic_stock_guard ()
     RETURNS trigger
     LANGUAGE plpgsql
@@ -405,7 +400,6 @@ CREATE TRIGGER pathologic_check_stock
     FOR EACH ROW
     EXECUTE FUNCTION pathologic_stock_guard ();
 
--- Уведомление пациенту и аудит создаются в транзакции самого изменения приема.
 CREATE FUNCTION pathologic_notify_visit ()
     RETURNS trigger
     LANGUAGE plpgsql
@@ -438,4 +432,3 @@ CREATE TRIGGER pathologic_visit_notification
     examined_at ON pathologic_medical_visit
     FOR EACH ROW
     EXECUTE FUNCTION pathologic_notify_visit ();
-

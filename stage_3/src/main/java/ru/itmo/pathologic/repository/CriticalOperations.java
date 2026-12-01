@@ -1,22 +1,16 @@
 package ru.itmo.pathologic.repository;
 
-import lombok.RequiredArgsConstructor;
 import jakarta.persistence.EntityManager;
 import java.sql.Array;
 import java.sql.PreparedStatement;
-import org.springframework.jdbc.core.JdbcTemplate;
+import java.util.List;
+import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.ConnectionCallback;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-import java.util.List;
 
-/**
- * Вызывает операции PL/pgSQL в общей транзакции JPA и JDBC, не дублируя их алгоритмы в Java.
- *
- * <p>MANDATORY требует открытую транзакцию сервиса. Перед вызовом flush отправляет изменения JPA, а
- * clear после вызова исключает чтение устаревших сущностей, измененных SQL-процедурой.
- */
 @Repository
 @Transactional(propagation = Propagation.MANDATORY)
 @RequiredArgsConstructor
@@ -31,7 +25,6 @@ public class CriticalOperations {
             String restrictions,
             String reason,
             int author) {
-        // Передаем в БД еще не отправленные изменения JPA до выполнения SQL-процедуры.
         entities.flush();
         Integer id =
                 jdbc.queryForObject(
@@ -43,7 +36,6 @@ public class CriticalOperations {
                         restrictions,
                         reason,
                         author);
-        // Процедура могла изменить те же строки: убираем устаревшие сущности из контекста JPA.
         entities.clear();
         return id;
     }
@@ -73,7 +65,6 @@ public class CriticalOperations {
         return id;
     }
 
-    /** Метки передаются как PostgreSQL text[], включая корректный пустой массив. */
     public void finishExpedition(int expedition, String report, List<String> labels) {
         entities.flush();
         ConnectionCallback<Void> finish = connection -> {

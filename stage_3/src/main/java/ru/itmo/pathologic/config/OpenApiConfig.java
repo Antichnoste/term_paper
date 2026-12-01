@@ -13,22 +13,14 @@ public class OpenApiConfig {
     @Bean
     OpenAPI openAPI() {
         Info info = new Info()
-                .title("Pathologic — REST API курсовой работы")
-                .version("1.0")
-                .description("""
-                        1. Выполните POST /api/auth/login с логином и паролем.
-                        2. Скопируйте accessToken из ответа.
-                        3. Нажмите Authorize и вставьте токен без префикса Bearer.
-                        4. Вызовите GET /api/me, чтобы увидеть профиль и роль.
-                        
-                        Через пять минут API вернёт 401. Чтобы войти заново или сменить роль,
-                        нажмите Logout в окне Authorize, затем снова вызовите ручку входа.
-                        """);
+                .title("Pathologic")
+                .version("1.0");
 
         SecurityScheme bearer = new SecurityScheme()
                 .type(SecurityScheme.Type.HTTP)
                 .scheme("bearer")
                 .bearerFormat("JWT");
+                
         return new OpenAPI()
                 .info(info)
                 .components(new Components().addSecuritySchemes("bearerAuth", bearer))

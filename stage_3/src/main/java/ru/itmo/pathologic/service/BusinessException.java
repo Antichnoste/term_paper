@@ -3,7 +3,6 @@ package ru.itmo.pathologic.service;
 import lombok.Getter;
 import org.springframework.http.HttpStatus;
 
-/** Ожидаемая ошибка бизнес-процесса с HTTP-статусом для ответа клиенту. */
 @Getter
 public class BusinessException extends RuntimeException {
     private final HttpStatus status;
@@ -23,5 +22,10 @@ public class BusinessException extends RuntimeException {
 
     public static BusinessException missing() {
         return new BusinessException(HttpStatus.NOT_FOUND, "Запись не найдена");
+    }
+
+    public static void requireState(String actual, String expected) {
+        if (!expected.equals(actual))
+            throw conflict("Операция недоступна в текущем состоянии");
     }
 }

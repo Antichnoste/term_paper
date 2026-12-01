@@ -7,7 +7,6 @@ import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.List;
 
-/** Входные DTO команд. Аннотации проверяют данные до выполнения бизнес-операции. */
 public final class Commands {
     private Commands() {}
 
