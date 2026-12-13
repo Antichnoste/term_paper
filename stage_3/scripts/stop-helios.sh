@@ -14,7 +14,7 @@ case "$pid" in
 esac
 command=$(ps -ww -p "$pid" -o command= 2>/dev/null || true)
 case "$command" in
-    *pathologic-stage3.jar*)
+    *pathologic.jar*)
         kill "$pid"
         ;;
     '')

@@ -9,12 +9,20 @@ CREATE TABLE pathologic_app_user (
     password_hash text NOT NULL,
     name text NOT NULL,
     role text NOT NULL,
+    role_version int NOT NULL DEFAULT 0,
     district_id int NOT NULL REFERENCES pathologic_district,
     exit_allowed boolean NOT NULL DEFAULT false,
     permission_reason text,
     updated_at timestamptz NOT NULL DEFAULT clock_timestamp(),
-    CHECK (role IN ('resident', 'coordinator', 'doctor', 'storekeeper', 'courier')),
+    CHECK (role IN ('resident', 'coordinator', 'doctor', 'storekeeper', 'courier', 'admin')),
     CHECK ((exit_allowed AND nullif (btrim(permission_reason), '') IS NOT NULL) OR (NOT exit_allowed AND permission_reason IS NULL))
+);
+
+CREATE TABLE pathologic_remembered_login (
+    token_hash bytea PRIMARY KEY,
+    user_id int NOT NULL REFERENCES pathologic_app_user ON DELETE CASCADE,
+    role_version int NOT NULL,
+    expires_at timestamptz NOT NULL
 );
 
 CREATE TABLE pathologic_assessment (
@@ -185,14 +193,20 @@ CREATE TABLE pathologic_notification (
 CREATE TABLE pathologic_expedition (
     expedition_id serial PRIMARY KEY,
     district_id int NOT NULL REFERENCES pathologic_district,
-    coordinator_id int NOT NULL REFERENCES pathologic_app_user,
-    responsible_id int NOT NULL REFERENCES pathologic_app_user,
+    requester_id int REFERENCES pathologic_app_user,
+    coordinator_id int REFERENCES pathologic_app_user,
+    responsible_id int REFERENCES pathologic_app_user,
     goal text NOT NULL,
     status text NOT NULL DEFAULT 'planned',
     report text,
     updated_at timestamptz NOT NULL DEFAULT clock_timestamp(),
     CHECK (btrim(goal) <> ''),
-    CHECK (status IN ('planned', 'in_progress', 'completed', 'cancelled')),
+    CHECK (status IN ('requested', 'rejected', 'planned', 'in_progress', 'completed', 'cancelled')),
+    CHECK (CASE status
+        WHEN 'requested' THEN requester_id IS NOT NULL AND coordinator_id IS NULL AND responsible_id IS NULL
+        WHEN 'rejected' THEN requester_id IS NOT NULL AND coordinator_id IS NOT NULL AND responsible_id IS NULL
+        ELSE coordinator_id IS NOT NULL AND responsible_id IS NOT NULL
+    END),
     CHECK (status <> 'completed' OR nullif (btrim(report), '') IS NOT NULL)
 );
 

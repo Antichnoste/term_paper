@@ -7,7 +7,7 @@ sql = ROOT / "sql"
 target = sql / "helios"
 target.mkdir(exist_ok=True)
 sources = [
-    p for p in sql.glob("*.sql") if p.name not in ["create_database.sql", "drop_database.sql"]
+    p for p in sql.glob("*.sql") if p.name not in ["create_database.sql", "drop_database.sql", "06_test.sql"]
 ]
 objects = set()
 for p in sources:

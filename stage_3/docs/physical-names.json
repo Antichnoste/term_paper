@@ -39,6 +39,7 @@
   "quarantine_order": "pathologic_quarantine_order",
   "receive_resource": "pathologic_receive_resource",
   "relocation": "pathologic_relocation",
+  "remembered_login": "pathologic_remembered_login",
   "request_item": "pathologic_request_item",
   "reset_exit_permission": "pathologic_reset_exit_permission",
   "reset_permission": "pathologic_reset_permission",

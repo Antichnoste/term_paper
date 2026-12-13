@@ -23,40 +23,42 @@ BEGIN
     RETURNING
         district_id INTO d1;
     INSERT INTO pathologic_district (name)
-        VALUES ('Заводской')
+        VALUES ('Заводы')
     RETURNING
         district_id INTO d2;
     INSERT INTO pathologic_district (name)
-        VALUES ('Каменный')
+        VALUES ('Площадь Мост')
     RETURNING
         district_id INTO d3;
     INSERT INTO pathologic_app_user (login, password_hash, name, role, district_id)
-        VALUES ('coordinator', '$2a$12$R9h/cIPz0gi.URNNX3kh2OPST9/PgBkqquzi.Ss7KIUgO2t0jWMUW', 'Координатор', 'coordinator', d1)
+        VALUES ('coordinator', '$2y$12$14whcMQP31kBY3Ew1vJ4v.1UaRrRjZsPguVi6iWhNIBKzU0g1vGs.', 'Координатор', 'coordinator', d1)
     RETURNING
         user_id INTO coordinator;
     INSERT INTO pathologic_app_user (login, password_hash, name, role, district_id)
-        VALUES ('doctor', '$2a$12$R9h/cIPz0gi.URNNX3kh2OPST9/PgBkqquzi.Ss7KIUgO2t0jWMUW', 'Врач', 'doctor', d1)
+        VALUES ('doctor', '$2y$12$14whcMQP31kBY3Ew1vJ4v.1UaRrRjZsPguVi6iWhNIBKzU0g1vGs.', 'Врач', 'doctor', d1)
     RETURNING
         user_id INTO doctor;
     INSERT INTO pathologic_app_user (login, password_hash, name, role, district_id)
-        VALUES ('keeper', '$2a$12$R9h/cIPz0gi.URNNX3kh2OPST9/PgBkqquzi.Ss7KIUgO2t0jWMUW', 'Кладовщик', 'storekeeper', d2)
+        VALUES ('keeper', '$2y$12$14whcMQP31kBY3Ew1vJ4v.1UaRrRjZsPguVi6iWhNIBKzU0g1vGs.', 'Кладовщик', 'storekeeper', d2)
     RETURNING
         user_id INTO keeper;
     INSERT INTO pathologic_app_user (login, password_hash, name, role, district_id)
-        VALUES ('courier', '$2a$12$R9h/cIPz0gi.URNNX3kh2OPST9/PgBkqquzi.Ss7KIUgO2t0jWMUW', 'Курьер', 'courier', d2)
+        VALUES ('courier', '$2y$12$14whcMQP31kBY3Ew1vJ4v.1UaRrRjZsPguVi6iWhNIBKzU0g1vGs.', 'Курьер', 'courier', d2)
     RETURNING
         user_id INTO courier;
     INSERT INTO pathologic_app_user (login, password_hash, name, role, district_id)
-        VALUES ('resident', '$2a$12$R9h/cIPz0gi.URNNX3kh2OPST9/PgBkqquzi.Ss7KIUgO2t0jWMUW', 'Житель', 'resident', d1)
+        VALUES ('resident', '$2y$12$14whcMQP31kBY3Ew1vJ4v.1UaRrRjZsPguVi6iWhNIBKzU0g1vGs.', 'Житель', 'resident', d1)
     RETURNING
         user_id INTO resident;
+    INSERT INTO pathologic_app_user (login, password_hash, name, role, district_id)
+        VALUES ('admin', '$2y$12$14whcMQP31kBY3Ew1vJ4v.1UaRrRjZsPguVi6iWhNIBKzU0g1vGs.', 'Администратор', 'admin', d1);
 
     INSERT INTO pathologic_resource_type (name, unit, is_meat)
         VALUES ('Мясо', 'кг', true)
     RETURNING
         resource_type_id INTO meat;
     INSERT INTO pathologic_resource_type (name, unit, is_meat)
-        VALUES ('Лекарства', 'упаковка', false)
+        VALUES ('Лекарства', 'уп.', false)
     RETURNING
         resource_type_id INTO medicine;
     INSERT INTO pathologic_resource_type (name, unit)
@@ -71,8 +73,8 @@ BEGIN
         warehouse_id INTO central;
     INSERT INTO pathologic_warehouse (name, district_id)
         VALUES ('Склад Кожевенного', d1),
-        ('Склад Заводского', d2),
-        ('Склад Каменного', d3);
+        ('Склад Заводов', d2),
+        ('Склад на площади Мост', d3);
     INSERT INTO pathologic_warehouse (name, district_id)
         VALUES ('Резервный склад Кожевенного', d1)
     RETURNING
@@ -102,7 +104,7 @@ BEGIN
         pathologic_receive_resource (trip, medicine, keeper),
         pathologic_receive_resource (trip, protection, keeper);
     INSERT INTO pathologic_courier_trip (kind, pickup_point, courier_id, coordinator_id, status)
-        VALUES ('abattoir', 'Бойня', courier, coordinator, 'in_transit')
+        VALUES ('abattoir', 'Бойни', courier, coordinator, 'in_transit')
     RETURNING
         trip_id INTO trip;
     INSERT INTO pathologic_trip_item (trip_id, resource_type_id, planned_quantity, actual_quantity)
@@ -130,6 +132,8 @@ BEGIN
         (trip, protection, 5);
     CALL pathologic_dispatch_delivery (trip, keeper);
     CALL pathologic_finish_trip (trip, 'Груз передан району', courier);
+    INSERT INTO pathologic_audit_log (user_id, table_name, operation, record_key)
+        VALUES (courier, 'resource_request', 'FINISH', req::text);
 
     INSERT INTO pathologic_expedition (district_id, coordinator_id, responsible_id, goal, status)
         VALUES (d1, coordinator, doctor, 'Собрать образцы', 'in_progress')
@@ -152,9 +156,11 @@ BEGIN
         pathologic_app_user
     SET
         exit_allowed = true,
-        permission_reason = 'Выход разрешен после осмотра'
+        permission_reason = 'Осмотр пройден'
     WHERE
         user_id = resident;
+    INSERT INTO pathologic_audit_log (user_id, table_name, operation, record_key)
+        VALUES (coordinator, 'app_user', 'EXIT_PERMISSION', resident::text);
     INSERT INTO pathologic_relocation (resident_id, from_district_id, to_district_id, coordinator_id, reason)
         VALUES (resident, d1, d2, coordinator, 'Переселить в безопасный район');
 END

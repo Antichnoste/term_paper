@@ -1,13 +1,14 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
+export PATHOLOGIC_DB_USER="${PATHOLOGIC_DB_USER:-$(id -un)}"
 mkdir -p logs
 if [ -f application.pid ] && kill -0 "$(cat application.pid)" 2>/dev/null; then
     printf 'Приложение уже работает, PID %s\n' "$(cat application.pid)"
     exit 1
 fi
 if [ -z "${PATHOLOGIC_DB_PASSWORD+x}" ]; then
-    printf 'Пароль PostgreSQL для s466113: '
+    printf 'Пароль PostgreSQL для %s: ' "$PATHOLOGIC_DB_USER"
     if [ -t 0 ]; then
         stty -echo
     fi
@@ -18,14 +19,13 @@ if [ -z "${PATHOLOGIC_DB_PASSWORD+x}" ]; then
     fi
     export PATHOLOGIC_DB_PASSWORD
 fi
-export PATHOLOGIC_DB_USER="${PATHOLOGIC_DB_USER:-s466113}"
-export PATHOLOGIC_DB_URL="${PATHOLOGIC_DB_URL:-jdbc:postgresql://pg:5432/studs?currentSchema=s466113}"
+export PATHOLOGIC_DB_URL="${PATHOLOGIC_DB_URL:-jdbc:postgresql://pg:5432/studs?currentSchema=$PATHOLOGIC_DB_USER}"
 export PATHOLOGIC_PORT="${PATHOLOGIC_PORT:-46113}"
 export PATHOLOGIC_ADDRESS=127.0.0.1
 JAVA_BIN="${JAVA_BIN:-/usr/local/openjdk17/bin/java}"
-JAR="${PATHOLOGIC_JAR:-build/libs/pathologic-stage3.jar}"
+JAR="${PATHOLOGIC_JAR:-build/libs/pathologic.jar}"
 if [ -z "${PATHOLOGIC_JAR+x}" ] && [ ! -f "$JAR" ]; then
-    JAR=pathologic-stage3.jar
+    JAR=pathologic.jar
 fi
 test -f "$JAR"
 nohup "$JAVA_BIN" -Xms64m -Xmx384m -Xss512k -XX:MaxMetaspaceSize=192m \

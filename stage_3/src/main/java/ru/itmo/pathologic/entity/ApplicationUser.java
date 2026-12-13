@@ -22,6 +22,8 @@ public class ApplicationUser {
     private String passwordHash;
     private String name;
     private String role;
+    @JsonIgnore
+    private int roleVersion;
     private Integer districtId;
     private Boolean exitAllowed;
     private String permissionReason;

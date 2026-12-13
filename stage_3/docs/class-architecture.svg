@@ -104,7 +104,7 @@
 <text x="1210.0" y="719" class="name" text-anchor="middle">«database» PostgreSQL: studs</text>
 <path d="M970,730 H1450" stroke="#222"/>
 <text x="984" y="756" class="method" text-anchor="start">s466113.pathologic_*</text>
-<text x="984" y="782" class="method" text-anchor="start">20 таблиц • 2 представления • 6 операций</text>
+<text x="984" y="782" class="method" text-anchor="start">21 таблица • 2 представления • 6 операций</text>
 <path d="M860,106 H960" class="edge"/>
 <text x="870" y="92" class="small" text-anchor="start">JPA</text>
 <path d="M860,200 H910 V328 H960" class="edge"/>
@@ -122,7 +122,7 @@
 <rect x="20" y="855" width="440" height="87" class="box"/>
 <text x="240.0" y="883" class="name" text-anchor="middle">config/security</text>
 <path d="M20,894 H460" stroke="#222"/>
-<text x="34" y="920" class="method" text-anchor="start">Вход, JWT на пять минут и проверки ролей</text>
+<text x="34" y="920" class="method" text-anchor="start">Вход, сеансы и проверка прав</text>
 <rect x="490" y="855" width="480" height="87" class="box"/>
 <text x="730.0" y="883" class="name" text-anchor="middle">AuditLogRepository</text>
 <path d="M490,894 H970" stroke="#222"/>

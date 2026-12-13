@@ -17,10 +17,11 @@ public class MedicalService {
     private final MedicalVisitRepository visits;
     private final ApplicationUserRepository users;
     private final NotificationRepository notifications;
+    private final AuditLogRepository auditLog;
     private final AccessPolicy access;
 
     public MedicalVisit schedule(Commands.Visit command) {
-        access.require("doctor");
+        access.requireAssignee("doctor");
         users.findById(command.patientId()).orElseThrow(BusinessException::missing);
         MedicalVisit visit = new MedicalVisit();
         visit.setPatientId(command.patientId());
@@ -89,8 +90,10 @@ public class MedicalService {
     public Notification readNotification(int id) {
         Notification value = notifications.lockById(id).orElseThrow(BusinessException::missing);
         access.owner(value.getUserId());
-        if (value.getReadAt() == null)
+        if (value.getReadAt() == null) {
             value.setReadAt(OffsetDateTime.now(java.time.ZoneOffset.UTC));
+            auditLog.add(access.userId(), "notification", "READ", id);
+        }
         return notifications.saveAndFlush(value);
     }
 }

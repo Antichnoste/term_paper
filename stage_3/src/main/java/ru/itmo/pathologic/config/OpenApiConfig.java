@@ -16,14 +16,15 @@ public class OpenApiConfig {
                 .title("Pathologic")
                 .version("1.0");
 
-        SecurityScheme bearer = new SecurityScheme()
-                .type(SecurityScheme.Type.HTTP)
-                .scheme("bearer")
-                .bearerFormat("JWT");
-                
+        SecurityScheme session = new SecurityScheme()
+                .type(SecurityScheme.Type.APIKEY).in(SecurityScheme.In.COOKIE).name("PATHOLOGIC_SESSION");
+        SecurityScheme remembered = new SecurityScheme()
+                .type(SecurityScheme.Type.APIKEY).in(SecurityScheme.In.COOKIE).name("PATHOLOGIC_REMEMBER");
+
         return new OpenAPI()
                 .info(info)
-                .components(new Components().addSecuritySchemes("bearerAuth", bearer))
-                .addSecurityItem(new SecurityRequirement().addList("bearerAuth"));
+                .components(new Components().addSecuritySchemes("session", session).addSecuritySchemes("remember", remembered))
+                .addSecurityItem(new SecurityRequirement().addList("session"))
+                .addSecurityItem(new SecurityRequirement().addList("remember"));
     }
 }

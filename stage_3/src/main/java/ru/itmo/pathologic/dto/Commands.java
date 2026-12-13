@@ -12,13 +12,16 @@ public final class Commands {
 
     public record Login(
             @NotBlank @Size(max = 64) @Schema(example = "coordinator") String login,
-            @NotBlank @Size(max = 72) @Schema(format = "password") String password) {}
+            @NotBlank @Size(max = 72) @Schema(format = "password") String password,
+            boolean rememberMe) {}
 
     public record Register(
             @NotBlank @Size(max = 64) @Pattern(regexp = "[A-Za-z0-9_.-]+") String login,
             @NotBlank @Size(max = 200) String name,
             @NotBlank @Size(min = 10, max = 72) String password,
             @NotNull @Positive Integer districtId) {}
+
+    public record Role(@NotNull @Pattern(regexp = "resident|coordinator|doctor|storekeeper|courier") String role) {}
 
     public record Assessment(
             @NotNull @Positive Integer districtId,
@@ -44,7 +47,7 @@ public final class Commands {
     public record Request(
             @NotNull @Positive Integer districtId,
             @NotBlank String reason,
-            @NotEmpty List<@Valid Amount> items) {}
+            @NotEmpty List<@NotNull @Valid Amount> items) {}
 
     public record Reason(@NotBlank String reason) {}
 
@@ -54,11 +57,11 @@ public final class Commands {
             @NotNull @Positive Integer courierId,
             @Positive Integer requestId,
             @Positive Integer toWarehouseId,
-            @NotNull List<@Valid Amount> items) {}
+            @NotEmpty List<@NotNull @Valid Amount> items) {}
 
-    public record Cargo(@NotEmpty List<@Valid Amount> items) {}
+    public record Cargo(@NotEmpty List<@NotNull @Valid Amount> items) {}
 
-    public record FinishTrip(@NotBlank String confirmation, @NotNull List<@Valid Actual> items) {}
+    public record FinishTrip(@NotBlank String confirmation, @NotNull List<@NotNull @Valid Actual> items) {}
 
     public record Batch(
             @NotNull @Positive Integer tripId,
@@ -80,6 +83,10 @@ public final class Commands {
             @NotNull @Pattern(regexp = "healthy|suspected|ill") String healthState,
             @NotBlank String prescription) {}
 
+    public record ExpeditionRequest(@NotNull @Positive Integer districtId, @NotBlank String goal) {}
+
+    public record Assignment(@NotNull @Positive Integer responsibleId) {}
+
     public record Expedition(
             @NotNull @Positive Integer districtId,
             @NotNull @Positive Integer responsibleId,
@@ -94,7 +101,7 @@ public final class Commands {
             @NotNull @Pattern(regexp = "positive|negative|uncertain") String result,
             @NotBlank String conclusion) {}
 
-    public record Permission(@NotNull Boolean allowed, String reason) {}
+    public record Permission(@NotNull Boolean allowed, String reason, @Positive Integer districtId) {}
 
     public record Relocation(
             @NotNull @Positive Integer residentId,

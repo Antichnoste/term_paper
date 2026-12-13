@@ -1,0 +1,14 @@
+{
+  "name": "pathologic",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "vite build", "dev": "vite" },
+  "dependencies": {
+    "@fontsource/alegreya": "5.3.1",
+    "@fontsource/pt-sans": "5.3.1",
+    "lucide-react": "1.91.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": { "vite": "7.3.8" }
+}
