@@ -16,6 +16,7 @@ public class Expedition {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer expeditionId;
     private Integer districtId;
+    private Integer requesterId;
     private Integer coordinatorId;
     private Integer responsibleId;
     private String goal;

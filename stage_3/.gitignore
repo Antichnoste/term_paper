@@ -6,3 +6,5 @@ bin/
 *.log
 *.pid
 !gradle/wrapper/gradle-wrapper.jar
+client/node_modules/
+client/dist/

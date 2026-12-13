@@ -30,8 +30,7 @@ public class TripService {
 
     public CourierTrip create(Commands.Trip command) {
         access.require("coordinator");
-        ResourceService.distinct(command.items());
-        ApplicationUser courier = users.findById(command.courierId()).orElseThrow(BusinessException::missing);
+        ApplicationUser courier = users.lockById(command.courierId()).orElseThrow(BusinessException::missing);
         if (!"courier".equals(courier.getRole()))
             throw BusinessException.invalid("Исполнитель рейса должен быть курьером");
         if ("district".equals(command.kind())) {
@@ -55,6 +54,7 @@ public class TripService {
                 throw BusinessException.invalid("Нужен нецентральный склад района заявки");
             request.setStatus("assigned");
             requests.save(request);
+            auditLog.add(access.userId(), "resource_request", "ASSIGN", request.getRequestId());
         } else if (command.requestId() != null || command.toWarehouseId() != null)
             throw BusinessException.invalid(
                     "У рейса к станции или бойне нет заявки и склада района");
@@ -135,8 +135,7 @@ public class TripService {
         CourierTrip trip = assigned(id);
         BusinessException.requireState(trip.getStatus(), "accepted");
         if ("district".equals(trip.getKind()))
-            throw BusinessException.conflict(
-                    "Груз доставки передает кладовщик через dispatch_delivery");
+            throw BusinessException.conflict("Дождитесь выдачи груза кладовщиком");
         if (items.findByIdTripId(id).isEmpty())
             throw BusinessException.conflict("Плановый груз не указан");
         trip.setStatus("in_transit");
@@ -147,11 +146,13 @@ public class TripService {
 
     public CourierTrip dispatch(int id) {
         access.require("storekeeper");
+        requests.lockForTrip(id);
         CourierTrip trip = trips.lockById(id).orElseThrow(BusinessException::missing);
         BusinessException.requireState(trip.getStatus(), "accepted");
         if (!"district".equals(trip.getKind()))
             throw BusinessException.invalid("Выдача доступна только для доставки в район");
         operations.dispatchDelivery(id, access.userId());
+        auditLog.add(access.userId(), "resource_request", "DISPATCH", trip.getRequestId());
         return trips.findById(id).orElseThrow(BusinessException::missing);
     }
 
@@ -165,6 +166,8 @@ public class TripService {
             saveActualQuantities(id, command.items());
         }
         operations.finishTrip(id, command.confirmation(), access.userId());
+        if (trip.getRequestId() != null)
+            auditLog.add(access.userId(), "resource_request", "FINISH", trip.getRequestId());
         return trips.findById(id).orElseThrow(BusinessException::missing);
     }
 
@@ -192,6 +195,7 @@ public class TripService {
 
     public CourierTrip cancel(int id, Commands.Reason command) {
         access.require("coordinator", "courier");
+        requests.lockForTrip(id);
         CourierTrip trip = trips.lockById(id).orElseThrow(BusinessException::missing);
         if ("courier".equals(access.actor().role())) access.owner(trip.getCourierId());
         if (!List.of("planned", "accepted").contains(trip.getStatus()))
@@ -221,6 +225,7 @@ public class TripService {
                     requests.lockById(trip.getRequestId()).orElseThrow(BusinessException::missing);
             request.setStatus("new");
             requests.save(request);
+            auditLog.add(access.userId(), "resource_request", "REOPEN", request.getRequestId());
         }
     }
 
@@ -245,9 +250,11 @@ public class TripService {
     @Transactional(readOnly = true)
     public List<CourierTrip> trips() {
         access.require("coordinator", "storekeeper", "courier");
-        if ("courier".equals(access.actor().role())) {
-            return trips.findByCourierIdOrderByCreatedAtDesc(access.userId());
-        }
-        return trips.findAll(Sort.by("tripId"));
+        var rows = "courier".equals(access.actor().role())
+                ? trips.findByCourierIdOrderByCreatedAtDesc(access.userId())
+                : trips.findAll(Sort.by("tripId"));
+        var actions = auditLog.byRecord("courier_trip");
+        rows.forEach(t -> t.setLastAction(actions.get(t.getTripId().toString())));
+        return rows;
     }
 }

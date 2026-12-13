@@ -67,6 +67,7 @@ public class ResourceService {
                 trip.setStatus("cancelled");
                 trip.setResult("Заявка отклонена: " + command.reason());
                 trips.save(trip);
+                auditLog.add(access.userId(), "courier_trip", "CANCEL", trip.getTripId());
             } else if (!List.of("cancelled", "lost").contains(trip.getStatus()))
                 throw BusinessException.conflict("Рейс уже отправлен");
         }
@@ -115,7 +116,10 @@ public class ResourceService {
     @Transactional(readOnly = true)
     public List<ResourceRequest> requests() {
         access.require("coordinator", "doctor", "storekeeper");
-        return requests.findAll(Sort.by("requestId"));
+        var rows = requests.findAll(Sort.by("requestId"));
+        var actions = auditLog.byRecord("resource_request");
+        rows.forEach(r -> r.setLastAction(actions.get(r.getRequestId().toString())));
+        return rows;
     }
 
     @Transactional(readOnly = true)
@@ -125,8 +129,17 @@ public class ResourceService {
     }
 
     @Transactional(readOnly = true)
-    public List<MeatBatch> batches(int trip) {
+    public List<MeatBatch> batches(Integer trip) {
         access.require("coordinator", "doctor", "storekeeper");
-        return batches.findByTripId(trip);
+        var rows = trip == null ? batches.findAll(Sort.by("batchId").descending()) : batches.findByTripId(trip);
+        var actions = auditLog.byRecord("meat_batch");
+        rows.forEach(b -> b.setLastAction(actions.get(b.getBatchId().toString())));
+        return rows;
+    }
+
+    @Transactional(readOnly = true)
+    public List<StockMovement> receipts() {
+        access.require("storekeeper");
+        return movements.findByOperation("receipt");
     }
 }

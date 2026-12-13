@@ -1,0 +1,124 @@
+.workspace { max-width: 1410px; padding: 38px 0 64px }
+.heading { justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-bottom: 30px }
+.heading::after { content: ''; height: 1px; width: 100%; background: linear-gradient(90deg, #7a6747, #453d31 80%, transparent) }
+.columns, .grid { display: grid; align-items: start; gap: 26px }
+.columns { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.columns.supply { grid-template-columns: minmax(320px, .8fr) minmax(0, 1.2fr) }
+.grid { grid-template-columns: repeat(auto-fill, minmax(min(345px, 100%), 1fr)); gap: 18px }
+.contents { display: contents }
+.columns h2 { font-size: 1.8rem; margin-bottom: 20px; color: var(--brass) }
+.record, .table-box, .residence, .letter, .empty { border: 1px solid var(--rule); background: var(--panel) }
+.record { padding: 20px 22px; border-top-color: #726044 }
+.record > header, .line, .cargo li, .receipt { display: flex; justify-content: space-between; gap: 12px; align-items: center }
+.record > header { align-items: flex-start }
+.record > header > div { min-width: 0 }
+.record > :not(:first-child) { margin-top: 15px }
+.record > small { display: block }
+.record > h3, .record h3 { font-size: 1.65rem; line-height: 1.14 }
+.record .meta { margin-bottom: 5px }
+section:not(.contents) > .record + .record { margin-top: 14px }
+.actions:empty { display: none }
+.record .actions button { padding: 9px 13px }
+.status { display: inline-block; font: 700 .875rem/1.26 'PT Sans', sans-serif; color: var(--brass); flex-shrink: 0; max-width: 48%; padding: 5px 0; text-align: right }
+.status.danger, .status.lost, .status.rejected, .inline-error { color: var(--danger) }
+.status.closed, .status.cancelled { color: var(--dim) }
+.status.completed, .status.delivered, .status.normal, .status.approved, .permit { color: var(--good) }
+.letter { display: flex; gap: 14px; align-items: start; padding: 18px 22px; color: var(--dim); margin-bottom: 8px }
+.letter svg { margin-top: 2px }
+.letter small { display: block; margin-top: 4px }
+.letter .link { margin: 8px 0 0 -3px }
+.unread { color: var(--paper); border-left: 2px solid #c95f40 }
+.unread svg { color: var(--brass) }
+.residence { display: flex; gap: 24px 6%; align-items: center; padding: 22px 26px; margin-bottom: 32px; border-left: 2px solid var(--brass) }
+.residence h2 { margin-top: 6px }
+.residence button { margin-left: auto; flex-shrink: 0 }
+.residence > div:nth-child(2) { min-width: 0 }
+.permit { display: flex; gap: 6px; align-items: center }
+.empty { padding: 24px; color: var(--dim) }
+.reload { margin-top: 22px }
+.record details { border-top: 1px solid var(--rule); padding-top: 12px }
+summary { color: var(--brass); cursor: pointer }
+.entry { margin-top: 12px; padding-left: 14px; border-left: 1px solid var(--line) }
+.entry small, .assessment small { display: block; margin: 6px 0 }
+.entry p, .assessment p { margin-top: 5px }
+.emphasis { font-size: 1.1rem; color: #fed3b9 }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; border-top: 1px solid var(--rule); padding-top: 14px }
+.facts dt { color: var(--dim) }
+.table-box { overflow: auto }
+table { border-collapse: collapse; width: 100%; text-align: left; font-variant-numeric: tabular-nums }
+td, th { padding: 13px 15px; border-bottom: 1px solid var(--rule); font-weight: 400 }
+thead th { background: #2a2821; color: var(--brass); font-weight: 700 }
+tbody tr:last-child > * { border-bottom: 0 }
+.stock { min-width: 530px }
+.table-box:has(.stock) { max-height: max(440px, 60vh) }
+.stock th, .stock td { padding: 14px 10px }
+.stock thead th { position: sticky; top: 0; font-size: .9rem; vertical-align: bottom; line-height: 1.25 }
+.stock :is(td, th):not(:first-child) { text-align: right }
+.stock th:first-child { padding-left: 16px; max-width: 178px }
+.stock small { display: block; font-size: .86rem; margin-top: 4px }
+.cargo { list-style: none; padding: 10px 0; margin: 0; border-block: 1px solid var(--rule) }
+.cargo li { padding: 4px 0 }
+.cargo li span:last-child { color: var(--brass); text-align: right }
+.receipt { flex-wrap: wrap; padding-top: 10px; border-top: 1px solid var(--rule) }
+.receipt small { overflow-wrap: anywhere }
+.line { padding: 10px 0; border-top: 1px solid var(--rule) }
+.line span { overflow-wrap: anywhere }
+.line button { flex-shrink: 0 }
+details .cargo { margin-top: 10px }
+
+body:has(dialog[open]) { overflow: hidden }
+dialog {
+  width: min(94vw, 504px); padding: 0; color: var(--paper); background: #22211d;
+  border: 1px solid #827052; border-radius: 2px; box-shadow: 0 25px 100px #000b;
+  max-height: 92dvh; overscroll-behavior: contain;
+}
+dialog::backdrop { background: #090a09cb; backdrop-filter: blur(4px) }
+dialog form { display: grid; min-width: 0; gap: 18px; padding: 32px; text-align: left }
+dialog form > * { min-width: 0 }
+dialog form h2 { font-size: 2rem; margin-right: 28px }
+dialog .dismiss { position: absolute; top: 13px; right: 12px; color: var(--paper); z-index: 1 }
+.field { display: grid; min-width: 0; gap: 6px; font-size: .96rem; color: var(--dim) }
+.field input, .field select, .field textarea {
+  background: #151612; color: var(--paper); font-size: 1rem; width: 100%; min-width: 0; border: 1px solid #61563e;
+  padding: 10px 12px; min-height: 45px;
+}
+.field select { appearance: none; padding-right: 38px; text-overflow: ellipsis }
+.select { position: relative; min-width: 0 }
+.select svg { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--brass) }
+.field textarea { resize: vertical; min-height: 72px }
+.field ::placeholder { color: #a9a092 }
+.field + .field { margin-top: 0 }
+fieldset { margin: 0; padding: 10px 16px 14px; border: 1px solid var(--line); display: grid; gap: 10px }
+legend { color: var(--brass); padding: 0 6px }
+fieldset .field { grid-template-columns: minmax(0, 1fr) 42%; align-items: center }
+dialog .actions { padding-top: 4px }
+dialog .actions .primary { flex: 1 }
+dialog.auth { width: min(92vw, 470px) }
+.auth::before {
+  content: ''; display: block; height: clamp(95px, 18vh, 156px);
+  background: linear-gradient(180deg, #13090029, transparent 56%, #22211d 100%), url(/art/library_hero.jpg) center 30% / cover;
+}
+.auth .dismiss { color: white; background: #1a100c80 }
+.auth form { padding: 14px 36px 30px }
+.auth h2 { text-align: center; margin: 0 }
+.remember { display: flex; align-items: flex-start; gap: 10px; cursor: pointer }
+.remember input { margin: 3px 0 0; width: 18px; height: 18px; accent-color: var(--brass); cursor: pointer }
+.remember small { display: block; color: var(--dim) }
+.switch { display: flex; justify-content: center; flex-wrap: wrap; align-items: center; gap: .6rem; color: var(--dim) }
+@media (max-width: 990px) {
+  .columns, .columns.supply { grid-template-columns: 1fr }
+  .residence { flex-wrap: wrap }
+  .residence button { margin-left: 0 }
+}
+@media (max-width: 580px) {
+  .workspace { padding-top: 24px }
+  .record, .residence { padding: 17px }
+  .residence { display: grid; gap: 14px }
+  .residence button { justify-self: start }
+  .line { flex-wrap: wrap }
+  .facts { grid-template-columns: 1fr; gap: 0 }
+  .facts dd + dt { margin-top: 8px }
+  .auth form, dialog form { padding: 23px 20px }
+  .record .actions button { flex-grow: 1 }
+  fieldset .field { grid-template-columns: 1fr }
+}

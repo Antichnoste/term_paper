@@ -13,6 +13,9 @@ import org.hibernate.generator.EventType;
 @Getter
 @Setter
 public class MeatBatch {
+    @Transient
+    private AuditLog lastAction;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer batchId;

@@ -53,6 +53,18 @@ public class ResourceController {
         return resources.batches(id);
     }
 
+    @GetMapping("/batches")
+    @Operation(summary = "Список мясных партий для проверки")
+    public List<MeatBatch> batches() {
+        return resources.batches(null);
+    }
+
+    @GetMapping("/receipts")
+    @Operation(summary = "Принятые позиции груза")
+    public List<StockMovement> receipts() {
+        return resources.receipts();
+    }
+
     @PostMapping("/batches")
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Зарегистрировать мясную партию")

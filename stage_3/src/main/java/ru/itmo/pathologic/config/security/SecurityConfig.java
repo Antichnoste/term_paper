@@ -1,31 +1,21 @@
 package ru.itmo.pathologic.config.security;
 
-import com.nimbusds.jose.jwk.source.ImmutableSecret;
-import java.security.SecureRandom;
-import java.time.Duration;
-import javax.crypto.SecretKey;
-import javax.crypto.spec.SecretKeySpec;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
-import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.oauth2.jwt.Jwt;
-import org.springframework.security.oauth2.jwt.JwtDecoder;
-import org.springframework.security.oauth2.jwt.JwtEncoder;
-import org.springframework.security.oauth2.jwt.JwtTimestampValidator;
-import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
-import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.AnonymousAuthenticationFilter;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 import ru.itmo.pathologic.entity.ApplicationUser;
 import ru.itmo.pathologic.repository.ApplicationUserRepository;
 
@@ -41,7 +31,7 @@ public class SecurityConfig {
         UserDetailsService loadUser = login -> {
             ApplicationUser user = users.findByLogin(login)
                     .orElseThrow(() -> new UsernameNotFoundException("Неверный логин или пароль"));
-            return new UserPrincipal(user.getUserId(), user.getLogin(), user.getRole(), user.getPasswordHash());
+            return new UserPrincipal(user.getUserId(), user.getLogin(), user.getRole(), user.getRoleVersion(), user.getPasswordHash());
         };
         DaoAuthenticationProvider provider = new DaoAuthenticationProvider(loadUser);
         provider.setPasswordEncoder(passwords);
@@ -49,44 +39,28 @@ public class SecurityConfig {
     }
 
     @Bean
-    SecretKey jwtKey() {
-        byte[] key = new byte[32];
-        new SecureRandom().nextBytes(key);
-        return new SecretKeySpec(key, "HmacSHA256");
+    CookieCsrfTokenRepository csrfTokens() {
+        CookieCsrfTokenRepository csrf = CookieCsrfTokenRepository.withHttpOnlyFalse();
+        csrf.setCookieCustomizer(cookie -> cookie.sameSite("Lax"));
+        return csrf;
     }
 
     @Bean
-    JwtEncoder jwtEncoder(SecretKey jwtKey) {
-        return new NimbusJwtEncoder(new ImmutableSecret<>(jwtKey));
-    }
-
-    @Bean
-    JwtDecoder jwtDecoder(SecretKey jwtKey) {
-        NimbusJwtDecoder decoder = NimbusJwtDecoder.withSecretKey(jwtKey).build();
-        decoder.setJwtValidator(new JwtTimestampValidator(Duration.ZERO));
-        return decoder;
-    }
-
-    @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
-        http.csrf(AbstractHttpConfigurer::disable);
+    SecurityFilterChain securityFilterChain(HttpSecurity http, LoginService login, CookieCsrfTokenRepository csrf) throws Exception {
+        CsrfTokenRequestAttributeHandler handler = new CsrfTokenRequestAttributeHandler();
+        handler.setCsrfRequestAttributeName(null);
+        http.csrf(config -> config.csrfTokenRepository(csrf).csrfTokenRequestHandler(handler));
+        http.requestCache(AbstractHttpConfigurer::disable);
         http.logout(AbstractHttpConfigurer::disable);
+        http.addFilterBefore(new SessionFilter(login), AnonymousAuthenticationFilter.class);
+        http.exceptionHandling(errors -> errors.authenticationEntryPoint(
+                (request, response, error) -> response.setStatus(401)));
         http.authorizeHttpRequests(auth -> auth
-                .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/register").permitAll()
+                .requestMatchers(HttpMethod.GET, "/", "/index.html", "/assets/**", "/art/**", "/api/auth/session").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/register", "/api/auth/logout").permitAll()
                 .requestMatchers("/api/public/**", "/swagger-ui.html", "/swagger-ui/**",
                         "/v3/api-docs", "/v3/api-docs/**", "/v3/api-docs.yaml", "/error").permitAll()
                 .anyRequest().authenticated());
-        http.oauth2ResourceServer(oauth -> oauth
-                .jwt(jwt -> jwt.jwtAuthenticationConverter(this::authenticatedUser)));
         return http.build();
-    }
-
-    private UsernamePasswordAuthenticationToken authenticatedUser(Jwt jwt) {
-        int userId = Integer.parseInt(jwt.getSubject());
-        String login = jwt.getClaimAsString("login");
-        String role = jwt.getClaimAsString("role");
-        UserPrincipal principal = new UserPrincipal(userId, login, role, null);
-        return UsernamePasswordAuthenticationToken.authenticated(principal, null, principal.getAuthorities());
     }
 }

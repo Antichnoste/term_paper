@@ -17,6 +17,7 @@ public class RelocationService {
     private final RelocationRepository relocations;
     private final ApplicationUserRepository users;
     private final DistrictRepository districts;
+    private final QuarantineOrderRepository orders;
     private final CriticalOperations operations;
     private final AccessPolicy access;
     private final AuditLogRepository auditLog;
@@ -26,6 +27,10 @@ public class RelocationService {
         ApplicationUser user = users.lockById(id).orElseThrow(BusinessException::missing);
         if (command.allowed() && (command.reason() == null || command.reason().isBlank()))
             throw BusinessException.invalid("Нужно основание разрешения");
+        if (command.districtId() != null && !command.districtId().equals(user.getDistrictId()))
+            throw BusinessException.conflict("Житель сменил район. Обновите данные");
+        if (command.allowed() && !orders.existsByDistrictIdAndStatus(user.getDistrictId(), "active"))
+            throw BusinessException.conflict("В районе жителя нет карантина");
         user.setExitAllowed(command.allowed());
         user.setPermissionReason(command.allowed() ? command.reason() : null);
         user = users.saveAndFlush(user);
@@ -34,7 +39,7 @@ public class RelocationService {
     }
 
     public Relocation create(Commands.Relocation command) {
-        access.require("coordinator");
+        access.requireAssignee("coordinator");
         ApplicationUser user = users.lockById(command.residentId()).orElseThrow(BusinessException::missing);
         districts.findById(command.toDistrictId()).orElseThrow(BusinessException::missing);
         if (user.getDistrictId().equals(command.toDistrictId()))
@@ -57,6 +62,7 @@ public class RelocationService {
         access.owner(value.getCoordinatorId());
         BusinessException.requireState(value.getStatus(), "planned");
         operations.completeRelocation(id);
+        auditLog.add(access.userId(), "app_user", "RESET_PERMISSION", value.getResidentId());
         return relocations.findById(id).orElseThrow(BusinessException::missing);
     }
 

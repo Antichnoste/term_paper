@@ -15,6 +15,7 @@ import ru.itmo.pathologic.repository.*;
 @RequiredArgsConstructor
 public class AccountService {
     private final ApplicationUserRepository users;
+    private final RememberedLoginRepository remembered;
     private final DistrictRepository districts;
     private final PasswordEncoder passwords;
     private final AccessPolicy access;
@@ -36,6 +37,20 @@ public class AccountService {
         user = users.saveAndFlush(user);
         auditLog.add(user.getUserId(), "app_user", "REGISTER", user.getUserId());
         return user;
+    }
+
+    public void changeRole(int id, String role) {
+        access.require("admin");
+        ApplicationUser user = users.lockById(id).orElseThrow(BusinessException::missing);
+        if ("admin".equals(user.getRole()))
+            throw BusinessException.conflict("Роль администратора изменить нельзя");
+        if (role.equals(user.getRole())) return;
+        if (users.hasActiveWork(id))
+            throw BusinessException.conflict("Сначала завершите или отмените назначенные пользователю задачи");
+        user.setRole(role);
+        user.setRoleVersion(user.getRoleVersion() + 1);
+        remembered.revokeAll(id);
+        auditLog.add(access.userId(), "app_user", "ROLE", id);
     }
 
     @Transactional(readOnly = true)

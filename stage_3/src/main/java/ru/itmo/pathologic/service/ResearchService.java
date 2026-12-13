@@ -24,18 +24,47 @@ public class ResearchService {
     private final AccessPolicy access;
     private final AuditLogRepository auditLog;
 
-    public Expedition create(Commands.Expedition command) {
-        access.require("coordinator");
-        districts.findById(command.districtId()).orElseThrow(BusinessException::missing);
-        users.findById(command.responsibleId()).orElseThrow(BusinessException::missing);
+    private Expedition mission(int districtId, String goal) {
+        if (!districts.existsById(districtId)) throw BusinessException.missing();
         Expedition value = new Expedition();
-        value.setDistrictId(command.districtId());
+        value.setDistrictId(districtId);
+        value.setGoal(goal);
+        return value;
+    }
+
+    public Expedition request(Commands.ExpeditionRequest command) {
+        access.require("doctor");
+        Expedition value = mission(command.districtId(), command.goal());
+        value.setRequesterId(access.userId());
+        value.setStatus("requested");
+        value = expeditions.saveAndFlush(value);
+        auditLog.add(access.userId(), "expedition", "REQUEST", value.getExpeditionId());
+        return value;
+    }
+
+    public Expedition create(Commands.Expedition command) {
+        access.requireAssignee("coordinator");
+        return plan(mission(command.districtId(), command.goal()), command.responsibleId());
+    }
+
+    public Expedition review(int id, Integer responsibleId) {
+        access.requireAssignee("coordinator");
+        Expedition value = expeditions.lockById(id).orElseThrow(BusinessException::missing);
+        BusinessException.requireState(value.getStatus(), "requested");
+        if (responsibleId != null) return plan(value, responsibleId);
         value.setCoordinatorId(access.userId());
-        value.setResponsibleId(command.responsibleId());
-        value.setGoal(command.goal());
+        value.setStatus("rejected");
+        auditLog.add(access.userId(), "expedition", "REJECT", id);
+        return expeditions.saveAndFlush(value);
+    }
+
+    private Expedition plan(Expedition value, int responsibleId) {
+        if (!users.existsById(responsibleId)) throw BusinessException.missing();
+        value.setCoordinatorId(access.userId());
+        value.setResponsibleId(responsibleId);
         value.setStatus("planned");
         value = expeditions.saveAndFlush(value);
-        auditLog.add(access.userId(), "expedition", "INSERT", value.getExpeditionId());
+        auditLog.add(access.userId(), "expedition", value.getRequesterId() == null ? "INSERT" : "PLAN", value.getExpeditionId());
         return value;
     }
 
@@ -62,7 +91,7 @@ public class ResearchService {
     }
 
     public Experiment experiment(Commands.Experiment command) {
-        access.require("doctor");
+        access.requireAssignee("doctor");
         Sample sample = samples.lockById(command.sampleId()).orElseThrow(BusinessException::missing);
         Expedition expedition =
                 expeditions

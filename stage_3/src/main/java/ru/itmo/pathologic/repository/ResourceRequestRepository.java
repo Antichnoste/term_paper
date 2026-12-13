@@ -11,4 +11,8 @@ public interface ResourceRequestRepository extends JpaRepository<ResourceRequest
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select e from ResourceRequest e where e.requestId = :id")
     Optional<ResourceRequest> lockById(Integer id);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select r from ResourceRequest r where r.requestId = (select t.requestId from CourierTrip t where t.tripId = :trip)")
+    Optional<ResourceRequest> lockForTrip(Integer trip);
 }

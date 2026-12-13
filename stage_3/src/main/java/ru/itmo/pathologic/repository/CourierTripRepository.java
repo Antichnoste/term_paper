@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.Query;
 import ru.itmo.pathologic.entity.CourierTrip;
 
 public interface CourierTripRepository extends JpaRepository<CourierTrip, Integer> {
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
     List<CourierTrip> findByRequestId(Integer requestId);
 
     List<CourierTrip> findByCourierIdOrderByCreatedAtDesc(Integer courierId);

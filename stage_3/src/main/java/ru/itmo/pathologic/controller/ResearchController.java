@@ -26,6 +26,25 @@ public class ResearchController {
         return research.expeditions();
     }
 
+    @PostMapping("/expeditions/request")
+    @ResponseStatus(HttpStatus.CREATED)
+    @Operation(summary = "Запросить экспедицию в район")
+    public Expedition request(@Valid @RequestBody Commands.ExpeditionRequest command) {
+        return research.request(command);
+    }
+
+    @PostMapping("/expeditions/{id}/plan")
+    @Operation(summary = "Назначить ответственного по запросу врача")
+    public Expedition plan(@PathVariable int id, @Valid @RequestBody Commands.Assignment command) {
+        return research.review(id, command.responsibleId());
+    }
+
+    @PostMapping("/expeditions/{id}/reject")
+    @Operation(summary = "Отклонить запрос врача")
+    public Expedition reject(@PathVariable int id) {
+        return research.review(id, null);
+    }
+
     @PostMapping("/expeditions")
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Запланировать экспедицию")

@@ -5,4 +5,5 @@ BEGIN;
 \ir 03_functions.sql
 \ir 04_indexes.sql
 \ir 05_seed.sql
+\ir districts.sql
 COMMIT;

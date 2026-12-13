@@ -47,14 +47,22 @@ public class CatalogService {
         return views.stock();
     }
 
-    public record UserChoice(Integer userId, String name, String role, Integer districtId) {}
+    public record UserChoice(Integer userId, String name, String role, Integer districtId, String login,
+                             Boolean exitAllowed, String permissionReason, AuditLog permissionAction) {}
 
     public List<UserChoice> users() {
-        access.require("coordinator", "doctor");
+        access.require("coordinator", "doctor", "admin");
+        boolean admin = "admin".equals(access.actor().role());
+        boolean coordinator = "coordinator".equals(access.actor().role());
+        var permissions = coordinator ? logs.byRecord("app_user") : null;
         List<UserChoice> result = new ArrayList<>();
         for (ApplicationUser user : users.findAll(Sort.by("userId"))) {
             result.add(new UserChoice(
-                    user.getUserId(), user.getName(), user.getRole(), user.getDistrictId()));
+                    user.getUserId(), user.getName(), user.getRole(), user.getDistrictId(),
+                    admin ? user.getLogin() : null,
+                    coordinator ? user.getExitAllowed() : null,
+                    coordinator ? user.getPermissionReason() : null,
+                    coordinator ? permissions.get(user.getUserId().toString()) : null));
         }
         return result;
     }
