@@ -96,3 +96,38 @@ tail -f logs/application.log
 ## Изображения
 
 [Pathologic 2](https://store.steampowered.com/app/505230/Pathologic_2/): разработчик Ice-Pick Lodge, издатель tinyBuild. Логотип и фон входа из Steam. На Pathologic Wiki взяты [карта](https://pathologic.wiki.gg/wiki/File:TownMap.png), [границы районов](https://pathologic.wiki.gg/wiki/The_Town) и снимки со страниц городских локаций.
+
+# Ручной запуск на helios
+
+## 1. В WSL — собрать и загрузить JAR
+
+```bash
+cd /mnt/c/Users/anti/Desktop/IS/Term_paper/stage_3
+./gradlew deployHelios -PheliosUser=s466113
+```
+
+## 2. В WSL — открыть SSH и пробросить порт
+
+```bash
+ssh -p 2222 -L 127.0.0.1:8080:127.0.0.1:46113 \
+  -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 \
+  s466113@se.ifmo.ru
+```
+
+## 3. На helios — запустить приложение
+
+```sh
+PATHOLOGIC_DB_USER=s466113 PATHOLOGIC_DB_URL='jdbc:postgresql://pg:5432/studs?currentSchema=s466113' PATHOLOGIC_DB_PASSWORD="$(cat "$HOME/.config/pathologic/db-password")"   /usr/local/openjdk17/bin/java -Xms64m -Xmx384m -Xss512k   -XX:MaxMetaspaceSize=192m -XX:ReservedCodeCacheSize=64m   -XX:ActiveProcessorCount=2 -Dfile.encoding=UTF-8   -jar "$HOME/pathologic_stage4/pathologic.jar"
+```
+
+## 4. После `Started PathologicApplication` — открыть Swagger
+
+[http://127.0.0.1:8080/swagger-ui.html](http://127.0.0.1:8080/swagger-ui.html)
+
+## 5. На helios — остановить приложение и закрыть SSH
+
+Нажать `Ctrl+C`, затем выполнить:
+
+```sh
+exit
+```
