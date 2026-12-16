@@ -43,7 +43,7 @@ java -jar build/libs/pathologic.jar
 
 Если база уже установлена и обновлена, переходите к разделу [Ручной запуск на helios](#ручной-запуск-на-helios). Перенос SQL-файлов не требует изменений в базе.
 
-Перед установкой или обновлением остановите приложение. Из каталога `stage_3` в WSL загрузите SQL-файлы и подключитесь к серверу. Задача `deployHelios` загружает только JAR.
+Перед установкой или обновлением остановите приложение. Из каталога `stage_3_4` в WSL загрузите SQL-файлы и подключитесь к серверу. Задача `deployHelios` загружает только JAR.
 
 ```sh
 ssh -p 2222 s466113@se.ifmo.ru 'mkdir -p pathologic_stage4/sql'
@@ -107,7 +107,7 @@ exit
 ## 1. В WSL — собрать и загрузить JAR
 
 ```bash
-cd /mnt/c/Users/anti/Desktop/IS/Term_paper/stage_3
+cd /mnt/c/Users/anti/Desktop/IS/Term_paper/stage_3_4
 ./gradlew deployHelios -PheliosUser=s466113
 ```
 
