@@ -1,4 +1,4 @@
-CREATE FUNCTION immutable ()
+CREATE FUNCTION pathologic_immutable ()
     RETURNS trigger
     LANGUAGE plpgsql
     AS $$
@@ -7,50 +7,50 @@ BEGIN
 END
 $$;
 
-CREATE TRIGGER keep_history
-    BEFORE UPDATE OR DELETE ON assessment
+CREATE TRIGGER pathologic_keep_history
+    BEFORE UPDATE OR DELETE ON pathologic_assessment
     FOR EACH ROW
-    EXECUTE FUNCTION immutable ();
+    EXECUTE FUNCTION pathologic_immutable ();
 
-CREATE TRIGGER keep_history
-    BEFORE UPDATE OR DELETE ON order_version
+CREATE TRIGGER pathologic_keep_history
+    BEFORE UPDATE OR DELETE ON pathologic_order_version
     FOR EACH ROW
-    EXECUTE FUNCTION immutable ();
+    EXECUTE FUNCTION pathologic_immutable ();
 
-CREATE TRIGGER keep_history
-    BEFORE UPDATE OR DELETE ON stock_movement
+CREATE TRIGGER pathologic_keep_history
+    BEFORE UPDATE OR DELETE ON pathologic_stock_movement
     FOR EACH ROW
-    EXECUTE FUNCTION immutable ();
+    EXECUTE FUNCTION pathologic_immutable ();
 
-CREATE TRIGGER keep_history
-    BEFORE UPDATE OR DELETE ON sample
+CREATE TRIGGER pathologic_keep_history
+    BEFORE UPDATE OR DELETE ON pathologic_sample
     FOR EACH ROW
-    EXECUTE FUNCTION immutable ();
+    EXECUTE FUNCTION pathologic_immutable ();
 
-CREATE TRIGGER keep_history
-    BEFORE UPDATE OR DELETE ON audit_log
+CREATE TRIGGER pathologic_keep_history
+    BEFORE UPDATE OR DELETE ON pathologic_audit_log
     FOR EACH ROW
-    EXECUTE FUNCTION immutable ();
+    EXECUTE FUNCTION pathologic_immutable ();
 
-CREATE TRIGGER keep_result
-    BEFORE UPDATE OR DELETE ON medical_visit
+CREATE TRIGGER pathologic_keep_result
+    BEFORE UPDATE OR DELETE ON pathologic_medical_visit
     FOR EACH ROW
     WHEN (OLD.status = 'completed')
-    EXECUTE FUNCTION immutable ();
+    EXECUTE FUNCTION pathologic_immutable ();
 
-CREATE TRIGGER keep_result
-    BEFORE UPDATE OR DELETE ON experiment
+CREATE TRIGGER pathologic_keep_result
+    BEFORE UPDATE OR DELETE ON pathologic_experiment
     FOR EACH ROW
     WHEN (OLD.result IS NOT NULL)
-    EXECUTE FUNCTION immutable ();
+    EXECUTE FUNCTION pathologic_immutable ();
 
-CREATE TRIGGER keep_result
-    BEFORE UPDATE OR DELETE ON meat_batch
+CREATE TRIGGER pathologic_keep_result
+    BEFORE UPDATE OR DELETE ON pathologic_meat_batch
     FOR EACH ROW
     WHEN (OLD.inspection_status IS NOT NULL)
-    EXECUTE FUNCTION immutable ();
+    EXECUTE FUNCTION pathologic_immutable ();
 
-CREATE FUNCTION touch_updated_at ()
+CREATE FUNCTION pathologic_touch_updated_at ()
     RETURNS trigger
     LANGUAGE plpgsql
     AS $$
@@ -60,57 +60,57 @@ BEGIN
 END
 $$;
 
-CREATE TRIGGER touch_updated
-    BEFORE UPDATE ON app_user
+CREATE TRIGGER pathologic_touch_updated
+    BEFORE UPDATE ON pathologic_app_user
     FOR EACH ROW
-    EXECUTE FUNCTION touch_updated_at ();
+    EXECUTE FUNCTION pathologic_touch_updated_at ();
 
-CREATE TRIGGER touch_updated
-    BEFORE UPDATE ON quarantine_order
+CREATE TRIGGER pathologic_touch_updated
+    BEFORE UPDATE ON pathologic_quarantine_order
     FOR EACH ROW
-    EXECUTE FUNCTION touch_updated_at ();
+    EXECUTE FUNCTION pathologic_touch_updated_at ();
 
-CREATE TRIGGER touch_updated
-    BEFORE UPDATE ON resource_request
+CREATE TRIGGER pathologic_touch_updated
+    BEFORE UPDATE ON pathologic_resource_request
     FOR EACH ROW
-    EXECUTE FUNCTION touch_updated_at ();
+    EXECUTE FUNCTION pathologic_touch_updated_at ();
 
-CREATE TRIGGER touch_updated
-    BEFORE UPDATE ON courier_trip
+CREATE TRIGGER pathologic_touch_updated
+    BEFORE UPDATE ON pathologic_courier_trip
     FOR EACH ROW
-    EXECUTE FUNCTION touch_updated_at ();
+    EXECUTE FUNCTION pathologic_touch_updated_at ();
 
-CREATE TRIGGER touch_updated
-    BEFORE UPDATE ON trip_item
+CREATE TRIGGER pathologic_touch_updated
+    BEFORE UPDATE ON pathologic_trip_item
     FOR EACH ROW
-    EXECUTE FUNCTION touch_updated_at ();
+    EXECUTE FUNCTION pathologic_touch_updated_at ();
 
-CREATE TRIGGER touch_updated
-    BEFORE UPDATE ON meat_batch
+CREATE TRIGGER pathologic_touch_updated
+    BEFORE UPDATE ON pathologic_meat_batch
     FOR EACH ROW
-    EXECUTE FUNCTION touch_updated_at ();
+    EXECUTE FUNCTION pathologic_touch_updated_at ();
 
-CREATE TRIGGER touch_updated
-    BEFORE UPDATE ON medical_visit
+CREATE TRIGGER pathologic_touch_updated
+    BEFORE UPDATE ON pathologic_medical_visit
     FOR EACH ROW
-    EXECUTE FUNCTION touch_updated_at ();
+    EXECUTE FUNCTION pathologic_touch_updated_at ();
 
-CREATE TRIGGER touch_updated
-    BEFORE UPDATE ON expedition
+CREATE TRIGGER pathologic_touch_updated
+    BEFORE UPDATE ON pathologic_expedition
     FOR EACH ROW
-    EXECUTE FUNCTION touch_updated_at ();
+    EXECUTE FUNCTION pathologic_touch_updated_at ();
 
-CREATE TRIGGER touch_updated
-    BEFORE UPDATE ON experiment
+CREATE TRIGGER pathologic_touch_updated
+    BEFORE UPDATE ON pathologic_experiment
     FOR EACH ROW
-    EXECUTE FUNCTION touch_updated_at ();
+    EXECUTE FUNCTION pathologic_touch_updated_at ();
 
-CREATE TRIGGER touch_updated
-    BEFORE UPDATE ON relocation
+CREATE TRIGGER pathologic_touch_updated
+    BEFORE UPDATE ON pathologic_relocation
     FOR EACH ROW
-    EXECUTE FUNCTION touch_updated_at ();
+    EXECUTE FUNCTION pathologic_touch_updated_at ();
 
-CREATE FUNCTION reset_exit_permission ()
+CREATE FUNCTION pathologic_reset_exit_permission ()
     RETURNS trigger
     LANGUAGE plpgsql
     AS $$
@@ -123,30 +123,30 @@ BEGIN
 END
 $$;
 
-CREATE TRIGGER reset_permission
-    BEFORE UPDATE OF district_id ON app_user
+CREATE TRIGGER pathologic_reset_permission
+    BEFORE UPDATE OF district_id ON pathologic_app_user
     FOR EACH ROW
-    EXECUTE FUNCTION reset_exit_permission ();
+    EXECUTE FUNCTION pathologic_reset_exit_permission ();
 
-CREATE FUNCTION trip_route_guard ()
+CREATE FUNCTION pathologic_trip_route_guard ()
     RETURNS trigger
     LANGUAGE plpgsql
     AS $$
 DECLARE
-    target warehouse;
+    target pathologic_warehouse;
     request_district int;
 BEGIN
     IF NEW.kind = 'district' AND NEW.request_id IS NOT NULL AND NEW.to_warehouse_id IS NOT NULL THEN
         SELECT
             * INTO STRICT target
         FROM
-            warehouse
+            pathologic_warehouse
         WHERE
             warehouse_id = NEW.to_warehouse_id FOR SHARE;
         SELECT
             district_id INTO STRICT request_district
         FROM
-            resource_request
+            pathologic_resource_request
         WHERE
             request_id = NEW.request_id;
         IF target.is_central OR target.district_id <> request_district THEN
@@ -157,8 +157,8 @@ BEGIN
         SELECT
             1
         FROM
-            trip_item i
-            JOIN resource_type r USING (resource_type_id)
+            pathologic_trip_item i
+            JOIN pathologic_resource_type r USING (resource_type_id)
         WHERE
             i.trip_id = OLD.trip_id AND NEW.kind <> 'district' AND (NEW.kind = 'abattoir') <> r.is_meat) THEN
         RAISE EXCEPTION 'Вид рейса не соответствует грузу';
@@ -167,12 +167,12 @@ BEGIN
 END
 $$;
 
-CREATE TRIGGER check_trip_route
-    BEFORE INSERT OR UPDATE ON courier_trip
+CREATE TRIGGER pathologic_check_trip_route
+    BEFORE INSERT OR UPDATE ON pathologic_courier_trip
     FOR EACH ROW
-    EXECUTE FUNCTION trip_route_guard ();
+    EXECUTE FUNCTION pathologic_trip_route_guard ();
 
-CREATE FUNCTION warehouse_route_guard ()
+CREATE FUNCTION pathologic_warehouse_route_guard ()
     RETURNS trigger
     LANGUAGE plpgsql
     AS $$
@@ -181,8 +181,8 @@ BEGIN
         SELECT
             1
         FROM
-            courier_trip t
-            JOIN resource_request r USING (request_id)
+            pathologic_courier_trip t
+            JOIN pathologic_resource_request r USING (request_id)
         WHERE
             t.to_warehouse_id = OLD.warehouse_id
             AND (NEW.is_central
@@ -193,26 +193,26 @@ END IF;
 END
 $$;
 
-CREATE TRIGGER check_warehouse_route
+CREATE TRIGGER pathologic_check_warehouse_route
     BEFORE UPDATE OF district_id,
-    is_central ON warehouse
+    is_central ON pathologic_warehouse
     FOR EACH ROW
-    EXECUTE FUNCTION warehouse_route_guard ();
+    EXECUTE FUNCTION pathologic_warehouse_route_guard ();
 
-CREATE FUNCTION trip_item_guard ()
+CREATE FUNCTION pathologic_trip_item_guard ()
     RETURNS trigger
     LANGUAGE plpgsql
     AS $$
 DECLARE
     trip_key int;
-    t courier_trip;
+    t pathologic_courier_trip;
     meat boolean;
 BEGIN
     IF TG_OP <> 'INSERT' AND EXISTS (
         SELECT
             1
         FROM
-            stock_movement
+            pathologic_stock_movement
         WHERE
             trip_id = OLD.trip_id AND resource_type_id = OLD.resource_type_id) THEN
         RAISE EXCEPTION 'Проведенный груз не изменяется и не удаляется';
@@ -224,14 +224,14 @@ BEGIN
     SELECT
         * INTO STRICT t
     FROM
-        courier_trip
+        pathologic_courier_trip
     WHERE
         trip_id = trip_key
     FOR UPDATE;
     SELECT
         is_meat INTO STRICT meat
     FROM
-        resource_type
+        pathologic_resource_type
     WHERE
         resource_type_id = NEW.resource_type_id;
     IF t.kind <> 'district' AND (t.kind = 'abattoir') <> meat THEN
@@ -241,7 +241,7 @@ BEGIN
         SELECT
             1
         FROM
-            stock_movement
+            pathologic_stock_movement
         WHERE
             trip_id = trip_key
             AND resource_type_id = NEW.resource_type_id) THEN
@@ -251,30 +251,30 @@ END IF;
 END
 $$;
 
-CREATE TRIGGER check_trip_item
-    BEFORE INSERT OR UPDATE OR DELETE ON trip_item
+CREATE TRIGGER pathologic_check_trip_item
+    BEFORE INSERT OR UPDATE OR DELETE ON pathologic_trip_item
     FOR EACH ROW
-    EXECUTE FUNCTION trip_item_guard ();
+    EXECUTE FUNCTION pathologic_trip_item_guard ();
 
-CREATE FUNCTION batch_guard ()
+CREATE FUNCTION pathologic_batch_guard ()
     RETURNS trigger
     LANGUAGE plpgsql
     AS $$
 DECLARE
-    t courier_trip;
+    t pathologic_courier_trip;
     received numeric;
 BEGIN
     SELECT
         * INTO STRICT t
     FROM
-        courier_trip
+        pathologic_courier_trip
     WHERE
         trip_id = NEW.trip_id
     FOR UPDATE;
     SELECT
         actual_quantity INTO STRICT received
     FROM
-        trip_item
+        pathologic_trip_item
     WHERE
         trip_id = NEW.trip_id
         AND resource_type_id = NEW.resource_type_id;
@@ -282,13 +282,13 @@ BEGIN
         SELECT
             is_meat
         FROM
-            resource_type
+            pathologic_resource_type
         WHERE
             resource_type_id = NEW.resource_type_id) OR EXISTS (
     SELECT
         1
     FROM
-        stock_movement
+        pathologic_stock_movement
     WHERE
         trip_id = NEW.trip_id AND resource_type_id = NEW.resource_type_id) THEN
         RAISE EXCEPTION 'Партии регистрируются до приемки возвращенного рейса';
@@ -297,7 +297,7 @@ BEGIN
         SELECT
             coalesce(sum(quantity), 0)
         FROM
-            meat_batch
+            pathologic_meat_batch
         WHERE
             trip_id = NEW.trip_id AND resource_type_id = NEW.resource_type_id AND batch_id <> NEW.batch_id) > received THEN
         RAISE EXCEPTION 'Количество партий превышает полученный груз';
@@ -306,39 +306,39 @@ BEGIN
 END
 $$;
 
-CREATE TRIGGER check_batch
-    BEFORE INSERT OR UPDATE ON meat_batch
+CREATE TRIGGER pathologic_check_batch
+    BEFORE INSERT OR UPDATE ON pathologic_meat_batch
     FOR EACH ROW
-    EXECUTE FUNCTION batch_guard ();
+    EXECUTE FUNCTION pathologic_batch_guard ();
 
-CREATE FUNCTION stock_guard ()
+CREATE FUNCTION pathologic_stock_guard ()
     RETURNS trigger
     LANGUAGE plpgsql
     AS $$
 DECLARE
-    t courier_trip;
-    i trip_item;
-    w warehouse;
+    t pathologic_courier_trip;
+    i pathologic_trip_item;
+    w pathologic_warehouse;
     allowed numeric;
 BEGIN
     SELECT
         * INTO STRICT t
     FROM
-        courier_trip
+        pathologic_courier_trip
     WHERE
         trip_id = NEW.trip_id
     FOR UPDATE;
     SELECT
         * INTO STRICT i
     FROM
-        trip_item
+        pathologic_trip_item
     WHERE
         trip_id = NEW.trip_id
         AND resource_type_id = NEW.resource_type_id;
     SELECT
         * INTO STRICT w
     FROM
-        warehouse
+        pathologic_warehouse
     WHERE
         warehouse_id = NEW.warehouse_id
     FOR UPDATE;
@@ -351,7 +351,7 @@ BEGIN
             SELECT
                 sum(quantity) FILTER (WHERE inspection_status = 'approved') INTO allowed
             FROM
-                meat_batch
+                pathologic_meat_batch
             WHERE
                 trip_id = NEW.trip_id
                 AND resource_type_id = NEW.resource_type_id
@@ -374,7 +374,7 @@ BEGIN
         SELECT
             - quantity INTO allowed
         FROM
-            stock_movement
+            pathologic_stock_movement
         WHERE
             trip_id = NEW.trip_id
             AND resource_type_id = NEW.resource_type_id
@@ -386,7 +386,7 @@ BEGIN
     IF NEW.quantity + coalesce((
         SELECT
             quantity
-        FROM stock
+        FROM pathologic_stock
         WHERE
             warehouse_id = NEW.warehouse_id AND resource_type_id = NEW.resource_type_id), 0) < 0 THEN
         RAISE EXCEPTION 'Недостаточно ресурса';
@@ -395,17 +395,17 @@ BEGIN
 END
 $$;
 
-CREATE TRIGGER check_stock
-    BEFORE INSERT ON stock_movement
+CREATE TRIGGER pathologic_check_stock
+    BEFORE INSERT ON pathologic_stock_movement
     FOR EACH ROW
-    EXECUTE FUNCTION stock_guard ();
+    EXECUTE FUNCTION pathologic_stock_guard ();
 
-CREATE FUNCTION notify_visit ()
+CREATE FUNCTION pathologic_notify_visit ()
     RETURNS trigger
     LANGUAGE plpgsql
     AS $$
 BEGIN
-    INSERT INTO notification (user_id, visit_id, message)
+    INSERT INTO pathologic_notification (user_id, visit_id, message)
         VALUES (NEW.patient_id, NEW.visit_id, CASE WHEN NEW.status = 'completed' THEN
                 'Опубликован результат осмотра'
             WHEN NEW.status = 'cancelled' THEN
@@ -415,13 +415,13 @@ BEGIN
             ELSE
                 'Запись на прием изменена'
             END);
-    INSERT INTO audit_log (user_id, table_name, operation, record_key)
+    INSERT INTO pathologic_audit_log (user_id, table_name, operation, record_key)
         VALUES (NEW.doctor_id, 'medical_visit', TG_OP, NEW.visit_id::text);
     RETURN NEW;
 END
 $$;
 
-CREATE TRIGGER visit_notification
+CREATE TRIGGER pathologic_visit_notification
     AFTER INSERT OR UPDATE OF patient_id,
     doctor_id,
     scheduled_at,
@@ -429,6 +429,6 @@ CREATE TRIGGER visit_notification
     symptoms,
     health_state,
     prescription,
-    examined_at ON medical_visit
+    examined_at ON pathologic_medical_visit
     FOR EACH ROW
-    EXECUTE FUNCTION notify_visit ();
+    EXECUTE FUNCTION pathologic_notify_visit ();

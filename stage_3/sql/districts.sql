@@ -14,15 +14,15 @@ WITH places(name, depot) AS (
            ('Жильники', 'Склад Жильников'),
            ('Сырые застройки', 'Склад Сырых застроек')
 ), added AS (
-    INSERT INTO district (name)
+    INSERT INTO pathologic_district (name)
     SELECT name FROM places p
-    WHERE NOT EXISTS (SELECT FROM district d WHERE d.name = p.name)
+    WHERE NOT EXISTS (SELECT FROM pathologic_district d WHERE d.name = p.name)
     RETURNING district_id, name
 ), depots AS (
-    INSERT INTO warehouse (name, district_id)
+    INSERT INTO pathologic_warehouse (name, district_id)
     SELECT depot, district_id FROM added JOIN places USING (name)
 )
-INSERT INTO assessment (district_id, doctor_id, state, recommendation, reason)
-SELECT district_id, (SELECT user_id FROM app_user WHERE login = 'doctor' AND role = 'doctor'),
+INSERT INTO pathologic_assessment (district_id, doctor_id, state, recommendation, reason)
+SELECT district_id, (SELECT user_id FROM pathologic_app_user WHERE login = 'doctor' AND role = 'doctor'),
        'safe', 'clear', 'Заболевших нет'
 FROM added;

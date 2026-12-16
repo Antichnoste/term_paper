@@ -17,12 +17,16 @@
 ```sh
 export PATHOLOGIC_DB_USER=postgres
 psql -X -h localhost -U "$PATHOLOGIC_DB_USER" -d postgres -v ON_ERROR_STOP=1 -f sql/create_database.sql
-psql -X -h localhost -U "$PATHOLOGIC_DB_USER" -d pathologic_course -v ON_ERROR_STOP=1 -f sql/helios/install.sql
+psql -X -h localhost -U "$PATHOLOGIC_DB_USER" -d pathologic_course -v ON_ERROR_STOP=1 -f sql/install.sql
 ```
 
-Для обновления старой базы вместо создания и установки выполните `psql -X -h localhost -U "$PATHOLOGIC_DB_USER" -d pathologic_course -f sql/helios/upgrade.sql`.
+Для обновления базы предыдущей версии с таблицами `pathologic_*` пропустите создание и установку и выполните следующую команду.
 
-Сервер использует таблицы с префиксом `pathologic_`. Файл `sql/install.sql` нужен только для отдельной проверки модели второго этапа.
+```sh
+psql -X -h localhost -U "$PATHOLOGIC_DB_USER" -d pathologic_course -v ON_ERROR_STOP=1 -f sql/districts.sql -f sql/upgrade.sql
+```
+
+Для локальной установки и Helios используется один каталог `sql/`. Имена объектов приложения начинаются с `pathologic_`.
 
 При каждом запуске введите пароль PostgreSQL после команды `read`. Ввод не отображается.
 
@@ -35,37 +39,38 @@ java -jar build/libs/pathologic.jar
 
 После сообщения `Started PathologicApplication` откройте [карту](http://127.0.0.1:46113/) или [Swagger UI](http://127.0.0.1:46113/swagger-ui.html). Для остановки нажмите Ctrl+C.
 
-## Запуск на helios
+## Установка и обновление базы на Helios
 
-Если приложение уже работает, на своем компьютере выполните `sh scripts/tunnel.sh s468127` и откройте [карту](http://127.0.0.1:8080/). Оставьте терминал открытым. Вместо `s468127` подставьте свой логин.
+Если база уже установлена и обновлена, переходите к разделу [Ручной запуск на helios](#ручной-запуск-на-helios). Перенос SQL-файлов не требует изменений в базе.
 
-### Установка или обновление
-
-Перед обновлением остановите старую версию: `ssh -p 2222 s468127@se.ifmo.ru 'sh pathologic_stage4/scripts/stop-helios.sh'`.
-
-На своем компьютере:
+Перед установкой или обновлением остановите приложение. Из каталога `stage_3` в WSL загрузите SQL-файлы и подключитесь к серверу. Задача `deployHelios` загружает только JAR.
 
 ```sh
-ssh -p 2222 s468127@se.ifmo.ru 'mkdir -p pathologic_stage4'
-scp -P 2222 -r build/libs/pathologic.jar sql scripts s468127@se.ifmo.ru:pathologic_stage4/
-ssh -p 2222 -L 127.0.0.1:8080:127.0.0.1:46113 s468127@se.ifmo.ru
+ssh -p 2222 s466113@se.ifmo.ru 'mkdir -p pathologic_stage4/sql'
+scp -P 2222 sql/*.sql s466113@se.ifmo.ru:pathologic_stage4/sql/
+ssh -p 2222 s466113@se.ifmo.ru
 ```
 
-На сервере выполните `cd pathologic_stage4`. Скрипты запрашивают пароль PostgreSQL. Выберите один вариант:
+На сервере выполните `cd ~/pathologic_stage4` и выберите один вариант.
 
-1. Пустая схема: `sh scripts/install-helios.sh`.
-2. База предыдущей версии: `psql -X -h pg -d studs -v ON_ERROR_STOP=1 -f sql/helios/districts.sql -f sql/helios/upgrade.sql`. Скрипты добавят роль администратора, запросы экспедиций и таблицу для сохраненных входов. Если в базе три района, появятся еще 14. Существующие учетные записи и история сохранятся.
-3. Если обновление уже применено, пропустите установку.
-
-Проверьте, что запрос возвращает 17 районов и 19 складов, затем запустите приложение:
+**Первая установка** подходит для схемы, в которой еще нет объектов `pathologic_*`.
 
 ```sh
-psql -X -h pg -d studs -c 'SELECT (SELECT count(*) FROM pathologic_district) AS districts, (SELECT count(*) FROM pathologic_warehouse) AS warehouses'
-sh scripts/start-helios.sh
-tail -f logs/application.log
+psql -X -h pg -U s466113 -d 'dbname=studs options=-csearch_path=s466113' -v ON_ERROR_STOP=1 -f sql/install.sql
 ```
 
-Откройте [карту через туннель](http://127.0.0.1:8080/). Ctrl+C завершает просмотр журнала. Для остановки приложения выполните `sh scripts/stop-helios.sh` и затем `exit`.
+**Обновление базы предыдущей версии** сохраняет учетные записи и историю. Скрипты добавляют недостающие районы, роль администратора, запросы экспедиций и таблицу сохраненных входов.
+
+```sh
+psql -X -h pg -U s466113 -d 'dbname=studs options=-csearch_path=s466113' -v ON_ERROR_STOP=1 -f sql/districts.sql -f sql/upgrade.sql
+```
+
+Проверьте, что запрос возвращает 17 районов и 19 складов, затем вернитесь в WSL.
+
+```sh
+psql -X -h pg -U s466113 -d studs -c 'SELECT (SELECT count(*) FROM s466113.pathologic_district) AS districts, (SELECT count(*) FROM s466113.pathologic_warehouse) AS warehouses'
+exit
+```
 
 ## Демонстрация
 
@@ -91,7 +96,7 @@ tail -f logs/application.log
 5. Врач открывает «Карантин», выбирает район и нажимает «Запросить экспедицию». В разделе «Исследования» координатор назначает ответственным любого зарегистрированного пользователя, отправляет экспедицию и сохраняет отчет. Врач видит его при оценке района.
 6. Администратор находит нового жителя по логину и назначает ему роль врача. После повторного входа откроется раздел «Приёмы». Чтобы снять полномочия, выберите «Житель». Сначала завершите или отмените назначенные задачи. После повторного входа раздел «Приёмы» исчезнет. Личные записи сохранятся.
 
-После действий другой роли заново откройте раздел или нажмите «Обновить». Для проверки запросов см. [REST API](docs/API.md), для проверки базы см. [SQL](sql/README.md).
+После действий другой роли заново откройте раздел или нажмите «Обновить». См. [REST API](docs/API.md) и [скрипты базы данных](sql/).
 
 ## Изображения
 

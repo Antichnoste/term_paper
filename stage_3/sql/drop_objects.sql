@@ -1,6 +1,6 @@
 BEGIN;
-DROP VIEW IF EXISTS public_map, stock;
-DROP TABLE IF EXISTS notification, audit_log, relocation, experiment, sample, expedition, medical_visit, stock_movement, meat_batch, trip_item, courier_trip, request_item, resource_request, warehouse, resource_type, order_version, quarantine_order, assessment, remembered_login, app_user, district;
-DROP FUNCTION IF EXISTS immutable (), touch_updated_at (), reset_exit_permission (), trip_route_guard (), warehouse_route_guard (), trip_item_guard (), batch_guard (), stock_guard (), notify_visit (), change_quarantine (int, int, text, text, text, int), receive_resource (int, int, int);
-DROP PROCEDURE IF EXISTS dispatch_delivery (int, int), finish_trip (int, text, int), finish_expedition (int, text, text[]), complete_relocation (int);
+DROP VIEW IF EXISTS pathologic_public_map, pathologic_stock;
+DROP TABLE IF EXISTS pathologic_notification, pathologic_audit_log, pathologic_relocation, pathologic_experiment, pathologic_sample, pathologic_expedition, pathologic_medical_visit, pathologic_stock_movement, pathologic_meat_batch, pathologic_trip_item, pathologic_courier_trip, pathologic_request_item, pathologic_resource_request, pathologic_warehouse, pathologic_resource_type, pathologic_order_version, pathologic_quarantine_order, pathologic_assessment, pathologic_remembered_login, pathologic_app_user, pathologic_district;
+DROP FUNCTION IF EXISTS pathologic_immutable (), pathologic_touch_updated_at (), pathologic_reset_exit_permission (), pathologic_trip_route_guard (), pathologic_warehouse_route_guard (), pathologic_trip_item_guard (), pathologic_batch_guard (), pathologic_stock_guard (), pathologic_notify_visit (), pathologic_change_quarantine (int, int, text, text, text, int), pathologic_receive_resource (int, int, int);
+DROP PROCEDURE IF EXISTS pathologic_dispatch_delivery (int, int), pathologic_finish_trip (int, text, int), pathologic_finish_expedition (int, text, text[]), pathologic_complete_relocation (int);
 COMMIT;

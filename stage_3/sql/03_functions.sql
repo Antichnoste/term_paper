@@ -1,23 +1,23 @@
-CREATE FUNCTION change_quarantine (p_district int, p_assessment int, p_action text, p_text text, p_reason text, p_author int)
+CREATE FUNCTION pathologic_change_quarantine (p_district int, p_assessment int, p_action text, p_text text, p_reason text, p_author int)
     RETURNS int
     LANGUAGE plpgsql
     AS $$
 DECLARE
-    a assessment;
+    a pathologic_assessment;
     q int;
     v int;
 BEGIN
     PERFORM
         1
     FROM
-        district
+        pathologic_district
     WHERE
         district_id = p_district
     FOR UPDATE;
     SELECT
         * INTO STRICT a
     FROM
-        assessment
+        pathologic_assessment
     WHERE
         district_id = p_district
     ORDER BY
@@ -28,7 +28,7 @@ BEGIN
         RAISE EXCEPTION 'Нужна актуальная рекомендация врача';
     END IF;
     IF p_action = 'create' THEN
-        INSERT INTO quarantine_order (district_id)
+        INSERT INTO pathologic_quarantine_order (district_id)
             VALUES (p_district)
         RETURNING
             order_id INTO q;
@@ -36,12 +36,12 @@ BEGIN
         SELECT
             order_id INTO STRICT q
         FROM
-            quarantine_order
+            pathologic_quarantine_order
         WHERE
             district_id = p_district
             AND status = 'active';
     END IF;
-    INSERT INTO order_version (order_id, number, assessment_id, author_id, action, restrictions, reason)
+    INSERT INTO pathologic_order_version (order_id, number, assessment_id, author_id, action, restrictions, reason)
     SELECT
         q,
         coalesce(max(number), 0) + 1,
@@ -51,27 +51,27 @@ BEGIN
         p_text,
         p_reason
     FROM
-        order_version
+        pathologic_order_version
     WHERE
         order_id = q
     RETURNING
         version_id INTO v;
     IF p_action = 'close' THEN
         UPDATE
-            quarantine_order
+            pathologic_quarantine_order
         SET
             status = 'closed'
         WHERE
             order_id = q;
     ELSIF p_action = 'change' THEN
         UPDATE
-            quarantine_order
+            pathologic_quarantine_order
         SET
             status = status
         WHERE
             order_id = q;
     END IF;
-    INSERT INTO notification (user_id, version_id, message)
+    INSERT INTO pathologic_notification (user_id, version_id, message)
     SELECT
         user_id,
         v,
@@ -84,28 +84,28 @@ BEGIN
             'Карантин в районе снят'
         END
     FROM
-        app_user
+        pathologic_app_user
     WHERE
         district_id = p_district;
-    INSERT INTO audit_log (user_id, table_name, operation, record_key)
+    INSERT INTO pathologic_audit_log (user_id, table_name, operation, record_key)
         VALUES (p_author, 'order_version', 'INSERT', v::text);
     RETURN v;
 END
 $$;
 
-CREATE PROCEDURE dispatch_delivery (p_trip int, p_author int)
+CREATE PROCEDURE pathologic_dispatch_delivery (p_trip int, p_author int)
 LANGUAGE plpgsql
 AS $$
 DECLARE
-    t courier_trip;
-    req resource_request;
-    target warehouse;
+    t pathologic_courier_trip;
+    req pathologic_resource_request;
+    target pathologic_warehouse;
     central int;
 BEGIN
     SELECT
         * INTO STRICT t
     FROM
-        courier_trip
+        pathologic_courier_trip
     WHERE
         trip_id = p_trip
         AND kind = 'district'
@@ -114,7 +114,7 @@ BEGIN
     SELECT
         * INTO STRICT req
     FROM
-        resource_request
+        pathologic_resource_request
     WHERE
         request_id = t.request_id
     FOR UPDATE;
@@ -124,7 +124,7 @@ BEGIN
     SELECT
         * INTO STRICT target
     FROM
-        warehouse
+        pathologic_warehouse
     WHERE
         warehouse_id = t.to_warehouse_id FOR SHARE;
     IF target.is_central OR target.district_id <> req.district_id THEN
@@ -134,7 +134,7 @@ BEGIN
         SELECT
             1
         FROM
-            trip_item
+            pathologic_trip_item
         WHERE
             trip_id = p_trip) THEN
     RAISE EXCEPTION 'Груз не указан';
@@ -146,14 +146,14 @@ END IF;
             SELECT
                 *
             FROM
-                request_item
+                pathologic_request_item
             WHERE
                 request_id = req.request_id) r
         FULL JOIN (
             SELECT
                 *
             FROM
-                trip_item
+                pathologic_trip_item
             WHERE
                 trip_id = p_trip) i USING (resource_type_id)
 WHERE
@@ -163,11 +163,11 @@ END IF;
     SELECT
         warehouse_id INTO STRICT central
     FROM
-        warehouse
+        pathologic_warehouse
     WHERE
         is_central
     FOR UPDATE;
-    INSERT INTO stock_movement (warehouse_id, trip_id, resource_type_id, operation, quantity, author_id)
+    INSERT INTO pathologic_stock_movement (warehouse_id, trip_id, resource_type_id, operation, quantity, author_id)
     SELECT
         central,
         p_trip,
@@ -176,44 +176,44 @@ END IF;
         - planned_quantity,
         p_author
     FROM
-        trip_item
+        pathologic_trip_item
     WHERE
         trip_id = p_trip
     ORDER BY
         resource_type_id;
     UPDATE
-        courier_trip
+        pathologic_courier_trip
     SET
         status = 'in_transit'
     WHERE
         trip_id = p_trip;
     UPDATE
-        resource_request
+        pathologic_resource_request
     SET
         status = 'in_transit'
     WHERE
         request_id = req.request_id;
-    INSERT INTO audit_log (user_id, table_name, operation, record_key)
+    INSERT INTO pathologic_audit_log (user_id, table_name, operation, record_key)
         VALUES (p_author, 'courier_trip', 'DISPATCH', p_trip::text);
 END
 $$;
 
-CREATE PROCEDURE finish_trip (p_trip int, p_confirmation text, p_author int)
+CREATE PROCEDURE pathologic_finish_trip (p_trip int, p_confirmation text, p_author int)
 LANGUAGE plpgsql
 AS $$
 DECLARE
-    t courier_trip;
+    t pathologic_courier_trip;
 BEGIN
     SELECT
         * INTO STRICT t
     FROM
-        courier_trip
+        pathologic_courier_trip
     WHERE
         trip_id = p_trip
         AND status = 'in_transit'
     FOR UPDATE;
     IF t.kind = 'district' THEN
-        INSERT INTO stock_movement (warehouse_id, trip_id, resource_type_id, operation, quantity, author_id)
+        INSERT INTO pathologic_stock_movement (warehouse_id, trip_id, resource_type_id, operation, quantity, author_id)
         SELECT
             t.to_warehouse_id,
             p_trip,
@@ -222,7 +222,7 @@ BEGIN
             - quantity,
             p_author
         FROM
-            stock_movement
+            pathologic_stock_movement
         WHERE
             trip_id = p_trip
             AND operation = 'dispatch'
@@ -232,13 +232,13 @@ BEGIN
             RAISE EXCEPTION 'Нет переданного груза';
         END IF;
         UPDATE
-            resource_request
+            pathologic_resource_request
         SET
             status = 'delivered'
         WHERE
             request_id = t.request_id;
         UPDATE
-            courier_trip
+            pathologic_courier_trip
         SET
             status = 'delivered',
             result = p_confirmation
@@ -249,33 +249,33 @@ BEGIN
             SELECT
                 1
             FROM
-                trip_item
+                pathologic_trip_item
             WHERE
                 trip_id = p_trip)
             OR EXISTS (
                 SELECT
                     1
                 FROM
-                    trip_item
+                    pathologic_trip_item
                 WHERE
                     trip_id = p_trip
                     AND actual_quantity IS NULL) THEN
             RAISE EXCEPTION 'Полученный груз не указан';
     END IF;
     UPDATE
-        courier_trip
+        pathologic_courier_trip
     SET
         status = 'returned',
         result = p_confirmation
     WHERE
         trip_id = p_trip;
 END IF;
-INSERT INTO audit_log (user_id, table_name, operation, record_key)
+INSERT INTO pathologic_audit_log (user_id, table_name, operation, record_key)
     VALUES (p_author, 'courier_trip', 'FINISH', p_trip::text);
 END
 $$;
 
-CREATE FUNCTION receive_resource (p_trip int, p_resource int, p_author int)
+CREATE FUNCTION pathologic_receive_resource (p_trip int, p_resource int, p_author int)
     RETURNS int
     LANGUAGE plpgsql
     AS $$
@@ -289,7 +289,7 @@ BEGIN
     SELECT
         kind INTO STRICT source
     FROM
-        courier_trip
+        pathologic_courier_trip
     WHERE
         trip_id = p_trip
         AND kind <> 'district'
@@ -298,8 +298,8 @@ BEGIN
     SELECT
         i.actual_quantity INTO STRICT received
     FROM
-        trip_item i
-        JOIN resource_type r USING (resource_type_id)
+        pathologic_trip_item i
+        JOIN pathologic_resource_type r USING (resource_type_id)
     WHERE
         i.trip_id = p_trip
         AND r.resource_type_id = p_resource
@@ -309,7 +309,7 @@ BEGIN
         SELECT
             sum(quantity) FILTER (WHERE inspection_status = 'approved') INTO accepted
         FROM
-            meat_batch
+            pathologic_meat_batch
         WHERE
             trip_id = p_trip
             AND resource_type_id = p_resource
@@ -326,28 +326,28 @@ BEGIN
     SELECT
         warehouse_id INTO STRICT central
     FROM
-        warehouse
+        pathologic_warehouse
     WHERE
         is_central
     FOR UPDATE;
-    INSERT INTO stock_movement (warehouse_id, trip_id, resource_type_id, operation, quantity, author_id)
+    INSERT INTO pathologic_stock_movement (warehouse_id, trip_id, resource_type_id, operation, quantity, author_id)
         VALUES (central, p_trip, p_resource, 'receipt', accepted, p_author)
     RETURNING
         movement_id INTO movement;
-    INSERT INTO audit_log (user_id, table_name, operation, record_key)
+    INSERT INTO pathologic_audit_log (user_id, table_name, operation, record_key)
         VALUES (p_author, 'stock_movement', 'INSERT', movement::text);
     RETURN movement;
 END
 $$;
 
-CREATE PROCEDURE finish_expedition (p_expedition int, p_report text, p_labels text[])
+CREATE PROCEDURE pathologic_finish_expedition (p_expedition int, p_report text, p_labels text[])
 LANGUAGE plpgsql
 AS $$
 DECLARE
     author int;
 BEGIN
     UPDATE
-        expedition
+        pathologic_expedition
     SET
         status = 'completed',
         report = p_report
@@ -359,27 +359,27 @@ BEGIN
     IF NOT FOUND THEN
         RAISE EXCEPTION 'Экспедиция еще не отправлена или уже завершена';
     END IF;
-    INSERT INTO sample (expedition_id, label)
+    INSERT INTO pathologic_sample (expedition_id, label)
     SELECT
         p_expedition,
         unnest(coalesce(p_labels, ARRAY[]::text[]));
-    INSERT INTO audit_log (user_id, table_name, operation, record_key)
+    INSERT INTO pathologic_audit_log (user_id, table_name, operation, record_key)
         VALUES (author, 'expedition', 'FINISH', p_expedition::text);
 END
 $$;
 
-CREATE PROCEDURE complete_relocation (p_relocation int)
+CREATE PROCEDURE pathologic_complete_relocation (p_relocation int)
 LANGUAGE plpgsql
 AS $$
 DECLARE
-    r relocation;
-    resident app_user;
+    r pathologic_relocation;
+    resident pathologic_app_user;
     health text;
 BEGIN
     SELECT
         * INTO STRICT r
     FROM
-        relocation
+        pathologic_relocation
     WHERE
         relocation_id = p_relocation
         AND status = 'planned'
@@ -387,7 +387,7 @@ BEGIN
     SELECT
         * INTO STRICT resident
     FROM
-        app_user
+        pathologic_app_user
     WHERE
         user_id = r.resident_id
     FOR UPDATE;
@@ -397,7 +397,7 @@ BEGIN
     PERFORM
         1
     FROM
-        district
+        pathologic_district
     WHERE
         district_id IN (r.from_district_id, r.to_district_id)
     ORDER BY
@@ -406,7 +406,7 @@ BEGIN
     SELECT
         health_state INTO health
     FROM
-        medical_visit
+        pathologic_medical_visit
     WHERE
         patient_id = r.resident_id
         AND status = 'completed'
@@ -418,7 +418,7 @@ BEGIN
         SELECT
             state
         FROM
-            assessment
+            pathologic_assessment
         WHERE
             district_id = r.to_district_id
         ORDER BY
@@ -428,7 +428,7 @@ BEGIN
 SELECT
     1
 FROM
-    quarantine_order
+    pathologic_quarantine_order
 WHERE
     district_id = r.to_district_id AND status = 'active') THEN
         RAISE EXCEPTION 'Последний осмотр не подтверждает здоровье или район назначения небезопасен';
@@ -437,7 +437,7 @@ WHERE
         SELECT
             1
         FROM
-            quarantine_order
+            pathologic_quarantine_order
         WHERE
             district_id = r.from_district_id
             AND status = 'active')
@@ -445,23 +445,23 @@ WHERE
         RAISE EXCEPTION 'Нужно разрешение на выход из карантина';
 END IF;
     UPDATE
-        app_user
+        pathologic_app_user
     SET
         district_id = r.to_district_id
     WHERE
         user_id = r.resident_id;
     UPDATE
-        relocation
+        pathologic_relocation
     SET
         status = 'completed'
     WHERE
         relocation_id = p_relocation;
-    INSERT INTO audit_log (user_id, table_name, operation, record_key)
+    INSERT INTO pathologic_audit_log (user_id, table_name, operation, record_key)
         VALUES (r.coordinator_id, 'relocation', 'FINISH', p_relocation::text);
 END
 $$;
 
-CREATE VIEW public_map AS
+CREATE VIEW pathologic_public_map AS
 SELECT
     d.district_id,
     d.name,
@@ -470,13 +470,13 @@ SELECT
         SELECT
             restrictions
         FROM
-            order_version
+            pathologic_order_version
         WHERE
             order_id = o.order_id
         ORDER BY
             number DESC
         LIMIT 1) AS restrictions
 FROM
-    district d
-    LEFT JOIN quarantine_order o ON o.district_id = d.district_id
+    pathologic_district d
+    LEFT JOIN pathologic_quarantine_order o ON o.district_id = d.district_id
         AND o.status = 'active';
